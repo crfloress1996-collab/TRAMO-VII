@@ -1,4 +1,4 @@
-"""Parche 27/11 — Pestaña MAPA (stock v2: sin fuentes ni «ubicación marcada», base por traer en la planta de suelos; v11: stock de plantas y canteras en el detalle del punto y progresiva en la etiqueta; tipo Planta de concreto; v10: carriles como corte transversal — capas del pavimento al centro, cuneta pegada a la derecha y corte encima; solo cuentan los frentes que hay en la zona que se ve; v9: botón Ejecutado S-xx para ver lo ejecutado de la semana con rayado, igual que Programado; v8: canteras como área con su nombre, planta/agua/acopios como pines con símbolo y nombre; radio de área en la columna I de PUNTOS_MAPA.xlsx; v7: muros como barra al lado de la vía y alcantarillas como barra que la cruza, rellenas según avance, con longitud y altura en el detalle; v6: lo programado solo se ve con el botón Programado; v5: cada frente con su color y el estado por tipo de línea — continua hecho, rayado ejecutado en la semana, puntos en proceso, guiones programado, doble línea falta —; uno, varios o todos los frentes a la vez en carriles, aviso de cruces, pantalla completa con Esc, el zoom se mantiene al cambiar de frente, pendiente en rojo en todos los frentes, lo ejecutado en la semana rayado y fondo satelital sin el aviso 'Map data not yet available' al acercar): eje del Tramo VII (KMZ Ejes_Chala@Puquio, punto cada 20 m) con progresivas,
+"""Parche 27/11 — Pestaña MAPA (stock v3: levantamiento topográfico del agregado de micro en STOCK_AGREGADO_MICRO_LEVANTAMIENTO.xlsx, acopios en el mapa, stock y por producir en canteras y micro; stock v2: sin fuentes ni «ubicación marcada», base por traer en la planta de suelos; v11: stock de plantas y canteras en el detalle del punto y progresiva en la etiqueta; tipo Planta de concreto; v10: carriles como corte transversal — capas del pavimento al centro, cuneta pegada a la derecha y corte encima; solo cuentan los frentes que hay en la zona que se ve; v9: botón Ejecutado S-xx para ver lo ejecutado de la semana con rayado, igual que Programado; v8: canteras como área con su nombre, planta/agua/acopios como pines con símbolo y nombre; radio de área en la columna I de PUNTOS_MAPA.xlsx; v7: muros como barra al lado de la vía y alcantarillas como barra que la cruza, rellenas según avance, con longitud y altura en el detalle; v6: lo programado solo se ve con el botón Programado; v5: cada frente con su color y el estado por tipo de línea — continua hecho, rayado ejecutado en la semana, puntos en proceso, guiones programado, doble línea falta —; uno, varios o todos los frentes a la vez en carriles, aviso de cruces, pantalla completa con Esc, el zoom se mantiene al cambiar de frente, pendiente en rojo en todos los frentes, lo ejecutado en la semana rayado y fondo satelital sin el aviso 'Map data not yet available' al acercar): eje del Tramo VII (KMZ Ejes_Chala@Puquio, punto cada 20 m) con progresivas,
 avance por actividad (base, imprimación, micro 1ra/2da, corte XV, cunetas, alcantarillas, muros), lo programado de la
 semana, lo ejecutado día por día, los frentes de hoy (vista inicial) y los puntos fijos de PUNTOS_MAPA.xlsx.
 Fondo satelital/relieve (Esri) donde la página puede cargar imágenes externas; si no, se ve sin fondo.
@@ -303,7 +303,7 @@ except Exception as _e:
     print('mapa stock', _e)
 '''
 
-PY_STK = r'''# ---------- mapa: stock en plantas y canteras — parche 28/11 stock puntos v2 (sin fuentes, base por traer)
+PY_STK_V2 = r'''# ---------- mapa: stock en plantas y canteras — parche 28/11 stock puntos v2 (sin fuentes, base por traer)
 try:
     import glob as _glk, openpyxl as _oxk, datetime as _dtk, re as _rek, os as _osk
 
@@ -413,6 +413,213 @@ except Exception as _e:
     print('mapa stock', _e)
 '''
 
+PY_STK = r'''# ---------- mapa: stock en plantas y canteras — parche 28/11 stock puntos v3 (levantamiento de agregado micro, acopios, por producir)
+try:
+    import glob as _glk, openpyxl as _oxk, datetime as _dtk, re as _rek, os as _osk
+
+    def _xfk(pat):
+        _c = sorted(p for p in _glk.glob(_osk.path.join(ROOT, '**', pat), recursive=True) if 'espaldo' not in p and 'RESPALDO' not in p)
+        return _c[0] if _c else None
+
+    def _labk(ws, rx, maxc=14):
+        for _r in ws.iter_rows(values_only=True):
+            if _r and _r[0] is not None and _rek.search(rx, str(_r[0]), _rek.I):
+                for _v in _r[1:maxc]:
+                    if isinstance(_v, (int, float)) and not isinstance(_v, bool):
+                        return _v
+        return None
+
+    def _clnk(s):
+        if not s:
+            return s
+        s = _rek.sub(r'\s*\((?:hoja|seg[uú]n|fuente)[^)]*\)', '', str(s), flags=_rek.I)
+        s = _rek.sub(r'seg[uú]n (?:el |la )?(?:cuaderno|parte|reporte|hoja)[^·,.;]*', '', s, flags=_rek.I)
+        s = _rek.sub(r'(?:en la |de la )?\bhoja [A-ZÁÉÍÓÚÑ_]{3,}(?: [A-ZÁÉÍÓÚÑ_]{3,})*', '', s)
+        s = _rek.sub(r'\s*·\s*(?=·|$)', '', s)
+        s = _rek.sub(r'^\s*·\s*', '', s)
+        return _rek.sub(r'\s{2,}', ' ', s).strip(' ·')
+
+    _FRK = {f['id']: f for f in EST.get('frentes', [])}
+    _STK = {}
+    # planta de suelos: saldos del cuaderno de planta (ya calculados para el frente planta)
+    _pk = [k for k in ((_FRK.get('planta') or {}).get('prod') or {}).get('kpis', []) if str(k.get('g', '')).startswith('Saldo')]
+    if _pk:
+        _its = [dict(l=k['l'], v=k['v'], u=k.get('u', ''), s=k.get('s'), bad=bool(k.get('bad'))) for k in _pk]
+        _pf = _FRK.get('planta') or {}
+        if isinstance(_pf.get('falta'), (int, float)) and _pf['falta'] > 0:
+            _ix = next((i + 1 for i, x in enumerate(_its) if 'sin preparar' in x['l'].lower()), len(_its))
+            _its.insert(_ix, dict(l='Base por traer a planta', v=round(_pf['falta']), u='m³', s='falta ingresar de San Pedro para terminar el Sector XV'))
+        _STK['suelos'] = dict(t=_pk[0].get('g'), items=_its)
+    # cantera San Pedro: hoja ACOPIOS (producido − salidas registradas)
+    _pp = _xfk('CONTROL_CANTERA_SAN_PEDRO_v2.xlsx')
+    if _pp:
+        _w = _oxk.load_workbook(_pp, data_only=True, read_only=True)
+        _row = next((r for r in _w['ACOPIOS'].iter_rows(min_row=10, max_row=25, values_only=True) if len(r) > 6 and r[2] == 'CANTERA'), None)
+        _cons = [r for r in _w['ACOPIOS'].iter_rows(min_row=10, max_row=25, values_only=True) if len(r) > 6 and r[2] == 'CONSUMO']
+        _sal = sum(sum(v for v in r[3:6] if isinstance(v, (int, float))) for r in _cons)
+        _it = []
+        if _row:
+            for _i, _n in ((3, 'Agregado micropavimento'), (4, 'Base (emulsión)'), (5, 'Arena')):
+                if isinstance(_row[_i], (int, float)):
+                    _it.append(dict(l=_n, v=_row[_i], u='m³'))
+        _fa = ((_FRK.get('canteras') or {}).get('faltas') or [None])[0]
+        _no = ('Sin salidas registradas: estos valores son lo producido, no el stock real que queda en cantera.' if not _sal else '')
+        if _fa:
+            _no += ' Falta producir %s: %s m³.' % (_fa.get('lbl', ''), '{:,}'.format(round(_fa.get('val') or 0)))
+        _STK['san pedro'] = dict(t='Producido − salidas registradas', items=_it, nota=_no.strip(), warn=not _sal)
+        _w.close()
+    # agregado de micropavimento: levantamiento topográfico + producción posterior − lo colocado después
+    _lv = _xfk('STOCK_AGREGADO_MICRO*.xlsx')
+    if _lv:
+        _wl = _oxk.load_workbook(_lv, data_only=True).worksheets[0]
+        _fl, _rows, _hdr = None, [], False
+        for _r in _wl.iter_rows(values_only=True):
+            _t0 = ' '.join(str(v) for v in _r[:3] if v is not None)
+            if _fl is None and _rek.search(r'fecha del levantamiento', _t0, _rek.I):
+                _fl = next((v for v in _r if isinstance(v, (_dtk.datetime, _dtk.date))), None)
+                continue
+            if not _hdr:
+                _hdr = any(str(v or '').strip().lower().startswith('ubicaci') for v in _r)
+                continue
+            if str(_r[0] or '').strip().upper().startswith('TOTAL'):
+                break
+            if len(_r) > 5 and _r[1] and isinstance(_r[5], (int, float)):
+                _rows.append(dict(nom=str(_r[1]).strip(), tipo=str(_r[2] or '').strip().upper(), km=float(_r[3]) if isinstance(_r[3], (int, float)) else None,
+                                  lado=str(_r[4] or '').strip().upper(), vol=float(_r[5])))
+        _fd0 = _fl.date() if isinstance(_fl, _dtk.datetime) else _fl
+        if _rows and _fd0:
+            _fmk = lambda v, d=0: ('{:,.%df}' % d).format(v)
+            _lev = sum(x['vol'] for x in _rows)
+            _spr = [r for r in WB['sp']['PROD_MICROPAVIMENTO'].iter_rows(min_row=11, values_only=True) if isinstance(r[0], _dtk.datetime) and isinstance(r[5], (int, float))]
+            _prod = sum(r[5] for r in _spr if r[0].date() > _fd0)
+            _ultp = max((r[0].date() for r in _spr if r[5] > 0), default=None)
+            _f1, _f2 = WB['mp']['ACOPIOS']['E17'].value or 0, WB['mp']['ACOPIOS']['E18'].value or 0
+            _cons = 0
+            for r in WB['mp']['TRAMOS'].iter_rows(min_row=14, values_only=True):
+                if isinstance(r[0], _dtk.datetime) and r[0].date() > _fd0 and isinstance(r[10], (int, float)):
+                    _cons += r[10] * (2 if str(r[4] or '').upper().startswith('AMB') else 1) * (_f2 if '2' in str(r[3] or '') else _f1)
+            _nec = []
+            for r in WB['mp']['MATERIALES'].iter_rows(min_row=30, max_row=50, values_only=True):
+                if r[0] in ('XIII', 'XIV', 'XV') and len(r) > 8 and isinstance(r[8], (int, float)) and r[8] > 0.5:
+                    _nec.append(dict(sec=r[0], capa=str(r[1]), ml=round(r[4] or 0), m3=round(r[8], 1)))
+            _nt = sum(x['m3'] for x in _nec)
+            _nxv = sum(x['m3'] for x in _nec if x['sec'] == 'XV')
+            _stk = _lev + _prod - _cons
+            _pp = max(0, _nt - _stk)
+            _cant = sum(x['vol'] for x in _rows if x['tipo'].startswith('CANTERA')) + _prod
+            _fdt = _fd0.strftime('%d/%m')
+            EST['agregado_mp'] = dict(fecha=_fd0.isoformat(), lev=round(_lev, 2), prod=round(_prod, 1), cons=round(_cons, 1), stock=round(_stk, 1),
+                                      cantera=round(_cant, 2), nec=_nec, nec_total=round(_nt, 1), nec_xv=round(_nxv, 1),
+                                      por_producir=round(_pp, 1), lugares=_rows)
+            _dnec = ' · '.join('%s %s %s m³' % (x['sec'], x['capa'], _fmk(x['m3'])) for x in _nec)
+            _res = 'Agregado de micropavimento: stock %s m³ (cantera + acopios, levantamiento %s%s%s) · falta colocar %s m³ (%s) · por producir %s m³.' % (
+                _fmk(_stk), _fdt, (' + %s m³ producidos después' % _fmk(_prod)) if _prod else '', (' − %s m³ colocados después' % _fmk(_cons)) if _cons else '',
+                _fmk(_nt), _dnec, _fmk(_pp))
+            # cantera San Pedro: agregado micro (levantamiento + producción) y base (acumulado − recibido en planta)
+            _rs = WB['sp']['RESUMEN']
+            _bac, _bmeta = _rs['G31'].value, _rs['G30'].value
+            _brec = next((m.get('hecho') for m in (_FRK.get('planta') or {}).get('materiales', []) if 'ingresado' in str(m.get('nombre', '')).lower()), None)
+            _it = [dict(l='Agregado de micropavimento', v=round(_cant, 2), u='m³',
+                        s='levantamiento %s' % _fdt + ((' + %s m³ producidos después' % _fmk(_prod)) if _prod else ''))]
+            _no = 'Agregado micro en total (cantera + acopios): %s m³ · falta colocar %s m³ · por producir %s m³.' % (_fmk(_stk), _fmk(_nt), _fmk(_pp))
+            if isinstance(_bac, (int, float)) and isinstance(_brec, (int, float)):
+                _it.append(dict(l='Base (emulsión)', v=round(_bac - _brec), u='m³', s='acumulado %s − recibido en planta %s' % (_fmk(_bac), _fmk(_brec)), bad=(_bac - _brec) < 0))
+                if isinstance(_bmeta, (int, float)) and _bmeta > _bac:
+                    _no += ' Base: falta producir %s m³.' % _fmk(_bmeta - _bac)
+            _STK['san pedro'] = dict(t=None, items=_it, nota=_no)
+            # acopios de agregado como puntos del mapa
+            for x in _rows:
+                if x['tipo'].startswith('ACOPIO') and x['km']:
+                    EST.setdefault('puntos', []).append(dict(tipo='Acopio', nombre='Acopio de agregado micro', km=x['km'], lado=x['lado'] if x['lado'] in ('IZQ', 'DER') else '',
+                                                             lat=None, lon=None, nota=None, radio=None,
+                                                             stock=dict(t='Levantamiento %s' % _fdt, items=[dict(l='Agregado de micropavimento', v=round(x['vol'], 2), u='m³')])))
+            # frente canteras: lo que falta producir sale del balance (no de la meta antigua)
+            _fc = _FRK.get('canteras')
+            if _fc:
+                _rit = _rs['E35'].value if isinstance(_rs['E35'].value, (int, float)) and _rs['E35'].value > 0 else None
+                _hoy = _dtk.date.fromisoformat(EST.get('fecha_corte') or _dtk.date.today().isoformat())
+                _det = _ultp is not None and (_hoy - _ultp).days > 3
+                _fc['falta'] = round(_pp)
+                _fc['falta_lbl'] = 'San Pedro · agregado micro por producir'
+                _fc['faltas'] = [dict(lbl='San Pedro · agregado micropavimento por producir', val=round(_pp), und='m³')]
+                _fc['avance'] = round(min(1, _stk / _nt), 4) if _nt else 1
+                if _rit and _pp > 0:
+                    _dd, _d = -(-_pp // _rit), _hoy
+                    while _dd > 0:
+                        _d += _dtk.timedelta(days=1)
+                        if _d.weekday() < 6:
+                            _dd -= 1
+                    _fc['fin'] = _d.isoformat()
+                    _fc['ritmo'] = 'agregado %s m³/día%s' % (_fmk(_rit), ' (detenido)' if _det else '')
+                _mt = _fc.get('materiales') or []
+                if _mt:
+                    _mt[0] = dict(nombre='Agregado micropavimento: stock frente a lo que falta colocar', meta=round(_nt, 1), hecho=round(_stk, 1), und='m³ suelto',
+                                  nota='por producir %s m³ · tramo XV 1ra + 2da capa: %s m³' % (_fmk(_pp), _fmk(_nxv)))
+                if len(_mt) > 1 and isinstance(_bac, (int, float)) and isinstance(_brec, (int, float)):
+                    _mt[1] = dict(_mt[1], nota='stock en cantera %s m³ (acumulado − recibido en planta)%s' % (_fmk(_bac - _brec), (' · falta producir %s m³' % _fmk(_bmeta - _bac)) if isinstance(_bmeta, (int, float)) and _bmeta > _bac else ''))
+                _fc['nota'] = ('Santa Cruz: cerrada desde el 09/11. San Pedro: ' + _res[0].lower() + _res[1:] +
+                               ((' Producción de agregado detenida desde el %s: cuando se reanude se suma al stock.' % _ultp.strftime('%d/%m')) if _det else '') +
+                               ((' A %s m³/día faltan unos %d días de planta.' % (_fmk(_rit), -(-_pp // _rit))) if _rit and _pp > 0 else ''))
+            _fm = _FRK.get('micro')
+            if _fm:
+                _fm['materiales'] = [dict(nombre='Agregado de micropavimento: stock frente a lo que falta colocar', meta=round(_nt, 1), hecho=round(_stk, 1), und='m³ suelto',
+                                          nota='por producir %s m³ · %s' % (_fmk(_pp), _dnec))] + [m for m in (_fm.get('materiales') or []) if 'Agregado de micropavimento' not in m.get('nombre', '')]
+                _fm['nota'] = (_fm.get('nota') or '').rstrip() + ' ' + _res
+    # cantera Santa Cruz: resumen de aporte (acopio zarandeado y cemento)
+    _pp = _xfk('CONTROL_PRODUCCION_CANTERA_SANTA_CRUZ.xlsx')
+    if _pp:
+        _w = _oxk.load_workbook(_pp, data_only=True, read_only=True)
+        _ws = _w['RESUMEN APORTE']
+        _sa = _labk(_ws, r'^Stock en acopio hoy')
+        _ce = _labk(_ws, r'^Stock de cemento hoy$')
+        _fe = next((r[2] for r in _ws.iter_rows(min_row=5, max_row=5, values_only=True)), '')
+        _it = []
+        if _sa is not None:
+            _it.append(dict(l='Material zarandeado en acopio', v=_sa, u='m³', s='zarandeado − despachado', bad=_sa < 0))
+        if _ce is not None:
+            _it.append(dict(l='Cemento en almacén', v=_ce, u='big bags'))
+        _STK['santa cruz'] = dict(t=_rek.sub(r'\s*\(.*\)', '', str(_fe or '')), items=_it,
+                                  nota='Cantera cerrada desde el 09/11.' + (' El acopio da negativo: se despachó más de lo que figura como zarandeado.' if _sa is not None and _sa < 0 else ''))
+        _w.close()
+    # planta de concreto de cunetas: lo que falta (no hay registro de stock)
+    _pp = _xfk('CF_F-11_CUNETAS_TRAMO_VII.xlsx')
+    if _pp:
+        _w = _oxk.load_workbook(_pp, data_only=True, read_only=True)
+        _fr = next((r for r in _w['MATERIALES'].iter_rows(values_only=True) if r and str(r[0] or '').startswith('FALTA')), None)
+        _it = []
+        if _fr:
+            for _i, _n, _u in ((3, 'Concreto', 'm³'), (4, 'Piedra chancada', 'm³'), (5, 'Arena', 'm³'), (8, 'Cemento', 'big bags')):
+                if isinstance(_fr[_i], (int, float)):
+                    _it.append(dict(l=_n, v=round(_fr[_i]), u=_u))
+        _ul = None
+        for _r in _w['PARTE DIARIO'].iter_rows(min_row=7, values_only=True):
+            if _r and isinstance(_r[0], _dtk.datetime):
+                _ul = _r
+        _no = 'No hay stock registrado en la planta: faltan los ingresos de piedra, arena y cemento.'
+        if _ul and len(_ul) > 29 and isinstance(_ul[29], (int, float)):
+            _no += ' Último parte %s: %s big bags de cemento, %s ml de cuneta.' % (_ul[0].strftime('%d/%m'), _ul[29], _ul[21] if isinstance(_ul[21], (int, float)) else '—')
+        _STK['concreto'] = dict(t='Falta para terminar las cunetas (con desperdicio)', items=_it, nota=_no, warn=True)
+        _w.close()
+    for _sv in _STK.values():
+        _sv['t'] = _clnk(_sv.get('t'))
+        _sv['nota'] = _clnk(_sv.get('nota'))
+        for _iv in _sv.get('items', []):
+            _iv['s'] = _clnk(_iv.get('s')) or None
+    for _pt in EST.get('puntos', []):
+        if _pt.get('nota'):
+            _pt['nota'] = _clnk(_rek.sub(r'Ubicaci[oó]n marcada por [^·]*(·\s*)?', '', _pt['nota'])) or None
+        _n, _t = _pt.get('nombre', '').lower(), _pt.get('tipo', '').lower()
+        _k = None
+        if _t.startswith('planta'):
+            _k = 'concreto' if ('concreto' in _n or 'concreto' in _t) else ('suelos' if 'suelos' in _n else None)
+        elif _t.startswith('cantera'):
+            _k = 'san pedro' if 'san pedro' in _n else ('santa cruz' if 'santa cruz' in _n else None)
+        if _k and _k in _STK:
+            _pt['stock'] = _STK[_k]
+except Exception as _e:
+    print('mapa stock', _e)
+'''
+
 
 def patch_py(s):
     if 'parche 27/11 mapa · v2' not in s:
@@ -421,8 +628,10 @@ def patch_py(s):
         else:
             assert s.count(PY_A) == 1, 'ancla json.dump final'
             s = s.replace(PY_A, PY_ADD + PY_A, 1)
-    if 'parche 28/11 stock puntos v2' not in s:
-        if PY_STK_OLD in s:
+    if 'parche 28/11 stock puntos v3' not in s:
+        if PY_STK_V2 in s:
+            s = s.replace(PY_STK_V2, PY_STK, 1)
+        elif PY_STK_OLD in s:
             s = s.replace(PY_STK_OLD, PY_STK, 1)
         else:
             assert s.count(PY_A) == 1, 'ancla json.dump final'
