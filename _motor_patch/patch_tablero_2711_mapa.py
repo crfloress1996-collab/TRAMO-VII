@@ -1,4 +1,4 @@
-"""Parche 27/11 — Pestaña MAPA (v11: stock de plantas y canteras en el detalle del punto y progresiva en la etiqueta; tipo Planta de concreto; v10: carriles como corte transversal — capas del pavimento al centro, cuneta pegada a la derecha y corte encima; solo cuentan los frentes que hay en la zona que se ve; v9: botón Ejecutado S-xx para ver lo ejecutado de la semana con rayado, igual que Programado; v8: canteras como área con su nombre, planta/agua/acopios como pines con símbolo y nombre; radio de área en la columna I de PUNTOS_MAPA.xlsx; v7: muros como barra al lado de la vía y alcantarillas como barra que la cruza, rellenas según avance, con longitud y altura en el detalle; v6: lo programado solo se ve con el botón Programado; v5: cada frente con su color y el estado por tipo de línea — continua hecho, rayado ejecutado en la semana, puntos en proceso, guiones programado, doble línea falta —; uno, varios o todos los frentes a la vez en carriles, aviso de cruces, pantalla completa con Esc, el zoom se mantiene al cambiar de frente, pendiente en rojo en todos los frentes, lo ejecutado en la semana rayado y fondo satelital sin el aviso 'Map data not yet available' al acercar): eje del Tramo VII (KMZ Ejes_Chala@Puquio, punto cada 20 m) con progresivas,
+"""Parche 27/11 — Pestaña MAPA (stock v2: sin fuentes ni «ubicación marcada», base por traer en la planta de suelos; v11: stock de plantas y canteras en el detalle del punto y progresiva en la etiqueta; tipo Planta de concreto; v10: carriles como corte transversal — capas del pavimento al centro, cuneta pegada a la derecha y corte encima; solo cuentan los frentes que hay en la zona que se ve; v9: botón Ejecutado S-xx para ver lo ejecutado de la semana con rayado, igual que Programado; v8: canteras como área con su nombre, planta/agua/acopios como pines con símbolo y nombre; radio de área en la columna I de PUNTOS_MAPA.xlsx; v7: muros como barra al lado de la vía y alcantarillas como barra que la cruza, rellenas según avance, con longitud y altura en el detalle; v6: lo programado solo se ve con el botón Programado; v5: cada frente con su color y el estado por tipo de línea — continua hecho, rayado ejecutado en la semana, puntos en proceso, guiones programado, doble línea falta —; uno, varios o todos los frentes a la vez en carriles, aviso de cruces, pantalla completa con Esc, el zoom se mantiene al cambiar de frente, pendiente en rojo en todos los frentes, lo ejecutado en la semana rayado y fondo satelital sin el aviso 'Map data not yet available' al acercar): eje del Tramo VII (KMZ Ejes_Chala@Puquio, punto cada 20 m) con progresivas,
 avance por actividad (base, imprimación, micro 1ra/2da, corte XV, cunetas, alcantarillas, muros), lo programado de la
 semana, lo ejecutado día por día, los frentes de hoy (vista inicial) y los puntos fijos de PUNTOS_MAPA.xlsx.
 Fondo satelital/relieve (Esri) donde la página puede cargar imágenes externas; si no, se ve sin fondo.
@@ -215,7 +215,7 @@ PY_NEW_TAIL = "            _ra = _r[8] if len(_r) > 8 and isinstance(_r[8], (int
 PY_OLD = PY_ADD.replace(' · v2 (radio de área)', '').replace(PY_NEW_TAIL, PY_OLD_TAIL)   # versión anterior (sin radio)
 
 
-PY_STK = r'''# ---------- mapa: stock en plantas y canteras — parche 28/11 stock puntos
+PY_STK_OLD = r'''# ---------- mapa: stock en plantas y canteras — parche 28/11 stock puntos
 try:
     import glob as _glk, openpyxl as _oxk, datetime as _dtk, re as _rek, os as _osk
 
@@ -303,6 +303,116 @@ except Exception as _e:
     print('mapa stock', _e)
 '''
 
+PY_STK = r'''# ---------- mapa: stock en plantas y canteras — parche 28/11 stock puntos v2 (sin fuentes, base por traer)
+try:
+    import glob as _glk, openpyxl as _oxk, datetime as _dtk, re as _rek, os as _osk
+
+    def _xfk(pat):
+        _c = sorted(p for p in _glk.glob(_osk.path.join(ROOT, '**', pat), recursive=True) if 'espaldo' not in p and 'RESPALDO' not in p)
+        return _c[0] if _c else None
+
+    def _labk(ws, rx, maxc=14):
+        for _r in ws.iter_rows(values_only=True):
+            if _r and _r[0] is not None and _rek.search(rx, str(_r[0]), _rek.I):
+                for _v in _r[1:maxc]:
+                    if isinstance(_v, (int, float)) and not isinstance(_v, bool):
+                        return _v
+        return None
+
+    def _clnk(s):
+        if not s:
+            return s
+        s = _rek.sub(r'\s*\((?:hoja|seg[uú]n|fuente)[^)]*\)', '', str(s), flags=_rek.I)
+        s = _rek.sub(r'seg[uú]n (?:el |la )?(?:cuaderno|parte|reporte|hoja)[^·,.;]*', '', s, flags=_rek.I)
+        s = _rek.sub(r'(?:en la |de la )?\bhoja [A-ZÁÉÍÓÚÑ_]{3,}(?: [A-ZÁÉÍÓÚÑ_]{3,})*', '', s)
+        s = _rek.sub(r'\s*·\s*(?=·|$)', '', s)
+        s = _rek.sub(r'^\s*·\s*', '', s)
+        return _rek.sub(r'\s{2,}', ' ', s).strip(' ·')
+
+    _FRK = {f['id']: f for f in EST.get('frentes', [])}
+    _STK = {}
+    # planta de suelos: saldos del cuaderno de planta (ya calculados para el frente planta)
+    _pk = [k for k in ((_FRK.get('planta') or {}).get('prod') or {}).get('kpis', []) if str(k.get('g', '')).startswith('Saldo')]
+    if _pk:
+        _its = [dict(l=k['l'], v=k['v'], u=k.get('u', ''), s=k.get('s'), bad=bool(k.get('bad'))) for k in _pk]
+        _pf = _FRK.get('planta') or {}
+        if isinstance(_pf.get('falta'), (int, float)) and _pf['falta'] > 0:
+            _ix = next((i + 1 for i, x in enumerate(_its) if 'sin preparar' in x['l'].lower()), len(_its))
+            _its.insert(_ix, dict(l='Base por traer a planta', v=round(_pf['falta']), u='m³', s='falta ingresar de San Pedro para terminar el Sector XV'))
+        _STK['suelos'] = dict(t=_pk[0].get('g'), items=_its)
+    # cantera San Pedro: hoja ACOPIOS (producido − salidas registradas)
+    _pp = _xfk('CONTROL_CANTERA_SAN_PEDRO_v2.xlsx')
+    if _pp:
+        _w = _oxk.load_workbook(_pp, data_only=True, read_only=True)
+        _row = next((r for r in _w['ACOPIOS'].iter_rows(min_row=10, max_row=25, values_only=True) if len(r) > 6 and r[2] == 'CANTERA'), None)
+        _cons = [r for r in _w['ACOPIOS'].iter_rows(min_row=10, max_row=25, values_only=True) if len(r) > 6 and r[2] == 'CONSUMO']
+        _sal = sum(sum(v for v in r[3:6] if isinstance(v, (int, float))) for r in _cons)
+        _it = []
+        if _row:
+            for _i, _n in ((3, 'Agregado micropavimento'), (4, 'Base (emulsión)'), (5, 'Arena')):
+                if isinstance(_row[_i], (int, float)):
+                    _it.append(dict(l=_n, v=_row[_i], u='m³'))
+        _fa = ((_FRK.get('canteras') or {}).get('faltas') or [None])[0]
+        _no = ('Sin salidas registradas: estos valores son lo producido, no el stock real que queda en cantera.' if not _sal else '')
+        if _fa:
+            _no += ' Falta producir %s: %s m³.' % (_fa.get('lbl', ''), '{:,}'.format(round(_fa.get('val') or 0)))
+        _STK['san pedro'] = dict(t='Producido − salidas registradas', items=_it, nota=_no.strip(), warn=not _sal)
+        _w.close()
+    # cantera Santa Cruz: resumen de aporte (acopio zarandeado y cemento)
+    _pp = _xfk('CONTROL_PRODUCCION_CANTERA_SANTA_CRUZ.xlsx')
+    if _pp:
+        _w = _oxk.load_workbook(_pp, data_only=True, read_only=True)
+        _ws = _w['RESUMEN APORTE']
+        _sa = _labk(_ws, r'^Stock en acopio hoy')
+        _ce = _labk(_ws, r'^Stock de cemento hoy$')
+        _fe = next((r[2] for r in _ws.iter_rows(min_row=5, max_row=5, values_only=True)), '')
+        _it = []
+        if _sa is not None:
+            _it.append(dict(l='Material zarandeado en acopio', v=_sa, u='m³', s='zarandeado − despachado', bad=_sa < 0))
+        if _ce is not None:
+            _it.append(dict(l='Cemento en almacén', v=_ce, u='big bags'))
+        _STK['santa cruz'] = dict(t=_rek.sub(r'\s*\(.*\)', '', str(_fe or '')), items=_it,
+                                  nota='Cantera cerrada desde el 09/11.' + (' El acopio da negativo: se despachó más de lo que figura como zarandeado.' if _sa is not None and _sa < 0 else ''))
+        _w.close()
+    # planta de concreto de cunetas: lo que falta (no hay registro de stock)
+    _pp = _xfk('CF_F-11_CUNETAS_TRAMO_VII.xlsx')
+    if _pp:
+        _w = _oxk.load_workbook(_pp, data_only=True, read_only=True)
+        _fr = next((r for r in _w['MATERIALES'].iter_rows(values_only=True) if r and str(r[0] or '').startswith('FALTA')), None)
+        _it = []
+        if _fr:
+            for _i, _n, _u in ((3, 'Concreto', 'm³'), (4, 'Piedra chancada', 'm³'), (5, 'Arena', 'm³'), (8, 'Cemento', 'big bags')):
+                if isinstance(_fr[_i], (int, float)):
+                    _it.append(dict(l=_n, v=round(_fr[_i]), u=_u))
+        _ul = None
+        for _r in _w['PARTE DIARIO'].iter_rows(min_row=7, values_only=True):
+            if _r and isinstance(_r[0], _dtk.datetime):
+                _ul = _r
+        _no = 'No hay stock registrado en la planta: faltan los ingresos de piedra, arena y cemento.'
+        if _ul and len(_ul) > 29 and isinstance(_ul[29], (int, float)):
+            _no += ' Último parte %s: %s big bags de cemento, %s ml de cuneta.' % (_ul[0].strftime('%d/%m'), _ul[29], _ul[21] if isinstance(_ul[21], (int, float)) else '—')
+        _STK['concreto'] = dict(t='Falta para terminar las cunetas (con desperdicio)', items=_it, nota=_no, warn=True)
+        _w.close()
+    for _sv in _STK.values():
+        _sv['t'] = _clnk(_sv.get('t'))
+        _sv['nota'] = _clnk(_sv.get('nota'))
+        for _iv in _sv.get('items', []):
+            _iv['s'] = _clnk(_iv.get('s')) or None
+    for _pt in EST.get('puntos', []):
+        if _pt.get('nota'):
+            _pt['nota'] = _clnk(_rek.sub(r'Ubicaci[oó]n marcada por [^·]*(·\s*)?', '', _pt['nota'])) or None
+        _n, _t = _pt.get('nombre', '').lower(), _pt.get('tipo', '').lower()
+        _k = None
+        if _t.startswith('planta'):
+            _k = 'concreto' if ('concreto' in _n or 'concreto' in _t) else ('suelos' if 'suelos' in _n else None)
+        elif _t.startswith('cantera'):
+            _k = 'san pedro' if 'san pedro' in _n else ('santa cruz' if 'santa cruz' in _n else None)
+        if _k and _k in _STK:
+            _pt['stock'] = _STK[_k]
+except Exception as _e:
+    print('mapa stock', _e)
+'''
+
 
 def patch_py(s):
     if 'parche 27/11 mapa · v2' not in s:
@@ -311,9 +421,12 @@ def patch_py(s):
         else:
             assert s.count(PY_A) == 1, 'ancla json.dump final'
             s = s.replace(PY_A, PY_ADD + PY_A, 1)
-    if 'parche 28/11 stock puntos' not in s:
-        assert s.count(PY_A) == 1, 'ancla json.dump final'
-        s = s.replace(PY_A, PY_STK + PY_A, 1)
+    if 'parche 28/11 stock puntos v2' not in s:
+        if PY_STK_OLD in s:
+            s = s.replace(PY_STK_OLD, PY_STK, 1)
+        else:
+            assert s.count(PY_A) == 1, 'ancla json.dump final'
+            s = s.replace(PY_A, PY_STK + PY_A, 1)
     return s
 
 
