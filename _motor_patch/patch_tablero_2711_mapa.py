@@ -1,4 +1,4 @@
-"""Parche 27/11 — Pestaña MAPA (v13: tipo Alojamiento; stock v4: Santa Cruz solo total despachado y el cemento de la planta; stock v3: levantamiento topográfico del agregado de micro en STOCK_AGREGADO_MICRO_LEVANTAMIENTO.xlsx, acopios en el mapa, stock y por producir en canteras y micro; stock v2: sin fuentes ni «ubicación marcada», base por traer en la planta de suelos; v11: stock de plantas y canteras en el detalle del punto y progresiva en la etiqueta; tipo Planta de concreto; v10: carriles como corte transversal — capas del pavimento al centro, cuneta pegada a la derecha y corte encima; solo cuentan los frentes que hay en la zona que se ve; v9: botón Ejecutado S-xx para ver lo ejecutado de la semana con rayado, igual que Programado; v8: canteras como área con su nombre, planta/agua/acopios como pines con símbolo y nombre; radio de área en la columna I de PUNTOS_MAPA.xlsx; v7: muros como barra al lado de la vía y alcantarillas como barra que la cruza, rellenas según avance, con longitud y altura en el detalle; v6: lo programado solo se ve con el botón Programado; v5: cada frente con su color y el estado por tipo de línea — continua hecho, rayado ejecutado en la semana, puntos en proceso, guiones programado, doble línea falta —; uno, varios o todos los frentes a la vez en carriles, aviso de cruces, pantalla completa con Esc, el zoom se mantiene al cambiar de frente, pendiente en rojo en todos los frentes, lo ejecutado en la semana rayado y fondo satelital sin el aviso 'Map data not yet available' al acercar): eje del Tramo VII (KMZ Ejes_Chala@Puquio, punto cada 20 m) con progresivas,
+"""Parche 27/11 — Pestaña MAPA (v14: capacidad de acopios propuestos en la etiqueta y el detalle; v13: tipo Alojamiento; stock v4: Santa Cruz solo total despachado y el cemento de la planta; stock v3: levantamiento topográfico del agregado de micro en STOCK_AGREGADO_MICRO_LEVANTAMIENTO.xlsx, acopios en el mapa, stock y por producir en canteras y micro; stock v2: sin fuentes ni «ubicación marcada», base por traer en la planta de suelos; v11: stock de plantas y canteras en el detalle del punto y progresiva en la etiqueta; tipo Planta de concreto; v10: carriles como corte transversal — capas del pavimento al centro, cuneta pegada a la derecha y corte encima; solo cuentan los frentes que hay en la zona que se ve; v9: botón Ejecutado S-xx para ver lo ejecutado de la semana con rayado, igual que Programado; v8: canteras como área con su nombre, planta/agua/acopios como pines con símbolo y nombre; radio de área en la columna I de PUNTOS_MAPA.xlsx; v7: muros como barra al lado de la vía y alcantarillas como barra que la cruza, rellenas según avance, con longitud y altura en el detalle; v6: lo programado solo se ve con el botón Programado; v5: cada frente con su color y el estado por tipo de línea — continua hecho, rayado ejecutado en la semana, puntos en proceso, guiones programado, doble línea falta —; uno, varios o todos los frentes a la vez en carriles, aviso de cruces, pantalla completa con Esc, el zoom se mantiene al cambiar de frente, pendiente en rojo en todos los frentes, lo ejecutado en la semana rayado y fondo satelital sin el aviso 'Map data not yet available' al acercar): eje del Tramo VII (KMZ Ejes_Chala@Puquio, punto cada 20 m) con progresivas,
 avance por actividad (base, imprimación, micro 1ra/2da, corte XV, cunetas, alcantarillas, muros), lo programado de la
 semana, lo ejecutado día por día, los frentes de hoy (vista inicial) y los puntos fijos de PUNTOS_MAPA.xlsx.
 Fondo satelital/relieve (Esri) donde la página puede cargar imágenes externas; si no, se ve sin fondo.
@@ -7,7 +7,38 @@ import shutil
 from pathlib import Path
 
 PY_A = "json.dump(dict(estado=EST, restricciones=RX), open(OUT, 'w')"
-PY_ADD = '''# ---------- mapa: eje del Tramo VII y puntos fijos — parche 27/11 mapa · v2 (radio de área)
+PY_ADD = '''# ---------- mapa: eje del Tramo VII y puntos fijos — parche 27/11 mapa · v3 (radio y capacidad)
+try:
+    EST['eje'] = json.load(open(os.path.join(AQUI, 'assets', 'eje_tramo7.json'), encoding='utf-8'))
+except Exception as e:
+    print('mapa eje', e)
+try:
+    import openpyxl as _oxm
+    _pm = os.path.join(ROOT, '00 TABLET', 'WEB TABLERO', 'PUNTOS_MAPA.xlsx')
+    _PT = []
+    if os.path.exists(_pm):
+        for _r in _oxm.load_workbook(_pm, data_only=True).worksheets[0].iter_rows(min_row=5, values_only=True):
+            if len(_r) < 8 or not _r[2]:
+                continue
+            _k = None
+            _mm = re.search(r'(\\d+)\\s*\\+\\s*(\\d+(?:\\.\\d+)?)', str(_r[3] or ''))
+            if _mm:
+                _k = int(_mm.group(1)) * 1000 + float(_mm.group(2))
+            elif isinstance(_r[3], (int, float)):
+                _k = float(_r[3]) * (1000 if _r[3] < 1000 else 1)
+            _la = _r[5] if isinstance(_r[5], (int, float)) else None
+            _lo = _r[6] if isinstance(_r[6], (int, float)) else None
+            if _k is None and (_la is None or _lo is None):
+                continue
+            _ra = _r[8] if len(_r) > 8 and isinstance(_r[8], (int, float)) and _r[8] > 0 else None
+            _PT.append(dict(tipo=str(_r[1] or 'Otro').strip(), nombre=str(_r[2]).strip(), km=_k, lado=str(_r[4] or '').strip().upper(),
+                            lat=_la, lon=_lo, nota=str(_r[7]).strip() if _r[7] else None, radio=_ra,
+                            cap=(('{:,.0f}'.format(_r[9]) if isinstance(_r[9], (int, float)) else str(_r[9]).strip()) if len(_r) > 9 and _r[9] not in (None, '') else None)))
+    EST['puntos'] = _PT
+except Exception as e:
+    print('mapa puntos', e)
+'''
+PY_ADD_V2 = '''# ---------- mapa: eje del Tramo VII y puntos fijos — parche 27/11 mapa · v2 (radio de área)
 try:
     EST['eje'] = json.load(open(os.path.join(AQUI, 'assets', 'eje_tramo7.json'), encoding='utf-8'))
 except Exception as e:
@@ -38,7 +69,7 @@ except Exception as e:
     print('mapa puntos', e)
 '''
 
-FN = r"""/*mapa-v13*/(function(){const s=document.createElement('style');s.textContent=".mp-card .mp-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line2)}.mp-card .mp-bar .mp-lb{font-size:12px;color:var(--muted);margin-right:2px}.mp-chip{font:inherit;font-size:13px;font-weight:600;padding:6px 11px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.mp-chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.mp-chip.mp-sec{font-weight:500;color:var(--muted)}.mp-chip.mp-pg{border-style:dashed;border-width:1.5px}.mp-chip.mp-pg[aria-pressed=true]{border-style:solid}.mp-chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0;box-shadow:0 0 0 1.5px #fff}.mp-go{display:flex;gap:6px;margin-left:auto}.mp-go input{font:inherit;font-size:16px;width:150px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}#mp-map{height:min(72vh,760px);min-height:420px;background:var(--sunk);z-index:0}.mp-leg{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line2)}.mp-leg span{display:inline-flex;align-items:center;gap:6px}.mp-leg svg{flex:none}.mp-leg b.mp-dot{display:inline-block;width:12px;height:12px;border-radius:50%}.mp-leg b.mp-sq{display:inline-block;width:12px;height:12px;border-radius:2px}.mp-leg b.mp-mk{display:inline-block;width:24px;height:10px;border:2px solid var(--ink);box-sizing:border-box;border-radius:2px}.mp-leg b.mp-hx{display:inline-block;width:26px;height:9px;background:repeating-linear-gradient(45deg,var(--ink) 0 3px,#fff 3px 5.5px);box-shadow:0 0 0 1px var(--ink)}.mp-note{padding:8px 16px;font-size:12px;color:var(--warn);background:var(--warn-s)}.mp-km span{display:inline-block;transform:translate(-50%,-50%);background:rgba(17,22,33,.78);color:#fff;font:600 11px/1.3 var(--f-mono,monospace);padding:1px 5px;border-radius:4px;white-space:nowrap;pointer-events:none}.mp-km.mp-kc span{background:rgba(17,22,33,.55);font-size:10px;font-weight:500}.mp-pt span{display:inline-flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);min-width:24px;height:24px;padding:0 5px;border-radius:12px;color:#fff;font:700 11px/1 var(--f-body,sans-serif);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);white-space:nowrap}.mp-pt.mp-lg span{padding:0 8px}.mp-mu span,.mp-oa span{display:block;box-sizing:border-box;border:2.5px solid;box-shadow:0 0 0 2px #fff,0 1px 5px rgba(0,0,0,.6)}.mp-mu span{border-radius:2px}.mp-oa span{border-radius:6px}.mp-pop .mp-k{color:#5B6474}.mp-pop strong{font-weight:700}.mp-stk{margin-top:6px;padding-top:6px;border-top:1px solid #e5e7eb;max-width:290px}.mp-pop .mp-stk b{font-size:13px;margin:0}.mp-stk table{border-collapse:collapse;width:100%;margin:4px 0}.mp-stk td{padding:2px 0;font-size:12.5px;vertical-align:top}.mp-stk td+td{text-align:right;font-weight:700;padding-left:10px;white-space:nowrap}.mp-stk tr.bad td{color:#b91c1c}.mp-stk tr.s td{color:#6b7280;font-size:11.5px;padding:0 0 3px}.mp-stk small{display:block}.mp-stk small.w{color:#b45309}.mp-ptl em,.mp-area em{font-style:normal;font-weight:600;opacity:.8}.mp-pt2 .mp-pin{position:absolute;left:-15px;top:-39px;line-height:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}.mp-pt2 .mp-ptl{position:absolute;left:15px;top:-35px;white-space:nowrap;background:rgba(17,22,33,.86);color:#fff;font:700 12px/1.25 var(--f-body,sans-serif);padding:3px 8px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none}.mp-area span{display:inline-flex;align-items:center;gap:5px;transform:translate(-50%,6px);white-space:nowrap;color:#fff;font:700 12px/1.25 var(--f-body,sans-serif);padding:3px 9px 3px 6px;border-radius:999px;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}.mp-area span i{font-style:normal}#mp-map.mp-lo .mp-ptl,#mp-map.mp-lo .mp-area span i{display:none}#mp-map.mp-lo .mp-area span{padding:3px}.mp-fr span{display:inline-block;transform:translate(-50%,-130%);color:#fff;font:700 12px/1.3 var(--f-body,sans-serif);padding:3px 8px;border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.5);white-space:nowrap}.mp-pop{font:13px/1.45 var(--f-body,sans-serif);color:#111621;min-width:180px}.mp-pop b{display:block;font-size:14px;margin-bottom:2px}.mp-pop small{color:#5B6474}.mp-pop a{display:inline-block;margin-top:6px;font-weight:600}.mp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;padding:12px 16px}.mp-list button{font:inherit;text-align:left;padding:9px 11px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}.mp-list button small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.mp-int{padding:4px 16px 14px}.mp-int h3{font-size:13px;margin:8px 0 6px;color:var(--ink)}.mp-int p{margin:0;font-size:13px;color:var(--muted)}.mp-int button{display:flex;gap:10px;align-items:baseline;width:100%;font:inherit;font-size:13px;text-align:left;padding:8px 10px;margin-top:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}.mp-int button b{flex:none;min-width:86px;font-family:var(--f-mono,monospace);font-size:12px}.mp-int button.x b{color:var(--bad)}.mp-int button.c b{color:var(--warn)}.mp-card.mp-full{position:fixed;inset:0;z-index:9000;margin:0;border-radius:0;max-width:none;display:flex;flex-direction:column;background:var(--panel)}.mp-card.mp-full #mp-map{flex:1 1 auto;height:auto;min-height:0}.mp-card.mp-full>.card-h,.mp-card.mp-full .mp-int,.mp-card.mp-full .mp-list{display:none}.mp-card.mp-full .mp-bar{padding:8px 12px}.mp-card.mp-full .mp-leg{padding:6px 12px}";document.head.append(s)})();
+FN = r"""/*mapa-v14*/(function(){const s=document.createElement('style');s.textContent=".mp-card .mp-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line2)}.mp-card .mp-bar .mp-lb{font-size:12px;color:var(--muted);margin-right:2px}.mp-chip{font:inherit;font-size:13px;font-weight:600;padding:6px 11px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.mp-chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.mp-chip.mp-sec{font-weight:500;color:var(--muted)}.mp-chip.mp-pg{border-style:dashed;border-width:1.5px}.mp-chip.mp-pg[aria-pressed=true]{border-style:solid}.mp-chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0;box-shadow:0 0 0 1.5px #fff}.mp-go{display:flex;gap:6px;margin-left:auto}.mp-go input{font:inherit;font-size:16px;width:150px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}#mp-map{height:min(72vh,760px);min-height:420px;background:var(--sunk);z-index:0}.mp-leg{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line2)}.mp-leg span{display:inline-flex;align-items:center;gap:6px}.mp-leg svg{flex:none}.mp-leg b.mp-dot{display:inline-block;width:12px;height:12px;border-radius:50%}.mp-leg b.mp-sq{display:inline-block;width:12px;height:12px;border-radius:2px}.mp-leg b.mp-mk{display:inline-block;width:24px;height:10px;border:2px solid var(--ink);box-sizing:border-box;border-radius:2px}.mp-leg b.mp-hx{display:inline-block;width:26px;height:9px;background:repeating-linear-gradient(45deg,var(--ink) 0 3px,#fff 3px 5.5px);box-shadow:0 0 0 1px var(--ink)}.mp-note{padding:8px 16px;font-size:12px;color:var(--warn);background:var(--warn-s)}.mp-km span{display:inline-block;transform:translate(-50%,-50%);background:rgba(17,22,33,.78);color:#fff;font:600 11px/1.3 var(--f-mono,monospace);padding:1px 5px;border-radius:4px;white-space:nowrap;pointer-events:none}.mp-km.mp-kc span{background:rgba(17,22,33,.55);font-size:10px;font-weight:500}.mp-pt span{display:inline-flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);min-width:24px;height:24px;padding:0 5px;border-radius:12px;color:#fff;font:700 11px/1 var(--f-body,sans-serif);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);white-space:nowrap}.mp-pt.mp-lg span{padding:0 8px}.mp-mu span,.mp-oa span{display:block;box-sizing:border-box;border:2.5px solid;box-shadow:0 0 0 2px #fff,0 1px 5px rgba(0,0,0,.6)}.mp-mu span{border-radius:2px}.mp-oa span{border-radius:6px}.mp-pop .mp-k{color:#5B6474}.mp-pop strong{font-weight:700}.mp-stk{margin-top:6px;padding-top:6px;border-top:1px solid #e5e7eb;max-width:290px}.mp-pop .mp-stk b{font-size:13px;margin:0}.mp-stk table{border-collapse:collapse;width:100%;margin:4px 0}.mp-stk td{padding:2px 0;font-size:12.5px;vertical-align:top}.mp-stk td+td{text-align:right;font-weight:700;padding-left:10px;white-space:nowrap}.mp-stk tr.bad td{color:#b91c1c}.mp-stk tr.s td{color:#6b7280;font-size:11.5px;padding:0 0 3px}.mp-stk small{display:block}.mp-stk small.w{color:#b45309}.mp-ptl em,.mp-area em{font-style:normal;font-weight:600;opacity:.8}.mp-pt2 .mp-pin{position:absolute;left:-15px;top:-39px;line-height:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}.mp-pt2 .mp-ptl{position:absolute;left:15px;top:-35px;white-space:nowrap;background:rgba(17,22,33,.86);color:#fff;font:700 12px/1.25 var(--f-body,sans-serif);padding:3px 8px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none}.mp-area span{display:inline-flex;align-items:center;gap:5px;transform:translate(-50%,6px);white-space:nowrap;color:#fff;font:700 12px/1.25 var(--f-body,sans-serif);padding:3px 9px 3px 6px;border-radius:999px;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}.mp-area span i{font-style:normal}#mp-map.mp-lo .mp-ptl,#mp-map.mp-lo .mp-area span i{display:none}#mp-map.mp-lo .mp-area span{padding:3px}.mp-fr span{display:inline-block;transform:translate(-50%,-130%);color:#fff;font:700 12px/1.3 var(--f-body,sans-serif);padding:3px 8px;border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.5);white-space:nowrap}.mp-pop{font:13px/1.45 var(--f-body,sans-serif);color:#111621;min-width:180px}.mp-pop b{display:block;font-size:14px;margin-bottom:2px}.mp-pop small{color:#5B6474}.mp-pop a{display:inline-block;margin-top:6px;font-weight:600}.mp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;padding:12px 16px}.mp-list button{font:inherit;text-align:left;padding:9px 11px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}.mp-list button small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.mp-int{padding:4px 16px 14px}.mp-int h3{font-size:13px;margin:8px 0 6px;color:var(--ink)}.mp-int p{margin:0;font-size:13px;color:var(--muted)}.mp-int button{display:flex;gap:10px;align-items:baseline;width:100%;font:inherit;font-size:13px;text-align:left;padding:8px 10px;margin-top:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}.mp-int button b{flex:none;min-width:86px;font-family:var(--f-mono,monospace);font-size:12px}.mp-int button.x b{color:var(--bad)}.mp-int button.c b{color:var(--warn)}.mp-card.mp-full{position:fixed;inset:0;z-index:9000;margin:0;border-radius:0;max-width:none;display:flex;flex-direction:column;background:var(--panel)}.mp-card.mp-full #mp-map{flex:1 1 auto;height:auto;min-height:0}.mp-card.mp-full>.card-h,.mp-card.mp-full .mp-int,.mp-card.mp-full .mp-list{display:none}.mp-card.mp-full .mp-bar{padding:8px 12px}.mp-card.mp-full .mp-leg{padding:6px 12px}";document.head.append(s)})();
 let MAPI=null,LLP=null,EJE=null,MBASE='sat',MPROG=false;const MSEL=new Set(['hoy']);
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.mp-card.mp-full')&&window.__mpFull)window.__mpFull(false)});
 window.addEventListener('hashchange',()=>{document.body.style.overflow=''});
@@ -121,7 +152,7 @@ function renderMapa(){
   function stkHtml(s){if(!s||!(s.items||[]).length&&!s.nota)return '';return '<div class="mp-stk"><b>Stock</b>'+(s.t?'<small>'+mesc(s.t)+'</small>':'')+'<table>'+(s.items||[]).map(i=>'<tr'+(i.bad?' class="bad"':'')+'><td>'+mesc(i.l)+'</td><td>'+fmt(i.v,i.v%1?2:0)+' '+mesc(i.u||'')+'</td></tr>'+(i.s?'<tr class="s"><td colspan="2">'+mesc(i.s)+'</td></tr>':'')).join('')+'</table>'+(s.nota?'<small'+(s.warn?' class="w"':'')+'>'+mesc(s.nota)+'</small>':'')+'</div>'}
   function pts(){PT.clearLayers();const lo=()=>md.classList.toggle('mp-lo',MAPI.getZoom()<14);lo();if(!MAPI._mpLo){MAPI._mpLo=1;MAPI.on('zoomend',lo);MAPI.on('moveend',()=>{if(JSON.stringify(laneMap())!==LKEY)drawV(false)})}
     (EST.puntos||[]).forEach(p=>{const ll=(p.lat!=null&&p.lon!=null)?[p.lat,p.lon]:(p.km!=null?kOff(p.km,p.lado,30):null);if(!ll)return;const t=MPT[p.tipo]||MPT.Otro,c=t[1];
-      const pop='<div class="mp-pop"><b>'+mesc(p.nombre)+'</b><small>'+mesc(p.tipo)+(p.km!=null?' · km '+km(p.km):'')+(p.lado?' · '+mesc(p.lado):'')+'</small>'+(p.radio?prow('Área','radio aprox. '+fmt(p.radio)+' m'):'')+(p.nota?'<br><small>'+mesc(p.nota)+'</small>':'')+stkHtml(p.stock)+'<br>'+gmap(ll)+'</div>',kt=(p.km!=null?' · km '+km(p.km):'')+(p.stock?' <em>· ver stock</em>':'');
+      const pop='<div class="mp-pop"><b>'+mesc(p.nombre)+'</b><small>'+mesc(p.tipo)+(p.km!=null?' · km '+km(p.km):'')+(p.lado?' · '+mesc(p.lado):'')+'</small>'+(p.cap?prow('Capacidad','<strong>'+mesc(p.cap)+' m³</strong>'):'')+(p.radio&&!p.cap?prow('Área','radio aprox. '+fmt(p.radio)+' m'):'')+(p.nota?'<br><small>'+mesc(p.nota)+'</small>':'')+stkHtml(p.stock)+'<br>'+gmap(ll)+'</div>',kt=(p.km!=null?' · km '+km(p.km):'')+(p.stock?' <em>· ver stock</em>':'')+(p.cap?' <em>· cap. '+mesc(p.cap)+' m³</em>':'');
       if(p.radio){PT.addLayer(L.circle(ll,{radius:p.radio,color:c,weight:2.5,dashArray:'7 5',fillColor:c,fillOpacity:.15}).bindPopup(pop));
         PT.addLayer(L.marker([ll[0]-p.radio/110574,ll[1]],{icon:L.divIcon({className:'mp-area',html:'<span style="background:'+c+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">'+t[0]+'</svg><i>'+mesc(p.nombre)+kt+'</i></span>',iconSize:null,popupAnchor:[0,4]}),title:p.nombre}).bindPopup(pop));return}
       PT.addLayer(L.marker(ll,{icon:L.divIcon({className:'mp-pt2',html:'<div class="mp-pin">'+pinSvg(c,t[0],1)+'</div><span class="mp-ptl">'+mesc(p.nombre)+kt+'</span>',iconSize:null,popupAnchor:[0,-36]}),title:p.nombre,riseOnHover:true}).bindPopup(pop))})}
@@ -212,7 +243,7 @@ KP_X = "$('#kpis').style.display=(f||VIEW==='dia'||VIEW==='mapa')?'none':'';"   
 
 PY_OLD_TAIL = "            _PT.append(dict(tipo=str(_r[1] or 'Otro').strip(), nombre=str(_r[2]).strip(), km=_k, lado=str(_r[4] or '').strip().upper(),\n                            lat=_la, lon=_lo, nota=str(_r[7]).strip() if _r[7] else None))"
 PY_NEW_TAIL = "            _ra = _r[8] if len(_r) > 8 and isinstance(_r[8], (int, float)) and _r[8] > 0 else None\n            _PT.append(dict(tipo=str(_r[1] or 'Otro').strip(), nombre=str(_r[2]).strip(), km=_k, lado=str(_r[4] or '').strip().upper(),\n                            lat=_la, lon=_lo, nota=str(_r[7]).strip() if _r[7] else None, radio=_ra))"
-PY_OLD = PY_ADD.replace(' · v2 (radio de área)', '').replace(PY_NEW_TAIL, PY_OLD_TAIL)   # versión anterior (sin radio)
+PY_OLD = PY_ADD_V2.replace(' · v2 (radio de área)', '').replace(PY_NEW_TAIL, PY_OLD_TAIL)   # versión anterior (sin radio)
 
 
 PY_STK_OLD = r'''# ---------- mapa: stock en plantas y canteras — parche 28/11 stock puntos
@@ -828,8 +859,10 @@ except Exception as _e:
 
 
 def patch_py(s):
-    if 'parche 27/11 mapa · v2' not in s:
-        if PY_OLD in s:
+    if 'parche 27/11 mapa · v3' not in s:
+        if PY_ADD_V2 in s:
+            s = s.replace(PY_ADD_V2, PY_ADD, 1)
+        elif PY_OLD in s:
             s = s.replace(PY_OLD, PY_ADD, 1)
         else:
             assert s.count(PY_A) == 1, 'ancla json.dump final'
@@ -848,8 +881,8 @@ def patch_py(s):
 
 
 def patch_html(h):
-    if '/*mapa-v13*/' not in h:
-        for old in ('/*mapa-v12*/', '/*mapa-v11*/', '/*mapa-v10*/', '/*mapa-v9*/', '/*mapa-v8*/', '/*mapa-v7*/', '/*mapa-v6*/', '/*mapa-v5*/', '/*mapa-v4*/', '/*mapa-v3*/', '/*mapa-v2*/', '/*mapa-v1*/'):     # versiones anteriores: se reemplazan enteras
+    if '/*mapa-v14*/' not in h:
+        for old in ('/*mapa-v13*/', '/*mapa-v12*/', '/*mapa-v11*/', '/*mapa-v10*/', '/*mapa-v9*/', '/*mapa-v8*/', '/*mapa-v7*/', '/*mapa-v6*/', '/*mapa-v5*/', '/*mapa-v4*/', '/*mapa-v3*/', '/*mapa-v2*/', '/*mapa-v1*/'):     # versiones anteriores: se reemplazan enteras
             if old in h:
                 i = h.index(old)
                 j = h.index('function alertsCard(){', i)
@@ -912,9 +945,39 @@ def aplicar(motor):
                 if f0 != str(dv.formula1):
                     dv.formula1 = f0
                     nv += 1
-        if n or nv:
+        # 28/11: columna J «capacidad» y los dos acopios propuestos de base del km 282+500 (una sola vez)
+        na = 0
+        flag = Path(motor) / '_parches_aplicados' / '.acopios_base_2811'
+        if not ws['J4'].value:
+            import copy as _cp
+            ws['J4'].value = 'CAPACIDAD (m³, opcional)'
+            for a in ('font', 'fill', 'alignment', 'border'):
+                setattr(ws['J4'], a, _cp.copy(getattr(ws['I4'], a)))
+            for r in range(5, 65):
+                for a in ('font', 'fill', 'alignment', 'border'):
+                    setattr(ws.cell(r, 10), a, _cp.copy(getattr(ws.cell(r, 9), a)))
+            ws.column_dimensions['J'].width = 16
+            na += 1
+        if not flag.exists():
+            NUEVOS = [('Acopio', 'Acopio propuesto de base 1 (comunidad)', '282+480', 'IZQ', -14.725651, -74.071685,
+                       'Propuesto · terreno de la comunidad · área aprox. 1,470 m² · base con emulsión, pila de 2.5 a 3 m', 22, '2,100 – 2,400'),
+                      ('Acopio', 'Acopio propuesto de base 2 (privado)', '282+520', 'IZQ', -14.72522, -74.071476,
+                       'Propuesto · propiedad privada · área aprox. 1,080 m² · base con emulsión, pila de 2.5 a 3 m', 19, '1,500 – 1,700')]
+            ya = {str(ws.cell(r, 3).value or '').strip() for r in range(5, 65)}
+            for fila in NUEVOS:
+                if fila[1] in ya:
+                    continue
+                r = next((r for r in range(5, 65) if not ws.cell(r, 3).value), None)
+                if r is None:
+                    break
+                for c, v in zip(range(2, 11), fila):
+                    ws.cell(r, c).value = v
+                na += 1
+            flag.parent.mkdir(parents=True, exist_ok=True)
+            flag.write_text('ok', encoding='utf8')
+        if n or nv or na:
             wb.save(pm)
-            msg.append(f'PUNTOS_MAPA.xlsx (-{n} descargas, +{nv} lista)')
+            msg.append(f'PUNTOS_MAPA.xlsx (-{n} descargas, +{nv} lista, +{na} acopios/capacidad)')
     except Exception:
         pass
     return msg
