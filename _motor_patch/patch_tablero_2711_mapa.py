@@ -2314,6 +2314,24 @@ BT_BASE = ("    'base': [['Voladura del corte: la base emulsión solo avanza si 
            "             ['Cambio de cuchillas de las motoniveladoras.', 'Equipos', '', 'PENDIENTE']],\n")
 
 
+
+BT_MP = ("    'mp': [['Replanteo del componente de mejoramiento.', 'Topografía', '', 'PENDIENTE'],\n"
+         "           ['Cambio de llantas de la excavadora neumática.', 'Equipos', '', 'PENDIENTE'],\n"
+         "           ['Faltarán 4 viajes de arena y piedra.', 'Producción / cantera', '', 'PENDIENTE']],\n")
+
+
+def patch_bt_mp(s):
+    """build_tablero.py: restricciones vigentes del micropavimento (29/11)."""
+    if BT_MP in s:
+        return s
+    i = s.find("    'mp': [[")
+    if i < 0:
+        return s
+    j = s.find("]],\n", i)
+    if j < 0:
+        return s
+    return s[:i] + BT_MP + s[j + 4:]
+
 def patch_bt_base(s):
     """build_tablero.py: restricciones vigentes de la base estabilizada (29/11)."""
     if BT_BASE in s:
@@ -2330,7 +2348,7 @@ def patch_bt_base(s):
 def aplicar(motor):
     motor, msg = Path(motor), []
     aqui = Path(__file__).resolve().parent
-    for nom, fn in (('dash_data.py', patch_py), ('tablero.html', patch_html), ('build_tablero.py', lambda x: patch_bt_base(patch_bt(x)))):
+    for nom, fn in (('dash_data.py', patch_py), ('tablero.html', patch_html), ('build_tablero.py', lambda x: patch_bt_mp(patch_bt_base(patch_bt(x))))):
         f = motor / nom
         a = f.read_text(encoding='utf8')
         b = fn(a)
