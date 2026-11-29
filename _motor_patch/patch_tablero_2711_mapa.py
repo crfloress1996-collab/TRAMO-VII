@@ -2256,7 +2256,7 @@ def patch_py(s):
     if 'parche 29/11 limpiar fuentes' not in s:
         assert s.count(PY_A) == 1, 'ancla json.dump final'
         s = s.replace(PY_A, PY_CLN + PY_A, 1)
-    if DD_OLD in s:
+    if DD_OLD in s and 'parche 29/11 longitud escrita a mano' not in s:
         s = s.replace(DD_OLD, DD_NEW, 1)
     return s
 
