@@ -2281,10 +2281,27 @@ def patch_bt(s):
     return s[:i] + "    'co': [],   # restricciones del corte: tabla de la hoja PLAN SEMANAL del F-12\n" + s[j + 4:]
 
 
+BT_BASE = ("    'base': [['Voladura del corte: la base emulsión solo avanza si el corte libera el km 284 (T-23).', 'Residente / Corte', '', 'PENDIENTE'],\n"
+           "             ['Cambio de cuchillas de las motoniveladoras.', 'Equipos', '', 'PENDIENTE']],\n")
+
+
+def patch_bt_base(s):
+    """build_tablero.py: restricciones vigentes de la base estabilizada (29/11)."""
+    if BT_BASE in s:
+        return s
+    i = s.find("    'base': [[")
+    if i < 0:
+        return s
+    j = s.find("]],\n", i)
+    if j < 0:
+        return s
+    return s[:i] + BT_BASE + s[j + 4:]
+
+
 def aplicar(motor):
     motor, msg = Path(motor), []
     aqui = Path(__file__).resolve().parent
-    for nom, fn in (('dash_data.py', patch_py), ('tablero.html', patch_html), ('build_tablero.py', patch_bt)):
+    for nom, fn in (('dash_data.py', patch_py), ('tablero.html', patch_html), ('build_tablero.py', lambda x: patch_bt_base(patch_bt(x)))):
         f = motor / nom
         a = f.read_text(encoding='utf8')
         b = fn(a)
