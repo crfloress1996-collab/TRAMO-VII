@@ -101,7 +101,7 @@ except Exception as e:
     print('mapa puntos', e)
 '''
 
-FN = r"""/*mapa-v25*/(function(){const s=document.createElement('style');s.textContent=".mp-card .mp-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line2)}.mp-card .mp-bar .mp-lb{font-size:12px;color:var(--muted);margin-right:2px}.mp-chip{font:inherit;font-size:13px;font-weight:600;padding:6px 11px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.mp-chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.mp-chip.mp-sec{font-weight:500;color:var(--muted)}.mp-chip.mp-pg{border-style:dashed;border-width:1.5px}.mp-chip.mp-pg[aria-pressed=true]{border-style:solid}.mp-chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0;box-shadow:0 0 0 1.5px #fff}.mp-go{display:flex;gap:6px;margin-left:auto}.mp-go input{font:inherit;font-size:16px;width:150px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}#mp-map{height:min(72vh,760px);min-height:420px;background:var(--sunk);z-index:0}.mp-leg{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line2)}.mp-leg span{display:inline-flex;align-items:center;gap:6px}.mp-leg svg{flex:none}.mp-leg b.mp-dot{display:inline-block;width:12px;height:12px;border-radius:50%}.mp-leg b.mp-sq{display:inline-block;width:12px;height:12px;border-radius:2px}.mp-leg b.mp-mk{display:inline-block;width:24px;height:10px;border:2px solid var(--ink);box-sizing:border-box;border-radius:2px}.mp-leg b.mp-hx{display:inline-block;width:26px;height:9px;background:repeating-linear-gradient(45deg,var(--ink) 0 3px,#fff 3px 5.5px);box-shadow:0 0 0 1px var(--ink)}.mp-note{padding:8px 16px;font-size:12px;color:var(--warn);background:var(--warn-s)}.mp-km span{display:inline-block;transform:translate(-50%,-50%);background:rgba(17,22,33,.78);color:#fff;font:600 11px/1.3 var(--f-mono,monospace);padding:1px 5px;border-radius:4px;white-space:nowrap;pointer-events:none}.mp-km.mp-kc span{background:rgba(17,22,33,.55);font-size:10px;font-weight:500}.mp-pt span{display:inline-flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);min-width:24px;height:24px;padding:0 5px;border-radius:12px;color:#fff;font:700 11px/1 var(--f-body,sans-serif);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);white-space:nowrap}.mp-pt.mp-lg span{padding:0 8px}.mp-mu span,.mp-oa span{display:block;box-sizing:border-box;border:2.5px solid;box-shadow:0 0 0 2px #fff,0 1px 5px rgba(0,0,0,.6)}.mp-mu span{border-radius:2px}.mp-oa span{border-radius:6px}.mp-pop .mp-k{color:#5B6474}.mp-pop strong{font-weight:700}.mp-foto img{display:block;width:100%;max-width:270px;margin-top:8px;border-radius:6px;cursor:zoom-in}.mp-foto small{display:block;color:#5B6474;font-size:11px;margin-top:2px}.mp-lbx{position:fixed;inset:0;z-index:10050;background:rgba(10,12,18,.88);display:flex;align-items:center;justify-content:center;cursor:zoom-out}.mp-lbx img{max-width:94vw;max-height:92vh;border-radius:6px;box-shadow:0 4px 30px rgba(0,0,0,.6)}.mp-cnt{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:#dc2626;color:#fff;font-size:11px;line-height:18px;text-align:center}.mp-eq .mp-ptl{background:rgba(127,29,29,.92)}.mp-vl{width:0!important;height:0!important}.mp-vl span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;background:var(--c);color:#111621;font:800 11.5px/1.2 var(--f-body,sans-serif);padding:3px 9px;border-radius:12px;border:2px solid #111621;box-shadow:0 1px 5px rgba(0,0,0,.5);cursor:pointer}.mp-vh{margin:8px 0 2px;padding-top:6px;border-top:1px solid #E2E5EA;font-weight:700;font-size:12px;color:#111621}.mp-vr{display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:center;font-size:12px;margin:5px 0}.mp-vr span{color:#3B4352}.mp-vr b{font-weight:700;text-align:right}.mp-vr i{grid-column:1/-1;display:block;height:6px;margin-top:2px;background:#EDEFF3;border-radius:3px;overflow:hidden}.mp-vr i u{display:block;height:100%}.mp-vr small{grid-column:1/-1;color:#5B6474;font-size:11px}.mp-cnv{background:#ca8a04}.mp-dc{visibility:hidden!important}.mp-area span i.mp-dc{display:none!important}.mp-pt2.mp-sm .mp-pin{left:-11px;top:-28px}.mp-pt2.mp-sm .mp-ptl{left:11px;top:-26px;font-size:11px;padding:2px 6px}.capz{margin-top:6px;font-size:13.5px;color:var(--ink)}.capz span{color:var(--muted);margin-right:6px}.capz b{font-weight:700}.rc-h h3{margin-top:2px}.rc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:12px}.rc-t{font-weight:700;font-size:13px;color:var(--ink);margin-bottom:4px}.rc-l{list-style:none;margin:0;padding:0}.rc-l li{display:flex;flex-direction:column;gap:1px;padding:7px 0;border-top:1px solid var(--line2)}.rc-l li b{font-weight:600;font-size:13.5px;color:var(--ink)}.rc-l li small{color:var(--muted);font-size:12px}.rc-l li.rc-bad b{color:var(--bad)}.rc-l li.rc-bad small{color:var(--bad)}.rc-l li.rc-warn b,.rc-l li.rc-warn small{color:var(--warn)}.rc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.rc-sum{display:flex;gap:10px;flex-wrap:wrap}.rc-k{border:1px solid var(--line);border-radius:8px;padding:7px 14px;min-width:118px;background:var(--sunk)}.rc-k span{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}.rc-k b{display:block;font-family:var(--f-disp);font-size:24px;line-height:1.15;font-weight:700;color:var(--ink)}.rc-k small{display:block;font-size:11.5px;color:var(--muted)}.rc-k.bad{border-color:#E7B7B1;background:var(--bad-s)}.rc-k.bad small{color:var(--bad);font-weight:600}.rc-k.ok small{color:var(--ok);font-weight:600}.rc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px;margin-top:16px}.rc-t{font-weight:700;font-size:12px;color:var(--ink);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}.rc-tb{width:100%;border-collapse:collapse;font-size:13px}.rc-tb th{font-size:10.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.rc-tb th.r,.rc-tb td.r{text-align:right}.rc-tb td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:top}.rc-tb td b{display:block;font-weight:600;color:var(--ink)}.rc-tb td small{display:block;color:var(--muted);font-size:11.5px}.rc-tb td.num{font-family:var(--f-mono);font-size:13px}.rc-b{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11.5px;font-weight:600;white-space:nowrap}.rc-b.ok{background:var(--ok-s);color:var(--ok)}.rc-b.bad{background:var(--bad-s);color:var(--bad)}.rc-b.warn{background:var(--warn-s);color:var(--warn)}.rc-tb tr.rc-x td b{color:var(--bad)}.mq-tb td.mq-f{color:var(--bad);font-weight:700;background:var(--bad-s)}.mq-tb td.mq-t{font-weight:700}.mq-tb td.mq-p{color:var(--navy);font-weight:700;background:var(--navy-s)}.rc-tb tr.mq-sum td{border-top:2px solid var(--line);font-weight:700}.mq-n{margin-top:8px;font-size:12px;color:var(--muted)}.mc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.mc-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px}.mc-big{text-align:right;border-radius:8px;padding:6px 12px;background:var(--sunk);border:1px solid var(--line)}.mc-big span{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}.mc-big b{font-family:var(--f-disp);font-size:22px;font-weight:700;white-space:nowrap}.mc-big.bad{background:var(--bad-s);border-color:#E7B7B1}.mc-big.bad b{color:var(--bad)}.mc-big.warn{background:var(--warn-s);border-color:#E9D3A6}.mc-big.warn b{color:var(--warn)}.mc-big.ok b{color:var(--ok)}.mc-r{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:7px 0;border-top:1px solid var(--line2);font-size:13px}.mc-r span{color:var(--muted)}.mc-r b{font-weight:600;color:var(--ink);text-align:right}.mc-r small{grid-column:1/-1;color:var(--muted);font-size:11.5px;text-align:right}.mc-r.bad b{color:var(--bad)}.mc-r.muted b{color:var(--muted);font-weight:500}.mc-pedir{margin-top:10px;border-radius:8px;padding:9px 12px;display:flex;flex-direction:column;gap:2px}.mc-pedir span{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}.mc-pedir b{font-size:15px}.mc-pedir small{font-size:12px}.mc-pedir.bad{background:var(--bad-s);color:var(--bad)}.mc-pedir.warn{background:var(--amber-s);color:var(--amber)}.mc-pedir.ok{background:var(--ok-s);color:var(--ok)}.mc-n{margin-top:8px;font-size:11.5px;color:var(--muted)}.nav-sep{height:1px;background:var(--line);margin:6px 0}.mc-pl{display:flex;flex-direction:column;gap:3px;margin:6px 0 2px}.mc-pl div{display:flex;justify-content:space-between;gap:10px;font-size:13px}.mc-pl div span{text-transform:none;letter-spacing:0;font-weight:500;font-size:13px}.mc-lg{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:2px 0 8px}.mc-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}.mc-lg i.p,.mc-c.p{background:var(--amber-s);color:var(--amber);border:1px dashed var(--amber)}.mc-lg i.q,.mc-c.q{background:var(--navy-s);color:var(--navy)}.mc-c{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;font-weight:700;margin-left:3px}.mp-stk{margin-top:6px;padding-top:6px;border-top:1px solid #e5e7eb;max-width:290px}.mp-pop .mp-stk b{font-size:13px;margin:0}.mp-stk table{border-collapse:collapse;width:100%;margin:4px 0}.mp-stk td{padding:2px 0;font-size:12.5px;vertical-align:top}.mp-stk td+td{text-align:right;font-weight:700;padding-left:10px;white-space:nowrap}.mp-stk tr.bad td{color:#b91c1c}.mp-stk tr.s td{color:#6b7280;font-size:11.5px;padding:0 0 3px}.mp-stk small{display:block}.mp-stk small.w{color:#b45309}.mp-ptl em,.mp-area em{font-style:normal;font-weight:600;opacity:.8}.mp-pt2 .mp-pin{position:absolute;left:-15px;top:-39px;line-height:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}.mp-pt2 .mp-ptl{position:absolute;left:15px;top:-35px;white-space:nowrap;background:rgba(17,22,33,.86);color:#fff;font:700 12px/1.25 var(--f-body,sans-serif);padding:3px 8px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none}.mp-area span{display:inline-flex;align-items:center;gap:5px;transform:translate(-50%,6px);white-space:nowrap;color:#fff;font:700 12px/1.25 var(--f-body,sans-serif);padding:3px 9px 3px 6px;border-radius:999px;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}.mp-area span i{font-style:normal}#mp-map.mp-lo .mp-ptl,#mp-map.mp-lo .mp-area span i{display:none}#mp-map.mp-lo .mp-area span{padding:3px}.mp-fr span{display:inline-block;transform:translate(-50%,-130%);color:#fff;font:700 12px/1.3 var(--f-body,sans-serif);padding:3px 8px;border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.5);white-space:nowrap}.mp-pop{font:13px/1.45 var(--f-body,sans-serif);color:#111621;min-width:180px}.mp-pop b{display:block;font-size:14px;margin-bottom:2px}.mp-pop small{color:#5B6474}.mp-pop a{display:inline-block;margin-top:6px;font-weight:600}.mp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;padding:12px 16px}.mp-list button{font:inherit;text-align:left;padding:9px 11px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}.mp-list button small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.mp-int{padding:4px 16px 14px}.mp-int h3{font-size:13px;margin:8px 0 6px;color:var(--ink)}.mp-int p{margin:0;font-size:13px;color:var(--muted)}.mp-int button{display:flex;gap:10px;align-items:baseline;width:100%;font:inherit;font-size:13px;text-align:left;padding:8px 10px;margin-top:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}.mp-int button b{flex:none;min-width:86px;font-family:var(--f-mono,monospace);font-size:12px}.mp-int button.x b{color:var(--bad)}.mp-int button.c b{color:var(--warn)}.mp-card.mp-full{position:fixed;inset:0;z-index:9000;margin:0;border-radius:0;max-width:none;display:flex;flex-direction:column;background:var(--panel)}.mp-card.mp-full #mp-map{flex:1 1 auto;height:auto;min-height:0}.mp-card.mp-full>.card-h,.mp-card.mp-full .mp-int,.mp-card.mp-full .mp-list{display:none}.mp-card.mp-full .mp-bar{padding:8px 12px}.mp-card.mp-full .mp-leg{padding:6px 12px}";document.head.append(s)})();
+FN = r"""/*mapa-v26*/(function(){const s=document.createElement('style');s.textContent=".mp-card .mp-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line2)}.mp-card .mp-bar .mp-lb{font-size:12px;color:var(--muted);margin-right:2px}.mp-chip{font:inherit;font-size:13px;font-weight:600;padding:6px 11px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.mp-chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.mp-chip.mp-sec{font-weight:500;color:var(--muted)}.mp-chip.mp-pg{border-style:dashed;border-width:1.5px}.mp-chip.mp-pg[aria-pressed=true]{border-style:solid}.mp-chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0;box-shadow:0 0 0 1.5px #fff}.mp-go{display:flex;gap:6px;margin-left:auto}.mp-go input{font:inherit;font-size:16px;width:150px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}#mp-map{height:min(72vh,760px);min-height:420px;background:var(--sunk);z-index:0}.mp-leg{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line2)}.mp-leg span{display:inline-flex;align-items:center;gap:6px}.mp-leg svg{flex:none}.mp-leg b.mp-dot{display:inline-block;width:12px;height:12px;border-radius:50%}.mp-leg b.mp-sq{display:inline-block;width:12px;height:12px;border-radius:2px}.mp-leg b.mp-mk{display:inline-block;width:24px;height:10px;border:2px solid var(--ink);box-sizing:border-box;border-radius:2px}.mp-leg b.mp-hx{display:inline-block;width:26px;height:9px;background:repeating-linear-gradient(45deg,var(--ink) 0 3px,#fff 3px 5.5px);box-shadow:0 0 0 1px var(--ink)}.mp-note{padding:8px 16px;font-size:12px;color:var(--warn);background:var(--warn-s)}.mp-km span{display:inline-block;transform:translate(-50%,-50%);background:rgba(17,22,33,.78);color:#fff;font:600 11px/1.3 var(--f-mono,monospace);padding:1px 5px;border-radius:4px;white-space:nowrap;pointer-events:none}.mp-km.mp-kc span{background:rgba(17,22,33,.55);font-size:10px;font-weight:500}.mp-pt span{display:inline-flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);min-width:24px;height:24px;padding:0 5px;border-radius:12px;color:#fff;font:700 11px/1 var(--f-body,sans-serif);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);white-space:nowrap}.mp-pt.mp-lg span{padding:0 8px}.mp-mu span,.mp-oa span{display:block;box-sizing:border-box;border:2.5px solid;box-shadow:0 0 0 2px #fff,0 1px 5px rgba(0,0,0,.6)}.mp-mu span{border-radius:2px}.mp-oa span{border-radius:6px}.mp-pop .mp-k{color:#5B6474}.mp-pop strong{font-weight:700}.mp-foto img{display:block;width:100%;max-width:270px;margin-top:8px;border-radius:6px;cursor:zoom-in}.mp-foto small{display:block;color:#5B6474;font-size:11px;margin-top:2px}.mp-lbx{position:fixed;inset:0;z-index:10050;background:rgba(10,12,18,.88);display:flex;align-items:center;justify-content:center;cursor:zoom-out}.mp-lbx img{max-width:94vw;max-height:92vh;border-radius:6px;box-shadow:0 4px 30px rgba(0,0,0,.6)}.mp-cnt{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:#dc2626;color:#fff;font-size:11px;line-height:18px;text-align:center}.mp-eq .mp-ptl{background:rgba(127,29,29,.92)}.mp-vl{width:0!important;height:0!important}.mp-vl span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;background:var(--c);color:#111621;font:800 11.5px/1.2 var(--f-body,sans-serif);padding:3px 9px;border-radius:12px;border:2px solid #111621;box-shadow:0 1px 5px rgba(0,0,0,.5);cursor:pointer}.mp-vh{margin:8px 0 2px;padding-top:6px;border-top:1px solid #E2E5EA;font-weight:700;font-size:12px;color:#111621}.mp-vr{display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:center;font-size:12px;margin:5px 0}.mp-vr span{color:#3B4352}.mp-vr b{font-weight:700;text-align:right}.mp-vr i{grid-column:1/-1;display:block;height:6px;margin-top:2px;background:#EDEFF3;border-radius:3px;overflow:hidden}.mp-vr i u{display:block;height:100%}.mp-vr small{grid-column:1/-1;color:#5B6474;font-size:11px}.mp-cnv{background:#ca8a04}.mp-dc{visibility:hidden!important}.mp-area span i.mp-dc{display:none!important}.mp-pt2.mp-sm .mp-pin{left:-11px;top:-28px}.mp-pt2.mp-sm .mp-ptl{left:11px;top:-26px;font-size:11px;padding:2px 6px}.capz{margin-top:6px;font-size:13.5px;color:var(--ink)}.capz span{color:var(--muted);margin-right:6px}.capz b{font-weight:700}.rc-h h3{margin-top:2px}.rc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:12px}.rc-t{font-weight:700;font-size:13px;color:var(--ink);margin-bottom:4px}.rc-l{list-style:none;margin:0;padding:0}.rc-l li{display:flex;flex-direction:column;gap:1px;padding:7px 0;border-top:1px solid var(--line2)}.rc-l li b{font-weight:600;font-size:13.5px;color:var(--ink)}.rc-l li small{color:var(--muted);font-size:12px}.rc-l li.rc-bad b{color:var(--bad)}.rc-l li.rc-bad small{color:var(--bad)}.rc-l li.rc-warn b,.rc-l li.rc-warn small{color:var(--warn)}.rc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.rc-sum{display:flex;gap:10px;flex-wrap:wrap}.rc-k{border:1px solid var(--line);border-radius:8px;padding:7px 14px;min-width:118px;background:var(--sunk)}.rc-k span{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}.rc-k b{display:block;font-family:var(--f-disp);font-size:24px;line-height:1.15;font-weight:700;color:var(--ink)}.rc-k small{display:block;font-size:11.5px;color:var(--muted)}.rc-k.bad{border-color:#E7B7B1;background:var(--bad-s)}.rc-k.bad small{color:var(--bad);font-weight:600}.rc-k.ok small{color:var(--ok);font-weight:600}.rc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px;margin-top:16px}.rc-t{font-weight:700;font-size:12px;color:var(--ink);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}.rc-tb{width:100%;border-collapse:collapse;font-size:13px}.rc-tb th{font-size:10.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.rc-tb th.r,.rc-tb td.r{text-align:right}.rc-tb td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:top}.rc-tb td b{display:block;font-weight:600;color:var(--ink)}.rc-tb td small{display:block;color:var(--muted);font-size:11.5px}.rc-tb td.num{font-family:var(--f-mono);font-size:13px}.rc-b{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11.5px;font-weight:600;white-space:nowrap}.rc-b.ok{background:var(--ok-s);color:var(--ok)}.rc-b.bad{background:var(--bad-s);color:var(--bad)}.rc-b.warn{background:var(--warn-s);color:var(--warn)}.rc-tb tr.rc-x td b{color:var(--bad)}.mq-tb td.mq-f{color:var(--bad);font-weight:700;background:var(--bad-s)}.mq-tb td.mq-t{font-weight:700}.mq-tb td.mq-p{color:var(--navy);font-weight:700;background:var(--navy-s)}.rc-tb tr.mq-sum td{border-top:2px solid var(--line);font-weight:700}.mq-n{margin-top:8px;font-size:12px;color:var(--muted)}.mc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.mc-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px}.mc-big{text-align:right;border-radius:8px;padding:6px 12px;background:var(--sunk);border:1px solid var(--line)}.mc-big span{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}.mc-big b{font-family:var(--f-disp);font-size:22px;font-weight:700;white-space:nowrap}.mc-big.bad{background:var(--bad-s);border-color:#E7B7B1}.mc-big.bad b{color:var(--bad)}.mc-big.warn{background:var(--warn-s);border-color:#E9D3A6}.mc-big.warn b{color:var(--warn)}.mc-big.ok b{color:var(--ok)}.mc-r{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:7px 0;border-top:1px solid var(--line2);font-size:13px}.mc-r span{color:var(--muted)}.mc-r b{font-weight:600;color:var(--ink);text-align:right}.mc-r small{grid-column:1/-1;color:var(--muted);font-size:11.5px;text-align:right}.mc-r.bad b{color:var(--bad)}.mc-r.muted b{color:var(--muted);font-weight:500}.mc-pedir{margin-top:10px;border-radius:8px;padding:9px 12px;display:flex;flex-direction:column;gap:2px}.mc-pedir span{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}.mc-pedir b{font-size:15px}.mc-pedir small{font-size:12px}.mc-pedir.bad{background:var(--bad-s);color:var(--bad)}.mc-pedir.warn{background:var(--amber-s);color:var(--amber)}.mc-pedir.ok{background:var(--ok-s);color:var(--ok)}.mc-n{margin-top:8px;font-size:11.5px;color:var(--muted)}.nav-sep{height:1px;background:var(--line);margin:6px 0}.mc-pl{display:flex;flex-direction:column;gap:3px;margin:6px 0 2px}.mc-pl div{display:flex;justify-content:space-between;gap:10px;font-size:13px}.mc-pl div span{text-transform:none;letter-spacing:0;font-weight:500;font-size:13px}.mc-lg{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:2px 0 8px}.mc-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}.mc-lg i.p,.mc-c.p{background:var(--amber-s);color:var(--amber);border:1px dashed var(--amber)}.mc-lg i.q,.mc-c.q{background:var(--navy-s);color:var(--navy)}.mc-c{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;font-weight:700;margin-left:3px}.mp-stk{margin-top:6px;padding-top:6px;border-top:1px solid #e5e7eb;max-width:290px}.mp-pop .mp-stk b{font-size:13px;margin:0}.mp-stk table{border-collapse:collapse;width:100%;margin:4px 0}.mp-stk td{padding:2px 0;font-size:12.5px;vertical-align:top}.mp-stk td+td{text-align:right;font-weight:700;padding-left:10px;white-space:nowrap}.mp-stk tr.bad td{color:#b91c1c}.mp-stk tr.s td{color:#6b7280;font-size:11.5px;padding:0 0 3px}.mp-stk small{display:block}.mp-stk small.w{color:#b45309}.mp-ptl em,.mp-area em{font-style:normal;font-weight:600;opacity:.8}.mp-pt2 .mp-pin{position:absolute;left:-15px;top:-39px;line-height:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}.mp-pt2 .mp-ptl{position:absolute;left:15px;top:-35px;white-space:nowrap;background:rgba(17,22,33,.86);color:#fff;font:700 12px/1.25 var(--f-body,sans-serif);padding:3px 8px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none}.mp-area span{display:inline-flex;align-items:center;gap:5px;transform:translate(-50%,6px);white-space:nowrap;color:#fff;font:700 12px/1.25 var(--f-body,sans-serif);padding:3px 9px 3px 6px;border-radius:999px;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}.mp-area span i{font-style:normal}#mp-map.mp-lo .mp-ptl,#mp-map.mp-lo .mp-area span i{display:none}#mp-map.mp-lo .mp-area span{padding:3px}.mp-fr span{display:inline-block;transform:translate(-50%,-130%);color:#fff;font:700 12px/1.3 var(--f-body,sans-serif);padding:3px 8px;border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.5);white-space:nowrap}.mp-pop{font:13px/1.45 var(--f-body,sans-serif);color:#111621;min-width:180px}.mp-pop b{display:block;font-size:14px;margin-bottom:2px}.mp-pop small{color:#5B6474}.mp-pop a{display:inline-block;margin-top:6px;font-weight:600}.mp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;padding:12px 16px}.mp-list button{font:inherit;text-align:left;padding:9px 11px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}.mp-list button small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.mp-int{padding:4px 16px 14px}.mp-int h3{font-size:13px;margin:8px 0 6px;color:var(--ink)}.mp-int p{margin:0;font-size:13px;color:var(--muted)}.mp-int button{display:flex;gap:10px;align-items:baseline;width:100%;font:inherit;font-size:13px;text-align:left;padding:8px 10px;margin-top:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}.mp-int button b{flex:none;min-width:86px;font-family:var(--f-mono,monospace);font-size:12px}.mp-int button.x b{color:var(--bad)}.mp-int button.c b{color:var(--warn)}.mp-card.mp-full{position:fixed;inset:0;z-index:9000;margin:0;border-radius:0;max-width:none;display:flex;flex-direction:column;background:var(--panel)}.mp-card.mp-full #mp-map{flex:1 1 auto;height:auto;min-height:0}.mp-card.mp-full>.card-h,.mp-card.mp-full .mp-int,.mp-card.mp-full .mp-list{display:none}.mp-card.mp-full .mp-bar{padding:8px 12px}.mp-card.mp-full .mp-leg{padding:6px 12px}";document.head.append(s)})();
 let MAPI=null,LLP=null,EJE=null,MBASE='sat',MPROG=false;const MSEL=new Set(['hoy']);
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.mp-card.mp-full')&&window.__mpFull)window.__mpFull(false)});
 window.addEventListener('hashchange',()=>{document.body.style.overflow=''});
@@ -171,7 +171,7 @@ function renderMaq(){const v=$('#view');v.textContent='';const box=viewHead('Maq
 function renderMat(){const v=$('#view');v.textContent='';const box=viewHead('Materiales críticos');const M=EST.matcrit||{items:[]},IT=M.items||[];
   const PL={cisterna:'cisternas','tráiler':'tráileres'},env=(x,n)=>n!=null?n+' '+(n===1?(x.envio||'envío'):(PL[x.envio]||((x.envio||'envío')+'s'))):'';
   const DN=['dom','lun','mar','mié','jue','vie','sáb'],dl=s=>{const d=D(s);return DN[d.getDay()]+' '+fdm(d)};
-  const q2=(x,p)=>p.env!=null?env(x,p.env):fmt(p.cant)+' '+(x.und||'');
+  const q2=(x,p)=>p.env!=null?env(x,p.env):fmt(p.cant)+' '+(x.und||'');const sg=(x,p)=>!p.sig?'':(p.env!=null&&p.sig<p.env)?' ('+p.sig+' para la semana siguiente)':' · semana siguiente';
   const it0=IT.find(x=>x.semana),SW=it0?it0.semana:null;
   const c=el('section','card');const h=el('div','fhead');const l=el('div');l.append(el('div','eyebrow','Stock, consumo y pedido · al '+(M.fecha?fdm(D(M.fecha)):'')),el('h2',null,'Materiales críticos'));h.append(l);
   const cp=el('button','chip neu','Copiar pedido');cp.style.cursor='pointer';h.append(cp);c.append(h);
@@ -182,14 +182,14 @@ function renderMat(){const v=$('#view');v.textContent='';const box=viewHead('Mat
     const bg=el('div','mc-big '+st);bg.append(el('span',null,'Alcanza'),el('b',null,x.dias!=null?fmt(x.dias,1)+' días':'—'));hh.append(bg);b.append(hh);
     const row=(k,val,sub,cls)=>{const r=el('div','mc-r '+(cls||''));r.append(el('span',null,k),el('b',null,val));if(sub)r.append(el('small',null,sub));b.append(r)};
     row('Stock',x.stock!=null?fmt(x.stock)+' '+u:'—',[x.stock_f?'al '+fdm(D(x.stock_f)):'',x.minimo?'mínimo '+fmt(x.minimo)+' '+u:''].filter(Boolean).join(' · '),x.stock!=null&&x.minimo&&x.stock<x.minimo?'bad':'');
-    row('Consumo',x.consumo?fmt(x.consumo,x.consumo<20?1:0)+' '+u+' por día':'—',[x.consumo_sem?fmt(x.consumo_sem)+' '+u+' por semana':'',x.nota&&/por semana/.test(x.nota)?x.nota:''].filter(Boolean).join(' · '));
+    row('Consumo',x.consumo?fmt(x.consumo,x.consumo<20?1:0)+' '+u+' por día':'—',[x.consumo_sem?fmt(x.consumo_sem)+' '+u+' por semana':'',x.proy?fmt(x.proy.bach)+' bachadas por día × '+fmt(x.proy.pb)+' '+u:'',x.nota&&/por semana/.test(x.nota)?x.nota:''].filter(Boolean).join(' · '));
     row('Falta para terminar',x.falta!=null?fmt(x.falta)+' '+u:'—',x.falta_env?'≈ '+env(x,x.falta_env):'');
     if(x.prog&&x.prog.length)row('Ya pedido',x.prog.map(p=>dl(p.fecha)+' · '+q2(x,p)).join(' · '));
     if(x.pedir){const q=x.pedir,has=q.cant>0;const r=el('div','mc-pedir '+(has?(st==='bad'?'bad':'warn'):'ok'));
       r.append(el('span',null,'Pedido para la semana'+(x.semana?' · '+dl(x.semana[0])+' a '+dl(x.semana[1]):'')),el('b',null,has?(q.env?env(x,q.env)+' · ':'')+fmt(q.cant)+' '+u:'no hace falta pedir'));
-      if(has){const ul=el('div','mc-pl');(x.plan||[]).forEach(p=>{const i=el('div');i.append(el('span',null,'llega '+dl(p.fecha)),el('b',null,q2(x,p)));ul.append(i)});r.append(ul);
-        const ex=[q.antes?'pedir antes del '+fdm(D(q.antes)):'',x.adel?'incluye la mitad de la semana siguiente':''].filter(Boolean).join(' · ');if(ex)r.append(el('small',null,ex));
-        lines.push('• '+x.nombre+(x.destino?' → '+x.destino:'')+': '+(q.env?env(x,q.env)+' ('+fmt(q.cant)+' '+u+')':fmt(q.cant)+' '+u)+((x.plan||[]).length?' · '+(x.plan||[]).map(p=>dl(p.fecha)+' '+q2(x,p)).join(', '):''))}
+      if(has){const ul=el('div','mc-pl');(x.plan||[]).forEach(p=>{const i=el('div');i.append(el('span',null,'llega '+dl(p.fecha)),el('b',null,q2(x,p)+sg(x,p)));ul.append(i)});r.append(ul);
+        const ex=[q.antes?(q.antes<=(M.fecha||'')?'pedir ya':'pedir antes del '+fdm(D(q.antes))):'',x.adel_env?'incluye '+env(x,x.adel_env)+' para la semana siguiente':x.adel?'incluye la mitad de la semana siguiente':''].filter(Boolean).join(' · ');if(ex)r.append(el('small',null,ex));
+        lines.push('• '+x.nombre+(x.destino?' → '+x.destino:'')+': '+(q.env?env(x,q.env)+' ('+fmt(q.cant)+' '+u+')':fmt(q.cant)+' '+u)+((x.plan||[]).length?' · '+(x.plan||[]).map(p=>dl(p.fecha)+' '+q2(x,p)+sg(x,p)).join(', '):''))}
       b.append(r)}
     if(x.nota&&!/por semana/.test(x.nota))b.append(el('div','mc-n',x.nota));cc.append(b);g.append(cc)});
   box.append(g);
@@ -199,7 +199,7 @@ function renderMat(){const v=$('#view');v.textContent='';const box=viewHead('Mat
   const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const t=el('table','rc-tb mq-tb');const th=el('tr');th.append(el('th',null,'Material'));DS.forEach(d=>th.append(el('th','r',DN[d.getDay()]+' '+fdm(d))));th.append(el('th','r','Total'));t.append(th);
   IT.forEach(x=>{const r=el('tr');r.append(el('td',null,x.nombre));let s=0;DS.forEach(d=>{const k=iso(d),P=(x.plan||[]).filter(p=>p.fecha===k),Q=(x.prog||[]).filter(p=>p.fecha===k);
-      const td=el('td','r num');const add=(L,cls)=>{if(!L.length)return;const n=L.reduce((a,p)=>a+(p.env!=null?+p.env:+p.cant||0),0);s+=n;const sp=el('span','mc-c '+cls,p0(n,x));td.append(sp)};const p0=(n,x)=>x.cap?String(n):fmt(n);add(Q,'q');add(P,'p');if(!td.childNodes.length)td.textContent='·';r.append(td)});
+      const td=el('td','r num');const add=(L,cls)=>{if(!L.length)return;const n=L.reduce((a,p)=>a+(p.env!=null?+p.env:+p.cant||0),0);s+=n;const sp=el('span','mc-c '+cls,p0(n,x));td.append(sp);const ns=L.reduce((a,p)=>a+(+p.sig||0),0);if(ns)td.append(el('small',null,ns<n?ns+' para la sem. siguiente':'sem. siguiente'))};const p0=(n,x)=>x.cap?String(n):fmt(n);add(Q,'q');add(P,'p');if(!td.childNodes.length)td.textContent='·';r.append(td)});
     r.append(el('td','r num mq-t',s?(x.cap?String(s)+' '+(PL[x.envio]||x.envio||''):fmt(s)+' '+(x.und||'')):'—'));t.append(r)});
   const sc=el('div','scroll');sc.append(t);b2.append(sc);c2.append(b2);box.append(c2);
   cp.onclick=()=>{const txt='Pedido de materiales críticos · Tramo VII'+(SW?' · semana '+dl(SW[0])+' a '+dl(SW[1]):'')+'\n'+(lines.length?lines.join('\n'):'Sin pedidos para esta semana.');
@@ -1316,7 +1316,7 @@ except Exception as _e:
     print('materiales criticos', _e)
 '''
 
-PY_MAT = r'''# ---------- materiales críticos — parche 29/11 materiales criticos
+PY_MAT_V2 = r'''# ---------- materiales críticos — parche 29/11 materiales criticos
 try:
     import glob as _glm, openpyxl as _oxm, os as _osm, re as _rem, datetime as _dtm, math as _mtm
     _FM = {f.get('id'): f for f in EST.get('frentes', [])}
@@ -1480,6 +1480,233 @@ try:
     _dos = (_ge / _ga) if (_ge and _ga) else 50.0
     _add('Emulsión CQS-1hp', 'gal', consumo=_serie('micro', r'Emulsi[oó]n\s+([\d][\d\s.,]*)\s*gal'),
          falta=(_ag.get('nec_total') or 0) * _dos if _ag.get('nec_total') else None, nota='%.0f gal por m³ de agregado' % _dos)
+    # Líquido de imprimación: ml que faltan × ancho × tasa
+    _anch = 3.0
+    _fi = 0.0
+    for _c in (_FM.get('imprimacion') or {}).get('pend_res') or []:
+        _ml = (_c.get('li') or 0) + (_c.get('ld') or 0)
+        _ts = 1.0 if 'imprim' in str(_c.get('capa', '')).lower() else 0.5
+        _fi += _ml * _anch * _ts / 3.785
+    _add('Líquido de imprimación', 'gal', consumo=_serie('imprimacion', r'Emulsi[oó]n\s+([\d][\d\s.,]*)\s*gal'), falta=_fi or None,
+         nota='imprimación 1.0 l/m² en el XIV · riego de liga 0.5 l/m² en el XV')
+    # CSS-1h: planta de suelos
+    _k = _kpi('planta', 'Emulsión en el tanque')
+    _m = _matf('planta', 'Emulsión CSS')
+    _st = _k.get('v') if _k else None
+    _al = _num((_rem.search(r'alcanza\s+([\d.,]+)\s*d', str(_k.get('s', ''))) or [None, None])[1]) if _k else None
+    _sf = _rem.search(r'al\s+(\d{1,2})/(\d{1,2})', str((_k or {}).get('g', '')))
+    _sfd = _dtm.date(_hoy.year, int(_sf.group(2)), int(_sf.group(1))) if _sf else _hoy
+    _add('Emulsión CSS-1h', 'gal', stock=_st, stock_f=_sfd, consumo=(_st / _al) if (_st and _al) else None,
+         falta=max(0.0, (_m.get('meta') or 0) - (_m.get('hecho') or 0)) if _m else None)
+    # Cemento planta de suelos: 116 big bags para 14,401 m³ de mezcla del XV
+    _kc = _kpi('planta', 'Cemento')
+    _mb = _matf('planta', 'Base emulsión preparada')
+    _rit = _num((_rem.search(r'([\d.,]+)\s*m', str((_FM.get('planta') or {}).get('ritmo', ''))) or [None, None])[1])
+    _dbb = 116 / 14400.57
+    _scf = _rem.search(r'al\s+(\d{1,2})/(\d{1,2})', str((_kc or {}).get('s', '')))
+    _add('Cemento (planta de suelos)', 'big bags', stock=_kc.get('v') if _kc else None,
+         stock_f=_dtm.date(_hoy.year, int(_scf.group(2)), int(_scf.group(1))) if _scf else None,
+         consumo=(_rit * _dbb) if _rit else None, falta=max(0.0, ((_mb.get('meta') or 0) - (_mb.get('hecho') or 0)) * _dbb) if _mb else None, suma_fijo=True, tope=False)
+    # Cemento cunetas: lo que falta según la planta de concreto
+    _fc = None
+    for _p in EST.get('puntos', []) or []:
+        if 'concreto' in str(_p.get('nombre', '')).lower():
+            for _x in ((_p.get('stock') or {}).get('items') or []):
+                if 'cemento' in str(_x.get('l', '')).lower():
+                    _fc = _x.get('v')
+    _add('Cemento (cunetas)', 'big bags', consumo=_serie('cunetas', r'[Cc]emento\s+([\d.,]+)\s*big'), falta=_fc)
+    EST['matcrit'] = dict(fecha=_hoy.isoformat(), items=_IT)
+except Exception as _e:
+    print('materiales criticos', _e)
+'''
+
+
+PY_MAT = r'''# ---------- materiales críticos — parche 29/11 materiales criticos v3 (bachadas por día y envíos para la semana siguiente)
+try:
+    import glob as _glm, openpyxl as _oxm, os as _osm, re as _rem, datetime as _dtm, math as _mtm
+    _FM = {f.get('id'): f for f in EST.get('frentes', [])}
+    _hoy = _dtm.date.fromisoformat(str(EST.get('fecha_corte') or _dtm.date.today().isoformat())[:10])
+    _DO = EST.get('dia_obs', {}) or {}
+
+    def _num(t):
+        try:
+            return float(str(t).replace(' ', '').replace(',', ''))
+        except Exception:
+            return None
+
+    def _serie(fid, pat, dias=14):
+        _v = []
+        for k, o in sorted((_DO.get(fid) or {}).items()):
+            try:
+                d = _dtm.date.fromisoformat(k)
+            except Exception:
+                continue
+            if (_hoy - d).days > dias or d > _hoy:
+                continue
+            tot = 0
+            for t in (o.get('partes') or []):
+                for m in _rem.findall(pat, t):
+                    x = _num(m)
+                    if x:
+                        tot += x
+            if tot:
+                _v.append(tot)
+        return sum(_v) / len(_v) if _v else None
+
+    def _kpi(fid, lab):
+        for k in ((_FM.get(fid) or {}).get('prod') or {}).get('kpis') or []:
+            if lab.lower() in str(k.get('l', '')).lower():
+                return k
+        return None
+
+    def _matf(fid, lab):
+        for m in (_FM.get(fid) or {}).get('materiales') or []:
+            if lab.lower() in str(m.get('nombre', '')).lower():
+                return m
+        return None
+    # --- registro (parámetros, stock, pedidos)
+    _PAR, _STK, _PED = {}, {}, []
+    _pm = sorted(p for p in _glm.glob(_osm.path.join(ROOT, '**', 'PEDIDO_MATERIALES_CRITICOS*.xlsx'), recursive=True) if '~$' not in p and 'respaldo' not in p.lower())
+    if _pm:
+        _wbm = _oxm.load_workbook(_pm[0], data_only=True)
+        for _ws in _wbm.worksheets:
+            _hd = None
+            for _r in _ws.iter_rows(values_only=True):
+                _r = list(_r) + [None] * 10
+                if _hd is None:
+                    _t = [str(v or '').strip().lower() for v in _r]
+                    if _t[0] == 'n°' and 'material' in _t:
+                        _hd = _t
+                    continue
+                _g = lambda k: _r[_hd.index(k)] if k in _hd else None
+                _mt = str(_g('material') or '').strip()
+                if not _mt:
+                    continue
+                _ti = _ws.title.upper()
+                if _ti.startswith('PAR'):
+                    _PAR[_mt] = dict(und=_g('unidad'), frente=_g('frente'), destino=_g('destino (descarga)'), envio=_g('se envía en'), cap=_g('capacidad por envío'),
+                                     lead=_g('días de anticipación'), minimo=_g('stock mínimo'), fijo=_g('consumo fijo por semana'), adel=_g('adelanto de la semana siguiente'),
+                                     bach=_g('bachadas por día'), pbach=_g('cantidad por bachada'), adenv=_g('envíos para la semana siguiente'))
+                elif _ti.startswith('STOCK'):
+                    _f = _g('fecha')
+                    if isinstance(_f, (_dtm.datetime, _dtm.date)) and isinstance(_g('stock'), (int, float)):
+                        _f = _f.date() if isinstance(_f, _dtm.datetime) else _f
+                        if _mt not in _STK or _f >= _STK[_mt][0]:
+                            _STK[_mt] = (_f, float(_g('stock')))
+                elif _ti.startswith('PED'):
+                    _f = _g('fecha de llegada')
+                    if isinstance(_f, (_dtm.datetime, _dtm.date)):
+                        _f = _f.date() if isinstance(_f, _dtm.datetime) else _f
+                        _PED.append(dict(mat=_mt, fecha=_f.isoformat(), env=_g('envíos'), cant=_g('cantidad'), destino=_g('destino'), estado=str(_g('estado') or 'Pedido')))
+    _IT = []
+
+    def _add(nombre, und, stock=None, stock_f=None, consumo=None, falta=None, nota=None, suma_fijo=False, tope=True, pb_auto=None, real_txt=None):
+        p = _PAR.get(nombre, {})
+        if nombre in _STK and (stock is None or stock_f is None or _STK[nombre][0] >= stock_f):
+            stock_f, stock = _STK[nombre]
+        _n = lambda k: p.get(k) if isinstance(p.get(k), (int, float)) else None
+        cap = _n('cap') if (_n('cap') or 0) > 0 else None
+        lead = _n('lead') if _n('lead') is not None else 3
+        mn = _n('minimo') or 0
+        fijo = _n('fijo')
+        adel = _n('adel') or 0
+        if adel > 1:
+            adel = adel / 100
+        adenv = int(_n('adenv') or 0)
+        bach = _n('bach')
+        pb = _n('pbach') or pb_auto
+        cauto = consumo
+        proy = None
+        if bach and pb:
+            consumo = bach * pb
+            proy = dict(bach=round(bach, 1), pb=round(pb))
+            if cauto:
+                nota = (real_txt or 'Ritmo real de las últimas 2 semanas: {real:,.0f} {und} por día').format(real=cauto, und=und or '', nb=cauto / pb, bach=bach, ag=bach * 10)
+        elif fijo:
+            consumo = ((consumo or 0) + fijo / 6) if suma_fijo else fijo / 6
+        csem = consumo * 6 if consumo else None
+        dias = (stock / consumo) if (stock is not None and consumo) else None
+        prog = [x for x in _PED if x['mat'] == nombre and x['fecha'] > _hoy.isoformat() and not x['estado'].lower().startswith('lleg')]
+        _pc = lambda x: x['cant'] if isinstance(x['cant'], (int, float)) else ((x['env'] or 0) * (cap or 0))
+        prog_c = sum(_pc(x) for x in prog)
+        # semana: desde mañana hasta el sábado (días de trabajo lunes a sábado)
+        _d = _hoy + _dtm.timedelta(days=1)
+        _sem = []
+        while True:
+            if _d.weekday() != 6:
+                _sem.append(_d)
+            if _d.weekday() == 5:
+                break
+            _d += _dtm.timedelta(days=1)
+        plan, pedir = [], None
+        if consumo:
+            s = stock if stock is not None else 0.0
+            lim = None
+            if tope and falta is not None:
+                lim = max(0.0, falta - (stock or 0) - prog_c)
+            tot = 0.0
+            pp, ps = {}, {}
+
+            def _llega(d, q, sig=False, libre=False):
+                nonlocal s, tot
+                if lim is not None and not libre:
+                    q = min(q, lim - tot)
+                if q <= 0:
+                    return False
+                if cap:
+                    q = cap
+                s += q
+                tot += q
+                pp[d] = pp.get(d, 0) + q
+                if sig:
+                    ps[d] = ps.get(d, 0) + q
+                return True
+            for d in _sem:
+                s += sum(_pc(x) for x in prog if x['fecha'] == d.isoformat())
+                while s - consumo < mn:
+                    if not _llega(d, (mn + consumo - s) if not cap else cap):
+                        break
+                s -= consumo
+            meta_fin = mn + adel * (consumo * 6)
+            dfin = [d for d in _sem if d.weekday() == 4] or _sem[-1:]
+            while _sem and s < meta_fin - 1e-6:
+                if not _llega(dfin[0], (meta_fin - s) if not cap else cap, sig=True):
+                    break
+            # envíos fijos que llegan el viernes (a más tardar el sábado) para la semana siguiente
+            _resta = (falta - consumo * len(_sem)) if falta is not None else None
+            if _sem and adenv and (_resta is None or _resta > 0):
+                for _i in range(adenv):
+                    _llega(dfin[0], cap or consumo * 6, sig=True, libre=True)
+            if not cap and pp:
+                _d0 = min(pp)
+                pp, ps = {_d0: sum(pp.values())}, ({_d0: sum(ps.values())} if ps else {})
+            for d in sorted(pp):
+                q = pp[d]
+                _pl = dict(fecha=d.isoformat(), cant=round(q), env=(round(q / cap) if cap else None))
+                if ps.get(d):
+                    _pl['sig'] = round(ps[d] / cap) if cap else round(ps[d])
+                plan.append(_pl)
+            pedir = dict(cant=round(tot), env=(round(tot / cap) if cap else None))
+            if plan:
+                pedir['antes'] = (_dtm.date.fromisoformat(plan[0]['fecha']) - _dtm.timedelta(days=int(lead))).isoformat()
+                if pedir['antes'] < _hoy.isoformat():
+                    pedir['antes'] = _hoy.isoformat()
+        _IT.append(dict(nombre=nombre, und=und or p.get('und'), frente=p.get('frente'), destino=p.get('destino'), envio=p.get('envio'), cap=cap, lead=lead, minimo=mn or None,
+                        stock=round(stock) if stock is not None else None, stock_f=stock_f.isoformat() if stock_f else None,
+                        consumo=round(consumo, 1) if consumo else None, consumo_sem=round(csem) if csem else None, dias=round(dias, 1) if dias is not None else None,
+                        falta=round(falta) if falta is not None else None, falta_env=(_mtm.ceil(falta / cap) if (falta and cap) else None), adel=adel or None, adel_env=adenv or None, proy=proy,
+                        prog=sorted(prog, key=lambda x: x['fecha']), prog_c=round(prog_c) if prog_c else 0, plan=plan, pedir=pedir,
+                        semana=[_sem[0].isoformat(), _sem[-1].isoformat()] if _sem else None,
+                        nota=nota if not (fijo and suma_fijo and cauto) else 'base ≈ %d + otros frentes %d %s por semana' % (round(cauto * 6), round(fijo), und or '')))
+
+    # CQS-1hp: lo que falta de agregado × dosis real (gal por m³ de agregado de los partes)
+    _ag = EST.get('agregado_mp') or {}
+    _ge = _serie('micro', r'Emulsi[oó]n\s+([\d][\d\s.,]*)\s*gal', 21)
+    _ga = _serie('micro', r'(?:Agregado|Arena[^0-9]{0,8})\s+([\d][\d\s.,]*)\s*m3', 21)
+    _dos = (_ge / _ga) if (_ge and _ga) else 50.0
+    _add('Emulsión CQS-1hp', 'gal', consumo=_serie('micro', r'Emulsi[oó]n\s+([\d][\d\s.,]*)\s*gal'),
+         falta=(_ag.get('nec_total') or 0) * _dos if _ag.get('nec_total') else None, nota='%.0f gal por m³ de agregado' % _dos,
+         pb_auto=_dos * 10, real_txt='Ritmo real de las últimas 2 semanas: {real:,.0f} gal por día (≈ {nb:.0f} bachadas) · a {bach:.0f} bachadas por día van {ag:,.0f} m³ de agregado por día')
     # Líquido de imprimación: ml que faltan × ancho × tasa
     _anch = 3.0
     _fi = 0.0
@@ -1747,6 +1974,8 @@ def patch_py(s):
         s = s.replace(PY_REC_V1, PY_REC, 1)
     if PY_MAT_V1 in s:
         s = s.replace(PY_MAT_V1, PY_MAT, 1)
+    if PY_MAT_V2 in s:
+        s = s.replace(PY_MAT_V2, PY_MAT, 1)
     if 'parche 29/11 materiales criticos' not in s:
         assert s.count(PY_A) == 1, 'ancla json.dump final'
         s = s.replace(PY_A, PY_MAT + PY_A, 1) if 'parche 29/11 limpiar fuentes' not in s else s.replace(PY_CLN, PY_MAT + PY_CLN, 1)
@@ -1762,8 +1991,8 @@ def patch_html(h):
     for _a, _b in BASE_ADD:
         if _b not in h:
             h = h.replace(_a, _b)
-    if '/*mapa-v25*/' not in h:
-        for old in ('/*mapa-v24*/', '/*mapa-v23*/', '/*mapa-v22*/', '/*mapa-v21*/', '/*mapa-v20*/', '/*mapa-v19*/', '/*mapa-v18*/', '/*mapa-v17*/', '/*mapa-v16*/', '/*mapa-v15*/', '/*mapa-v14*/', '/*mapa-v13*/', '/*mapa-v12*/', '/*mapa-v11*/', '/*mapa-v10*/', '/*mapa-v9*/', '/*mapa-v8*/', '/*mapa-v7*/', '/*mapa-v6*/', '/*mapa-v5*/', '/*mapa-v4*/', '/*mapa-v3*/', '/*mapa-v2*/', '/*mapa-v1*/'):     # versiones anteriores: se reemplazan enteras
+    if '/*mapa-v26*/' not in h:
+        for old in ('/*mapa-v25*/', '/*mapa-v24*/', '/*mapa-v23*/', '/*mapa-v22*/', '/*mapa-v21*/', '/*mapa-v20*/', '/*mapa-v19*/', '/*mapa-v18*/', '/*mapa-v17*/', '/*mapa-v16*/', '/*mapa-v15*/', '/*mapa-v14*/', '/*mapa-v13*/', '/*mapa-v12*/', '/*mapa-v11*/', '/*mapa-v10*/', '/*mapa-v9*/', '/*mapa-v8*/', '/*mapa-v7*/', '/*mapa-v6*/', '/*mapa-v5*/', '/*mapa-v4*/', '/*mapa-v3*/', '/*mapa-v2*/', '/*mapa-v1*/'):     # versiones anteriores: se reemplazan enteras
             if old in h:
                 i = h.index(old)
                 j = h.index('function alertsCard(){', i)
