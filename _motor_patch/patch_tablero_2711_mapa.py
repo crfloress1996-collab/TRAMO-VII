@@ -2269,10 +2269,22 @@ def patch_html(h):
     return h
 
 
+
+def patch_bt(s):
+    """build_tablero.py: las restricciones del corte salen solo de la tabla de la hoja PLAN SEMANAL del F-12 (sin las fijas del motor)."""
+    i = s.find("    'co': [['Voladura de la roca fija T-24")
+    if i < 0:
+        return s
+    j = s.find("]],\n", i)
+    if j < 0:
+        return s
+    return s[:i] + "    'co': [],   # restricciones del corte: tabla de la hoja PLAN SEMANAL del F-12\n" + s[j + 4:]
+
+
 def aplicar(motor):
     motor, msg = Path(motor), []
     aqui = Path(__file__).resolve().parent
-    for nom, fn in (('dash_data.py', patch_py), ('tablero.html', patch_html)):
+    for nom, fn in (('dash_data.py', patch_py), ('tablero.html', patch_html), ('build_tablero.py', patch_bt)):
         f = motor / nom
         a = f.read_text(encoding='utf8')
         b = fn(a)
