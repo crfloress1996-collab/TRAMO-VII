@@ -2199,6 +2199,19 @@ except Exception as _e:
 '''
 
 
+DD_OLD = """            _dd(_fid, d, f"{capa}{_ld(r[cL])} km {_kf(r[cI])} → {_kf(r[cFi])} ({abs(r[cFi] - r[cI]):,.0f} m)" + (f" · {tipo}" if tipo else ''))
+"""
+DD_NEW = """            _lg = r[_c('long')] if _c('long') is not None else None   # parche 29/11 longitud escrita a mano (curvas)
+            if isinstance(_lg, (int, float)) and abs(_lg - abs(r[cFi] - r[cI])) > 1:
+                _ob = ' '.join(str(x) for x in r if isinstance(x, str)).lower()
+                _ds = 'en curvas' if 'curva' in _ob else 'en tramos sueltos'
+                _lo = 'ambos lados' if 'AMBOS' in str(r[cL] or '').upper() else _ld(r[cL])
+                _dd(_fid, d, f"{capa}{_lo} · {_lg:,.0f} m {_ds} entre km {_kf(min(r[cI], r[cFi]))} y {_kf(max(r[cI], r[cFi]))}" + (f" · {tipo}" if tipo else ''))
+            else:
+                _dd(_fid, d, f"{capa}{_ld(r[cL])} km {_kf(r[cI])} → {_kf(r[cFi])} ({abs(r[cFi] - r[cI]):,.0f} m)" + (f" · {tipo}" if tipo else ''))
+"""
+
+
 def patch_py(s):
     if 'parche 27/11 mapa · v4' not in s:
         if PY_ADD_V3 in s:
@@ -2243,6 +2256,8 @@ def patch_py(s):
     if 'parche 29/11 limpiar fuentes' not in s:
         assert s.count(PY_A) == 1, 'ancla json.dump final'
         s = s.replace(PY_A, PY_CLN + PY_A, 1)
+    if DD_OLD in s:
+        s = s.replace(DD_OLD, DD_NEW, 1)
     return s
 
 
