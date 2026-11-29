@@ -1,4 +1,4 @@
-"""Parche 27/11 — Pestaña MAPA (v23: estado «Operativo con falla» en naranja — equipo que trabaja pero tiene falla; v22: en cada frente el capataz en el título y la tarjeta «Equipos y personal» desde EQUIPOS_Y_PERSONAL_POR_FRENTE_PE32.xlsx, con los equipos malogrados del frente en rojo; v21: tablero para exponer — sin fuentes ni notas internas en los textos, sin «Fuente:» en los frentes; valorizar muestra «Observación» y la fecha de culminación solo si existe; v20: textos de canteras, plantas y campamentos sin progresiva y ubicados al lado libre para no quedar encima de la vía; v19: punto de agua con pin chico y texto «Agua»; acopios con texto «Acopio micro» sin progresiva; v18: los textos del mapa ya no se enciman — si dos chocan se oculta el de menor prioridad (equipos, frentes y valorizar primero; luego canteras y plantas, acopios y progresivas) y el pin queda; v17: botón Valorizar — tramos del mes desde TRAMOS_A_VALORIZAR*.xlsx resaltados en el mapa, con el avance de cada partida en el tramo y lista; v16: equipos malogrados — EQUIPOS_MALOGRADOS_PE32.xlsx + carpeta FOTOS EQUIPOS MALOGRADOS, botón en el mapa, lista y foto; v15: acopios propuestos 1 y 2 con perímetro, capacidad y área al tocar; v14: capacidad de acopios propuestos en la etiqueta y el detalle; v13: tipo Alojamiento; stock v4: Santa Cruz solo total despachado y el cemento de la planta; stock v3: levantamiento topográfico del agregado de micro en STOCK_AGREGADO_MICRO_LEVANTAMIENTO.xlsx, acopios en el mapa, stock y por producir en canteras y micro; stock v2: sin fuentes ni «ubicación marcada», base por traer en la planta de suelos; v11: stock de plantas y canteras en el detalle del punto y progresiva en la etiqueta; tipo Planta de concreto; v10: carriles como corte transversal — capas del pavimento al centro, cuneta pegada a la derecha y corte encima; solo cuentan los frentes que hay en la zona que se ve; v9: botón Ejecutado S-xx para ver lo ejecutado de la semana con rayado, igual que Programado; v8: canteras como área con su nombre, planta/agua/acopios como pines con símbolo y nombre; radio de área en la columna I de PUNTOS_MAPA.xlsx; v7: muros como barra al lado de la vía y alcantarillas como barra que la cruza, rellenas según avance, con longitud y altura en el detalle; v6: lo programado solo se ve con el botón Programado; v5: cada frente con su color y el estado por tipo de línea — continua hecho, rayado ejecutado en la semana, puntos en proceso, guiones programado, doble línea falta —; uno, varios o todos los frentes a la vez en carriles, aviso de cruces, pantalla completa con Esc, el zoom se mantiene al cambiar de frente, pendiente en rojo en todos los frentes, lo ejecutado en la semana rayado y fondo satelital sin el aviso 'Map data not yet available' al acercar): eje del Tramo VII (KMZ Ejes_Chala@Puquio, punto cada 20 m) con progresivas,
+"""Parche 27/11 — Pestaña MAPA (v24: «Equipos y personal» al final del frente con tenemos/necesitamos; pestañas Maquinaria y Materiales críticos (PEDIDO_MATERIALES_CRITICOS_PE32.xlsx); v23: estado «Operativo con falla» en naranja — equipo que trabaja pero tiene falla; v22: en cada frente el capataz en el título y la tarjeta «Equipos y personal» desde EQUIPOS_Y_PERSONAL_POR_FRENTE_PE32.xlsx, con los equipos malogrados del frente en rojo; v21: tablero para exponer — sin fuentes ni notas internas en los textos, sin «Fuente:» en los frentes; valorizar muestra «Observación» y la fecha de culminación solo si existe; v20: textos de canteras, plantas y campamentos sin progresiva y ubicados al lado libre para no quedar encima de la vía; v19: punto de agua con pin chico y texto «Agua»; acopios con texto «Acopio micro» sin progresiva; v18: los textos del mapa ya no se enciman — si dos chocan se oculta el de menor prioridad (equipos, frentes y valorizar primero; luego canteras y plantas, acopios y progresivas) y el pin queda; v17: botón Valorizar — tramos del mes desde TRAMOS_A_VALORIZAR*.xlsx resaltados en el mapa, con el avance de cada partida en el tramo y lista; v16: equipos malogrados — EQUIPOS_MALOGRADOS_PE32.xlsx + carpeta FOTOS EQUIPOS MALOGRADOS, botón en el mapa, lista y foto; v15: acopios propuestos 1 y 2 con perímetro, capacidad y área al tocar; v14: capacidad de acopios propuestos en la etiqueta y el detalle; v13: tipo Alojamiento; stock v4: Santa Cruz solo total despachado y el cemento de la planta; stock v3: levantamiento topográfico del agregado de micro en STOCK_AGREGADO_MICRO_LEVANTAMIENTO.xlsx, acopios en el mapa, stock y por producir en canteras y micro; stock v2: sin fuentes ni «ubicación marcada», base por traer en la planta de suelos; v11: stock de plantas y canteras en el detalle del punto y progresiva en la etiqueta; tipo Planta de concreto; v10: carriles como corte transversal — capas del pavimento al centro, cuneta pegada a la derecha y corte encima; solo cuentan los frentes que hay en la zona que se ve; v9: botón Ejecutado S-xx para ver lo ejecutado de la semana con rayado, igual que Programado; v8: canteras como área con su nombre, planta/agua/acopios como pines con símbolo y nombre; radio de área en la columna I de PUNTOS_MAPA.xlsx; v7: muros como barra al lado de la vía y alcantarillas como barra que la cruza, rellenas según avance, con longitud y altura en el detalle; v6: lo programado solo se ve con el botón Programado; v5: cada frente con su color y el estado por tipo de línea — continua hecho, rayado ejecutado en la semana, puntos en proceso, guiones programado, doble línea falta —; uno, varios o todos los frentes a la vez en carriles, aviso de cruces, pantalla completa con Esc, el zoom se mantiene al cambiar de frente, pendiente en rojo en todos los frentes, lo ejecutado en la semana rayado y fondo satelital sin el aviso 'Map data not yet available' al acercar): eje del Tramo VII (KMZ Ejes_Chala@Puquio, punto cada 20 m) con progresivas,
 avance por actividad (base, imprimación, micro 1ra/2da, corte XV, cunetas, alcantarillas, muros), lo programado de la
 semana, lo ejecutado día por día, los frentes de hoy (vista inicial) y los puntos fijos de PUNTOS_MAPA.xlsx.
 Fondo satelital/relieve (Esri) donde la página puede cargar imágenes externas; si no, se ve sin fondo.
@@ -101,7 +101,7 @@ except Exception as e:
     print('mapa puntos', e)
 '''
 
-FN = r"""/*mapa-v23*/(function(){const s=document.createElement('style');s.textContent=".mp-card .mp-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line2)}.mp-card .mp-bar .mp-lb{font-size:12px;color:var(--muted);margin-right:2px}.mp-chip{font:inherit;font-size:13px;font-weight:600;padding:6px 11px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.mp-chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.mp-chip.mp-sec{font-weight:500;color:var(--muted)}.mp-chip.mp-pg{border-style:dashed;border-width:1.5px}.mp-chip.mp-pg[aria-pressed=true]{border-style:solid}.mp-chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0;box-shadow:0 0 0 1.5px #fff}.mp-go{display:flex;gap:6px;margin-left:auto}.mp-go input{font:inherit;font-size:16px;width:150px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}#mp-map{height:min(72vh,760px);min-height:420px;background:var(--sunk);z-index:0}.mp-leg{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line2)}.mp-leg span{display:inline-flex;align-items:center;gap:6px}.mp-leg svg{flex:none}.mp-leg b.mp-dot{display:inline-block;width:12px;height:12px;border-radius:50%}.mp-leg b.mp-sq{display:inline-block;width:12px;height:12px;border-radius:2px}.mp-leg b.mp-mk{display:inline-block;width:24px;height:10px;border:2px solid var(--ink);box-sizing:border-box;border-radius:2px}.mp-leg b.mp-hx{display:inline-block;width:26px;height:9px;background:repeating-linear-gradient(45deg,var(--ink) 0 3px,#fff 3px 5.5px);box-shadow:0 0 0 1px var(--ink)}.mp-note{padding:8px 16px;font-size:12px;color:var(--warn);background:var(--warn-s)}.mp-km span{display:inline-block;transform:translate(-50%,-50%);background:rgba(17,22,33,.78);color:#fff;font:600 11px/1.3 var(--f-mono,monospace);padding:1px 5px;border-radius:4px;white-space:nowrap;pointer-events:none}.mp-km.mp-kc span{background:rgba(17,22,33,.55);font-size:10px;font-weight:500}.mp-pt span{display:inline-flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);min-width:24px;height:24px;padding:0 5px;border-radius:12px;color:#fff;font:700 11px/1 var(--f-body,sans-serif);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);white-space:nowrap}.mp-pt.mp-lg span{padding:0 8px}.mp-mu span,.mp-oa span{display:block;box-sizing:border-box;border:2.5px solid;box-shadow:0 0 0 2px #fff,0 1px 5px rgba(0,0,0,.6)}.mp-mu span{border-radius:2px}.mp-oa span{border-radius:6px}.mp-pop .mp-k{color:#5B6474}.mp-pop strong{font-weight:700}.mp-foto img{display:block;width:100%;max-width:270px;margin-top:8px;border-radius:6px;cursor:zoom-in}.mp-foto small{display:block;color:#5B6474;font-size:11px;margin-top:2px}.mp-lbx{position:fixed;inset:0;z-index:10050;background:rgba(10,12,18,.88);display:flex;align-items:center;justify-content:center;cursor:zoom-out}.mp-lbx img{max-width:94vw;max-height:92vh;border-radius:6px;box-shadow:0 4px 30px rgba(0,0,0,.6)}.mp-cnt{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:#dc2626;color:#fff;font-size:11px;line-height:18px;text-align:center}.mp-eq .mp-ptl{background:rgba(127,29,29,.92)}.mp-vl{width:0!important;height:0!important}.mp-vl span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;background:var(--c);color:#111621;font:800 11.5px/1.2 var(--f-body,sans-serif);padding:3px 9px;border-radius:12px;border:2px solid #111621;box-shadow:0 1px 5px rgba(0,0,0,.5);cursor:pointer}.mp-vh{margin:8px 0 2px;padding-top:6px;border-top:1px solid #E2E5EA;font-weight:700;font-size:12px;color:#111621}.mp-vr{display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:center;font-size:12px;margin:5px 0}.mp-vr span{color:#3B4352}.mp-vr b{font-weight:700;text-align:right}.mp-vr i{grid-column:1/-1;display:block;height:6px;margin-top:2px;background:#EDEFF3;border-radius:3px;overflow:hidden}.mp-vr i u{display:block;height:100%}.mp-vr small{grid-column:1/-1;color:#5B6474;font-size:11px}.mp-cnv{background:#ca8a04}.mp-dc{visibility:hidden!important}.mp-area span i.mp-dc{display:none!important}.mp-pt2.mp-sm .mp-pin{left:-11px;top:-28px}.mp-pt2.mp-sm .mp-ptl{left:11px;top:-26px;font-size:11px;padding:2px 6px}.capz{margin-top:6px;font-size:13.5px;color:var(--ink)}.capz span{color:var(--muted);margin-right:6px}.capz b{font-weight:700}.rc-h h3{margin-top:2px}.rc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:12px}.rc-t{font-weight:700;font-size:13px;color:var(--ink);margin-bottom:4px}.rc-l{list-style:none;margin:0;padding:0}.rc-l li{display:flex;flex-direction:column;gap:1px;padding:7px 0;border-top:1px solid var(--line2)}.rc-l li b{font-weight:600;font-size:13.5px;color:var(--ink)}.rc-l li small{color:var(--muted);font-size:12px}.rc-l li.rc-bad b{color:var(--bad)}.rc-l li.rc-bad small{color:var(--bad)}.rc-l li.rc-warn b,.rc-l li.rc-warn small{color:var(--warn)}.mp-stk{margin-top:6px;padding-top:6px;border-top:1px solid #e5e7eb;max-width:290px}.mp-pop .mp-stk b{font-size:13px;margin:0}.mp-stk table{border-collapse:collapse;width:100%;margin:4px 0}.mp-stk td{padding:2px 0;font-size:12.5px;vertical-align:top}.mp-stk td+td{text-align:right;font-weight:700;padding-left:10px;white-space:nowrap}.mp-stk tr.bad td{color:#b91c1c}.mp-stk tr.s td{color:#6b7280;font-size:11.5px;padding:0 0 3px}.mp-stk small{display:block}.mp-stk small.w{color:#b45309}.mp-ptl em,.mp-area em{font-style:normal;font-weight:600;opacity:.8}.mp-pt2 .mp-pin{position:absolute;left:-15px;top:-39px;line-height:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}.mp-pt2 .mp-ptl{position:absolute;left:15px;top:-35px;white-space:nowrap;background:rgba(17,22,33,.86);color:#fff;font:700 12px/1.25 var(--f-body,sans-serif);padding:3px 8px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none}.mp-area span{display:inline-flex;align-items:center;gap:5px;transform:translate(-50%,6px);white-space:nowrap;color:#fff;font:700 12px/1.25 var(--f-body,sans-serif);padding:3px 9px 3px 6px;border-radius:999px;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}.mp-area span i{font-style:normal}#mp-map.mp-lo .mp-ptl,#mp-map.mp-lo .mp-area span i{display:none}#mp-map.mp-lo .mp-area span{padding:3px}.mp-fr span{display:inline-block;transform:translate(-50%,-130%);color:#fff;font:700 12px/1.3 var(--f-body,sans-serif);padding:3px 8px;border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.5);white-space:nowrap}.mp-pop{font:13px/1.45 var(--f-body,sans-serif);color:#111621;min-width:180px}.mp-pop b{display:block;font-size:14px;margin-bottom:2px}.mp-pop small{color:#5B6474}.mp-pop a{display:inline-block;margin-top:6px;font-weight:600}.mp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;padding:12px 16px}.mp-list button{font:inherit;text-align:left;padding:9px 11px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}.mp-list button small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.mp-int{padding:4px 16px 14px}.mp-int h3{font-size:13px;margin:8px 0 6px;color:var(--ink)}.mp-int p{margin:0;font-size:13px;color:var(--muted)}.mp-int button{display:flex;gap:10px;align-items:baseline;width:100%;font:inherit;font-size:13px;text-align:left;padding:8px 10px;margin-top:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}.mp-int button b{flex:none;min-width:86px;font-family:var(--f-mono,monospace);font-size:12px}.mp-int button.x b{color:var(--bad)}.mp-int button.c b{color:var(--warn)}.mp-card.mp-full{position:fixed;inset:0;z-index:9000;margin:0;border-radius:0;max-width:none;display:flex;flex-direction:column;background:var(--panel)}.mp-card.mp-full #mp-map{flex:1 1 auto;height:auto;min-height:0}.mp-card.mp-full>.card-h,.mp-card.mp-full .mp-int,.mp-card.mp-full .mp-list{display:none}.mp-card.mp-full .mp-bar{padding:8px 12px}.mp-card.mp-full .mp-leg{padding:6px 12px}";document.head.append(s)})();
+FN = r"""/*mapa-v24*/(function(){const s=document.createElement('style');s.textContent=".mp-card .mp-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line2)}.mp-card .mp-bar .mp-lb{font-size:12px;color:var(--muted);margin-right:2px}.mp-chip{font:inherit;font-size:13px;font-weight:600;padding:6px 11px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.mp-chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.mp-chip.mp-sec{font-weight:500;color:var(--muted)}.mp-chip.mp-pg{border-style:dashed;border-width:1.5px}.mp-chip.mp-pg[aria-pressed=true]{border-style:solid}.mp-chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0;box-shadow:0 0 0 1.5px #fff}.mp-go{display:flex;gap:6px;margin-left:auto}.mp-go input{font:inherit;font-size:16px;width:150px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}#mp-map{height:min(72vh,760px);min-height:420px;background:var(--sunk);z-index:0}.mp-leg{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line2)}.mp-leg span{display:inline-flex;align-items:center;gap:6px}.mp-leg svg{flex:none}.mp-leg b.mp-dot{display:inline-block;width:12px;height:12px;border-radius:50%}.mp-leg b.mp-sq{display:inline-block;width:12px;height:12px;border-radius:2px}.mp-leg b.mp-mk{display:inline-block;width:24px;height:10px;border:2px solid var(--ink);box-sizing:border-box;border-radius:2px}.mp-leg b.mp-hx{display:inline-block;width:26px;height:9px;background:repeating-linear-gradient(45deg,var(--ink) 0 3px,#fff 3px 5.5px);box-shadow:0 0 0 1px var(--ink)}.mp-note{padding:8px 16px;font-size:12px;color:var(--warn);background:var(--warn-s)}.mp-km span{display:inline-block;transform:translate(-50%,-50%);background:rgba(17,22,33,.78);color:#fff;font:600 11px/1.3 var(--f-mono,monospace);padding:1px 5px;border-radius:4px;white-space:nowrap;pointer-events:none}.mp-km.mp-kc span{background:rgba(17,22,33,.55);font-size:10px;font-weight:500}.mp-pt span{display:inline-flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);min-width:24px;height:24px;padding:0 5px;border-radius:12px;color:#fff;font:700 11px/1 var(--f-body,sans-serif);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);white-space:nowrap}.mp-pt.mp-lg span{padding:0 8px}.mp-mu span,.mp-oa span{display:block;box-sizing:border-box;border:2.5px solid;box-shadow:0 0 0 2px #fff,0 1px 5px rgba(0,0,0,.6)}.mp-mu span{border-radius:2px}.mp-oa span{border-radius:6px}.mp-pop .mp-k{color:#5B6474}.mp-pop strong{font-weight:700}.mp-foto img{display:block;width:100%;max-width:270px;margin-top:8px;border-radius:6px;cursor:zoom-in}.mp-foto small{display:block;color:#5B6474;font-size:11px;margin-top:2px}.mp-lbx{position:fixed;inset:0;z-index:10050;background:rgba(10,12,18,.88);display:flex;align-items:center;justify-content:center;cursor:zoom-out}.mp-lbx img{max-width:94vw;max-height:92vh;border-radius:6px;box-shadow:0 4px 30px rgba(0,0,0,.6)}.mp-cnt{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:#dc2626;color:#fff;font-size:11px;line-height:18px;text-align:center}.mp-eq .mp-ptl{background:rgba(127,29,29,.92)}.mp-vl{width:0!important;height:0!important}.mp-vl span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;background:var(--c);color:#111621;font:800 11.5px/1.2 var(--f-body,sans-serif);padding:3px 9px;border-radius:12px;border:2px solid #111621;box-shadow:0 1px 5px rgba(0,0,0,.5);cursor:pointer}.mp-vh{margin:8px 0 2px;padding-top:6px;border-top:1px solid #E2E5EA;font-weight:700;font-size:12px;color:#111621}.mp-vr{display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:center;font-size:12px;margin:5px 0}.mp-vr span{color:#3B4352}.mp-vr b{font-weight:700;text-align:right}.mp-vr i{grid-column:1/-1;display:block;height:6px;margin-top:2px;background:#EDEFF3;border-radius:3px;overflow:hidden}.mp-vr i u{display:block;height:100%}.mp-vr small{grid-column:1/-1;color:#5B6474;font-size:11px}.mp-cnv{background:#ca8a04}.mp-dc{visibility:hidden!important}.mp-area span i.mp-dc{display:none!important}.mp-pt2.mp-sm .mp-pin{left:-11px;top:-28px}.mp-pt2.mp-sm .mp-ptl{left:11px;top:-26px;font-size:11px;padding:2px 6px}.capz{margin-top:6px;font-size:13.5px;color:var(--ink)}.capz span{color:var(--muted);margin-right:6px}.capz b{font-weight:700}.rc-h h3{margin-top:2px}.rc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:12px}.rc-t{font-weight:700;font-size:13px;color:var(--ink);margin-bottom:4px}.rc-l{list-style:none;margin:0;padding:0}.rc-l li{display:flex;flex-direction:column;gap:1px;padding:7px 0;border-top:1px solid var(--line2)}.rc-l li b{font-weight:600;font-size:13.5px;color:var(--ink)}.rc-l li small{color:var(--muted);font-size:12px}.rc-l li.rc-bad b{color:var(--bad)}.rc-l li.rc-bad small{color:var(--bad)}.rc-l li.rc-warn b,.rc-l li.rc-warn small{color:var(--warn)}.rc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.rc-sum{display:flex;gap:10px;flex-wrap:wrap}.rc-k{border:1px solid var(--line);border-radius:8px;padding:7px 14px;min-width:118px;background:var(--sunk)}.rc-k span{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}.rc-k b{display:block;font-family:var(--f-disp);font-size:24px;line-height:1.15;font-weight:700;color:var(--ink)}.rc-k small{display:block;font-size:11.5px;color:var(--muted)}.rc-k.bad{border-color:#E7B7B1;background:var(--bad-s)}.rc-k.bad small{color:var(--bad);font-weight:600}.rc-k.ok small{color:var(--ok);font-weight:600}.rc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px;margin-top:16px}.rc-t{font-weight:700;font-size:12px;color:var(--ink);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}.rc-tb{width:100%;border-collapse:collapse;font-size:13px}.rc-tb th{font-size:10.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.rc-tb th.r,.rc-tb td.r{text-align:right}.rc-tb td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:top}.rc-tb td b{display:block;font-weight:600;color:var(--ink)}.rc-tb td small{display:block;color:var(--muted);font-size:11.5px}.rc-tb td.num{font-family:var(--f-mono);font-size:13px}.rc-b{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11.5px;font-weight:600;white-space:nowrap}.rc-b.ok{background:var(--ok-s);color:var(--ok)}.rc-b.bad{background:var(--bad-s);color:var(--bad)}.rc-b.warn{background:var(--warn-s);color:var(--warn)}.rc-tb tr.rc-x td b{color:var(--bad)}.mq-tb td.mq-f{color:var(--bad);font-weight:700;background:var(--bad-s)}.mq-tb td.mq-t{font-weight:700}.mq-tb td.mq-p{color:var(--navy);font-weight:700;background:var(--navy-s)}.rc-tb tr.mq-sum td{border-top:2px solid var(--line);font-weight:700}.mq-n{margin-top:8px;font-size:12px;color:var(--muted)}.mc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.mc-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px}.mc-big{text-align:right;border-radius:8px;padding:6px 12px;background:var(--sunk);border:1px solid var(--line)}.mc-big span{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}.mc-big b{font-family:var(--f-disp);font-size:22px;font-weight:700;white-space:nowrap}.mc-big.bad{background:var(--bad-s);border-color:#E7B7B1}.mc-big.bad b{color:var(--bad)}.mc-big.warn{background:var(--warn-s);border-color:#E9D3A6}.mc-big.warn b{color:var(--warn)}.mc-big.ok b{color:var(--ok)}.mc-r{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:7px 0;border-top:1px solid var(--line2);font-size:13px}.mc-r span{color:var(--muted)}.mc-r b{font-weight:600;color:var(--ink);text-align:right}.mc-r small{grid-column:1/-1;color:var(--muted);font-size:11.5px;text-align:right}.mc-r.bad b{color:var(--bad)}.mc-r.muted b{color:var(--muted);font-weight:500}.mc-pedir{margin-top:10px;border-radius:8px;padding:9px 12px;display:flex;flex-direction:column;gap:2px}.mc-pedir span{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}.mc-pedir b{font-size:15px}.mc-pedir small{font-size:12px}.mc-pedir.bad{background:var(--bad-s);color:var(--bad)}.mc-pedir.warn{background:var(--amber-s);color:var(--amber)}.mc-pedir.ok{background:var(--ok-s);color:var(--ok)}.mc-n{margin-top:8px;font-size:11.5px;color:var(--muted)}.nav-sep{height:1px;background:var(--line);margin:6px 0}.mp-stk{margin-top:6px;padding-top:6px;border-top:1px solid #e5e7eb;max-width:290px}.mp-pop .mp-stk b{font-size:13px;margin:0}.mp-stk table{border-collapse:collapse;width:100%;margin:4px 0}.mp-stk td{padding:2px 0;font-size:12.5px;vertical-align:top}.mp-stk td+td{text-align:right;font-weight:700;padding-left:10px;white-space:nowrap}.mp-stk tr.bad td{color:#b91c1c}.mp-stk tr.s td{color:#6b7280;font-size:11.5px;padding:0 0 3px}.mp-stk small{display:block}.mp-stk small.w{color:#b45309}.mp-ptl em,.mp-area em{font-style:normal;font-weight:600;opacity:.8}.mp-pt2 .mp-pin{position:absolute;left:-15px;top:-39px;line-height:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}.mp-pt2 .mp-ptl{position:absolute;left:15px;top:-35px;white-space:nowrap;background:rgba(17,22,33,.86);color:#fff;font:700 12px/1.25 var(--f-body,sans-serif);padding:3px 8px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none}.mp-area span{display:inline-flex;align-items:center;gap:5px;transform:translate(-50%,6px);white-space:nowrap;color:#fff;font:700 12px/1.25 var(--f-body,sans-serif);padding:3px 9px 3px 6px;border-radius:999px;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}.mp-area span i{font-style:normal}#mp-map.mp-lo .mp-ptl,#mp-map.mp-lo .mp-area span i{display:none}#mp-map.mp-lo .mp-area span{padding:3px}.mp-fr span{display:inline-block;transform:translate(-50%,-130%);color:#fff;font:700 12px/1.3 var(--f-body,sans-serif);padding:3px 8px;border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.5);white-space:nowrap}.mp-pop{font:13px/1.45 var(--f-body,sans-serif);color:#111621;min-width:180px}.mp-pop b{display:block;font-size:14px;margin-bottom:2px}.mp-pop small{color:#5B6474}.mp-pop a{display:inline-block;margin-top:6px;font-weight:600}.mp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;padding:12px 16px}.mp-list button{font:inherit;text-align:left;padding:9px 11px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}.mp-list button small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.mp-int{padding:4px 16px 14px}.mp-int h3{font-size:13px;margin:8px 0 6px;color:var(--ink)}.mp-int p{margin:0;font-size:13px;color:var(--muted)}.mp-int button{display:flex;gap:10px;align-items:baseline;width:100%;font:inherit;font-size:13px;text-align:left;padding:8px 10px;margin-top:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}.mp-int button b{flex:none;min-width:86px;font-family:var(--f-mono,monospace);font-size:12px}.mp-int button.x b{color:var(--bad)}.mp-int button.c b{color:var(--warn)}.mp-card.mp-full{position:fixed;inset:0;z-index:9000;margin:0;border-radius:0;max-width:none;display:flex;flex-direction:column;background:var(--panel)}.mp-card.mp-full #mp-map{flex:1 1 auto;height:auto;min-height:0}.mp-card.mp-full>.card-h,.mp-card.mp-full .mp-int,.mp-card.mp-full .mp-list{display:none}.mp-card.mp-full .mp-bar{padding:8px 12px}.mp-card.mp-full .mp-leg{padding:6px 12px}";document.head.append(s)})();
 let MAPI=null,LLP=null,EJE=null,MBASE='sat',MPROG=false;const MSEL=new Set(['hoy']);
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.mp-card.mp-full')&&window.__mpFull)window.__mpFull(false)});
 window.addEventListener('hashchange',()=>{document.body.style.overflow=''});
@@ -125,12 +125,77 @@ const MPT={'Acopio':['A','#a16207'],'Punto de agua':['Agua','#0284c7'],'Cantera'
 MACT.mur[1]='#57534e';let MSEMV=false;let MEQ=true;let MVAL=false;
 function recCard(f){const R=(EST.recursos||{})[f.id],EQ=(EST.equipos||[]).filter(q=>q.fid===f.id&&!/^operativo$/i.test((q.estado||'').trim()));
   const E=(R&&R.equipos)||[],P=(R&&R.personal)||[];if(!E.length&&!P.length&&!EQ.length)return null;
-  const c=el('section','card');const b=el('div','card-b');const hd=el('div','rc-h');hd.append(el('div','eyebrow','Recursos del frente'),el('h3',null,'Equipos y personal'));b.append(hd);
-  const g=el('div','rc-g'),li=(x,cl)=>{const i=el('li',cl);i.append(el('b',null,(x.n?x.n+' × ':'')+x.d));if(x.c)i.append(el('small',null,x.c));if(x.obs)i.append(el('small',null,x.obs));return i};
-  if(E.length||EQ.length){const ce=el('div','rc-col'),ne=E.reduce((s,x)=>s+(+x.n||0),0),u=el('ul','rc-l');ce.append(el('div','rc-t','Equipos'+(ne?' · '+ne:'')));
-    E.forEach(x=>u.append(li(x)));EQ.forEach(q=>u.append(li({d:(q.equipo||'Equipo')+(q.codigo?' '+q.codigo:''),obs:(q.estado||'Inoperativo')+' · '+q.falla},/reparaci|falla/i.test(q.estado||'')?'rc-warn':'rc-bad')));ce.append(u);g.append(ce)}
-  if(P.length){const cp=el('div','rc-col'),np=P.reduce((s,x)=>s+(+x.n||0),0),u=el('ul','rc-l');cp.append(el('div','rc-t','Personal'+(np?' · '+np:'')));P.forEach(x=>u.append(li(x)));cp.append(u);g.append(cp)}
-  b.append(g);c.append(b);return c}
+  const sm=(L,k)=>L.reduce((s,x)=>s+(+x[k]||0),0),nc=L=>L.some(x=>x.nec!=null)?L.reduce((s,x)=>s+(x.nec!=null?+x.nec:(+x.n||0)),0):null;
+  const c=el('section','card');const b=el('div','card-b');const hd=el('div','rc-h');const hl=el('div');hl.append(el('div','eyebrow','Recursos del frente'),el('h3',null,'Equipos y personal'));hd.append(hl);
+  const ch=el('div','rc-sum'),chip=(lab,t,n,cls,sub)=>{const d=el('div','rc-k '+(cls||''));d.append(el('span',null,lab),el('b',null,String(t)+(n!=null&&n!==t?' / '+n:'')),el('small',null,sub!=null?sub:(n!=null&&n>t?'faltan '+(n-t):'completo')));ch.append(d)};
+  const tE=sm(E,'n'),nE=nc(E),tP=sm(P,'n'),nP=nc(P);
+  if(E.length)chip('Equipos',tE,nE,nE!=null&&nE>tE?'bad':'ok');if(P.length)chip('Personal',tP,nP,nP!=null&&nP>tP?'bad':'ok');
+  if(EQ.length)chip('Con falla',EQ.length,null,'bad',EQ.length===1?'1 equipo':EQ.length+' equipos');hd.append(ch);b.append(hd);
+  const pl=(n,w)=>w;const g=el('div','rc-g');
+  const tbl=(tit,c1n,L,X)=>{const w=el('div','rc-col');w.append(el('div','rc-t',tit));const t=el('table','rc-tb');const th=el('tr');[[c1n,''],['Tenemos','r'],['Necesitamos','r'],['','r']].forEach(([x,cl])=>th.append(el('th',cl||null,x)));t.append(th);
+    L.forEach(x=>{const r=el('tr');const a=el('td');a.append(el('b',null,x.d));if(x.c)a.append(el('small',null,x.c));if(x.obs)a.append(el('small',null,x.obs));
+      const ne=x.nec!=null?x.nec:x.n,fa=(ne!=null&&x.n!=null)?ne-x.n:0;const s=el('td','r');s.append(el('span','rc-b '+(fa>0?'bad':'ok'),fa>0?'faltan '+fa:'✓'));
+      r.append(a,el('td','r num',x.n!=null?String(x.n):'—'),el('td','r num',ne!=null?String(ne):'—'),s);t.append(r)});
+    (X||[]).forEach(q=>{const r=el('tr','rc-x');const a=el('td');a.append(el('b',null,(q.equipo||'Equipo')+(q.codigo?' '+q.codigo:'')),el('small',null,q.falla||''));
+      const s=el('td','r');s.colSpan=3;s.append(el('span','rc-b '+(/reparaci|falla/i.test(q.estado||'')?'warn':'bad'),q.estado||'Inoperativo'));r.append(a,s);t.append(r)});
+    w.append(t);return w};
+  if(E.length||EQ.length)g.append(tbl('Equipos','Equipo',E,EQ));if(P.length)g.append(tbl('Personal','Cargo',P));b.append(g);c.append(b);return c}
+const MQN=d=>{let s=String(d||'').replace(/\s*\([^)]*\)\s*/g,' ').replace(/\s+de aporte$/i,'').replace(/\s+/g,' ').trim();const w=s.split(' ');if(w[0].length>5&&/s$/i.test(w[0]))w[0]=w[0].slice(0,-1);s=w.join(' ');return s.charAt(0).toUpperCase()+s.slice(1)};
+const MQS={corte:'Corte XV',base:'Base',imprimacion:'Imprim.',micro:'Micro',cunetas:'Cunetas',alcantarillas:'Alcant.',muros:'Muros',planta:'Planta',canteras:'Canteras'};
+function viewHead(t,sub){const box=el('div');box.style.cssText='display:flex;flex-direction:column;gap:18px';const cr=el('div','crumb');const bk=el('button',null,'Resumen general');bk.onclick=()=>go('general');cr.append(bk,el('span',null,'/'),el('span',null,t));box.append(cr);return box}
+function renderMaq(){const v=$('#view');v.textContent='';const box=viewHead('Maquinaria');const R=EST.recursos||{},FR=EST.frentes.filter(f=>R[f.id]);
+  const EQ=(EST.equipos||[]).filter(q=>!/^operativo$/i.test((q.estado||'').trim()));
+  const T={};FR.forEach(f=>(R[f.id].equipos||[]).forEach(x=>{const k=MQN(x.d);const o=T[k]=T[k]||{n:0,nec:0,by:{}};const a=+x.n||0,b=x.nec!=null?+x.nec:a;o.n+=a;o.nec+=b;const y=o.by[f.id]=o.by[f.id]||{n:0,nec:0};y.n+=a;y.nec+=b}));
+  const tot=Object.values(T).reduce((s,o)=>s+o.n,0),totN=Object.values(T).reduce((s,o)=>s+o.nec,0),per=FR.reduce((s,f)=>s+(R[f.id].personal||[]).reduce((a,x)=>a+(+x.n||0),0),0);
+  const c=el('section','card');const h=el('div','fhead');const l=el('div');l.append(el('div','eyebrow','Todos los frentes'),el('h2',null,'Maquinaria del Tramo VII'));h.append(l);c.append(h);
+  const ks=el('div','kstrip');const k=(lab,val,sub,cls)=>{const d=el('div','k '+(cls||''));d.append(el('div','eyebrow',lab),el('div','v',val),el('div','s',sub||''));ks.append(d)};
+  k('Equipos en obra',fmt(tot),'en '+FR.length+' frentes','acc');k('Necesitamos',fmt(totN),totN>tot?'faltan '+(totN-tot):'completo',totN>tot?'bad':'');
+  k('Malogrados',String(EQ.filter(q=>!/reparaci|falla/i.test(q.estado||'')).length),'inoperativos','bad');k('Con falla o en reparación',String(EQ.filter(q=>/reparaci|falla/i.test(q.estado||'')).length),'siguen o vuelven pronto');k('Personal',fmt(per),'en los frentes');
+  c.append(ks);box.append(c);
+  const c2=el('section','card');const b2=el('div','card-b');b2.append(el('div','eyebrow','Cuántos hay y en qué frente'),el('h3',null,'Equipos por frente'));
+  const t=el('table','rc-tb mq-tb');const th=el('tr');th.append(el('th',null,'Equipo'));FR.forEach(f=>th.append(el('th','r',MQS[f.id]||f.nombre)));th.append(el('th','r','Total'),el('th','r','Necesitamos'));t.append(th);
+  Object.entries(T).sort((a,b)=>b[1].n-a[1].n||a[0].localeCompare(b[0])).forEach(([nm,o])=>{const r=el('tr');r.append(el('td',null,nm));
+    FR.forEach(f=>{const y=o.by[f.id];const td=el('td','r num');if(y&&(y.n||y.nec)){td.textContent=String(y.n);if(y.nec>y.n){td.classList.add('mq-f');td.title='necesitamos '+y.nec}}else td.textContent='·';r.append(td)});
+    const tt=el('td','r num mq-t',String(o.n));const tn=el('td','r num'+(o.nec>o.n?' mq-f':''),String(o.nec));r.append(tt,tn);t.append(r)});
+  const fr=el('tr','mq-sum');fr.append(el('td',null,'Total'));FR.forEach(f=>fr.append(el('td','r num',String((R[f.id].equipos||[]).reduce((s,x)=>s+(+x.n||0),0)))));fr.append(el('td','r num mq-t',fmt(tot)),el('td','r num'+(totN>tot?' mq-f':''),fmt(totN)));t.append(fr);
+  const sc=el('div','scroll');sc.append(t);b2.append(sc,el('div','mq-n','En rojo: frente donde falta ese equipo (tenemos menos de lo que necesitamos).'));c2.append(b2);box.append(c2);
+  const c3=el('section','card');const b3=el('div','card-b');b3.append(el('div','eyebrow','Resumen por frente'),el('h3',null,'Capataz, equipos y personal'));const t3=el('table','rc-tb');const h3=el('tr');[['Frente',''],['Capataz',''],['Equipos','r'],['Personal','r'],['Con falla','r']].forEach(([x,cl])=>h3.append(el('th',cl||null,x)));t3.append(h3);
+  FR.forEach(f=>{const o=R[f.id],E=o.equipos||[],P=o.personal||[],n=E.reduce((s,x)=>s+(+x.n||0),0),ne=E.reduce((s,x)=>s+(x.nec!=null?+x.nec:(+x.n||0)),0),p=P.reduce((s,x)=>s+(+x.n||0),0),pe=P.reduce((s,x)=>s+(x.nec!=null?+x.nec:(+x.n||0)),0),m=EQ.filter(q=>q.fid===f.id).length;
+    const r=el('tr');r.style.cursor='pointer';r.onclick=()=>go(f.id);const a=el('td');a.append(el('b',null,f.nombre));r.append(a,el('td',null,o.encargado||'—'),el('td','r num'+(ne>n?' mq-f':''),n+(ne>n?' / '+ne:'')),el('td','r num'+(pe>p?' mq-f':''),p?p+(pe>p?' / '+pe:''):'—'));
+    const s=el('td','r');if(m)s.append(el('span','rc-b bad',String(m)));else s.append(el('span','rc-b ok','✓'));r.append(s);t3.append(r)});
+  const s3=el('div','scroll');s3.append(t3);b3.append(s3);c3.append(b3);box.append(c3);
+  if(EQ.length){const c4=el('section','card');const b4=el('div','card-b');b4.append(el('div','eyebrow','Para reparar'),el('h3',null,'Equipos malogrados o con falla'));const t4=el('table','rc-tb');const h4=el('tr');[['Equipo',''],['Frente',''],['Falla',''],['Desde','r'],['Estado','r']].forEach(([x,cl])=>h4.append(el('th',cl||null,x)));t4.append(h4);
+    EQ.forEach(q=>{const r=el('tr');const a=el('td');a.append(el('b',null,(q.equipo||'Equipo')+(q.codigo?' '+q.codigo:'')));const s=el('td','r');s.append(el('span','rc-b '+(/reparaci|falla/i.test(q.estado||'')?'warn':'bad'),q.estado||'Inoperativo'));
+      r.append(a,el('td',null,q.frente||'—'),el('td',null,q.falla||''),el('td','r num',q.fecha?fdm(D(q.fecha)):'—'),s);t4.append(r)});const s4=el('div','scroll');s4.append(t4);b4.append(s4);c4.append(b4);box.append(c4)}
+  v.append(box)}
+function renderMat(){const v=$('#view');v.textContent='';const box=viewHead('Materiales críticos');const M=EST.matcrit||{items:[]},IT=M.items||[];
+  const PL={cisterna:'cisternas','tráiler':'tráileres'},env=(x,n)=>n!=null?n+' '+(n===1?(x.envio||'envío'):(PL[x.envio]||((x.envio||'envío')+'s'))):'';
+  const c=el('section','card');const h=el('div','fhead');const l=el('div');l.append(el('div','eyebrow','Stock, consumo y pedido · al '+(M.fecha?fdm(D(M.fecha)):'')),el('h2',null,'Materiales críticos'));h.append(l);
+  const cp=el('button','chip neu','Copiar pedido');cp.style.cursor='pointer';h.append(cp);c.append(h);
+  const ks=el('div','kstrip');IT.forEach(x=>{const st=x.dias==null?'':x.dias<=x.lead?'bad':x.dias<=x.lead+3?'warn':'';const d=el('div','k '+st);d.append(el('div','eyebrow',x.nombre),el('div','v',x.dias!=null?fmt(x.dias,1):'—'),el('div','s',x.dias!=null?'días de stock':'stock sin registrar'));ks.append(d)});c.append(ks);box.append(c);
+  const g=el('div','mc-g');const lines=[];
+  IT.forEach(x=>{const u=x.und||'',st=x.dias==null?'neu':x.dias<=x.lead?'bad':x.dias<=x.lead+3?'warn':'ok';const cc=el('section','card');const b=el('div','card-b');
+    const hh=el('div','mc-h');const hl=el('div');hl.append(el('div','eyebrow',x.destino||x.frente||''),el('h3',null,x.nombre));hh.append(hl);
+    const bg=el('div','mc-big '+st);bg.append(el('span',null,'Alcanza'),el('b',null,x.dias!=null?fmt(x.dias,1)+' días':'—'));hh.append(bg);b.append(hh);
+    const row=(k,val,sub,cls)=>{const r=el('div','mc-r '+(cls||''));r.append(el('span',null,k),el('b',null,val));if(sub)r.append(el('small',null,sub));b.append(r)};
+    row('Stock',x.stock!=null?fmt(x.stock)+' '+u:'—',[x.stock_f?'al '+fdm(D(x.stock_f)):'',x.minimo?'mínimo '+fmt(x.minimo)+' '+u:''].filter(Boolean).join(' · '),x.stock!=null&&x.minimo&&x.stock<x.minimo?'bad':'');
+    row('Consumo por día',x.consumo?fmt(x.consumo)+' '+u:'—');
+    row('Falta para terminar',x.falta!=null?fmt(x.falta)+' '+u:'—',x.falta_env?'≈ '+env(x,x.falta_env):'');
+    row('Programado',x.prog&&x.prog.length?x.prog.map(p=>fdm(D(p.fecha))+(p.env?' · '+env(x,p.env):'')).join(' · '):'sin pedido programado','',x.prog&&x.prog.length?'':'muted');
+    if(x.pedir){const q=x.pedir,t=q.cant>0?(q.env?env(x,q.env)+' · '+fmt(q.cant)+' '+u:fmt(q.cant)+' '+u):'no hace falta pedir';const r=el('div','mc-pedir '+(q.cant>0?(st==='bad'?'bad':'warn'):'ok'));
+      r.append(el('span',null,'Pedir para los próximos 7 días'),el('b',null,t));if(q.cant>0&&q.antes)r.append(el('small',null,'pedir antes del '+fdm(D(q.antes))));b.append(r);
+      if(q.cant>0)lines.push('• '+x.nombre+': '+t+(q.antes?' (antes del '+fdm(D(q.antes))+')':'')+(x.destino?' → '+x.destino:''))}
+    if(x.nota)b.append(el('div','mc-n',x.nota));cc.append(b);g.append(cc)});
+  box.append(g);
+  const c2=el('section','card');const b2=el('div','card-b');b2.append(el('div','eyebrow','Próximos 7 días'),el('h3',null,'Llegadas programadas'));
+  const d0=D(M.fecha||EST.fecha_corte),DS=[...Array(7)].map((_,i)=>{const d=new Date(d0);d.setDate(d.getDate()+i+1);return d});const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const t=el('table','rc-tb mq-tb');const th=el('tr');th.append(el('th',null,'Material'));DS.forEach(d=>th.append(el('th','r',['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][d.getDay()]+' '+fdm(d))));th.append(el('th','r','Total'));t.append(th);
+  let any=false;IT.forEach(x=>{const r=el('tr');r.append(el('td',null,x.nombre));let s=0;DS.forEach(d=>{const n=(x.prog||[]).filter(p=>p.fecha===iso(d)).reduce((a,p)=>a+(+p.env||0),0);s+=n;if(n)any=true;r.append(el('td','r num'+(n?' mq-p':''),n?String(n):'·'))});r.append(el('td','r num mq-t',s?String(s):'—'));t.append(r)});
+  const sc=el('div','scroll');sc.append(t);b2.append(sc);if(!any)b2.append(el('div','mq-n','Sin llegadas programadas para los próximos 7 días.'));c2.append(b2);box.append(c2);
+  cp.onclick=()=>{const txt='Pedido de materiales críticos · Tramo VII · '+(M.fecha?fdm(D(M.fecha)):'')+'\n'+(lines.length?lines.join('\n'):'Sin pedidos para esta semana.');
+    const ok=()=>{cp.textContent='Copiado';setTimeout(()=>cp.textContent='Copiar pedido',1800)};
+    try{navigator.clipboard.writeText(txt).then(ok,()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.append(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()})}catch(e){}};
+  v.append(box)}
 const MPW='<path d="M21.7 18.6 14 10.9c.8-2 .4-4.4-1.3-6.1C10.9 3 8.3 2.6 6.2 3.6l3.7 3.7-2.6 2.6-3.8-3.7C2.5 8.3 3 10.9 4.8 12.7c1.7 1.7 4.1 2.1 6.1 1.3l7.7 7.7c.3.3.9.3 1.2 0l1.9-1.9c.4-.3.4-.9 0-1.2z"/>';
 document.addEventListener('click',e=>{const im=e.target&&e.target.closest&&e.target.closest('.mp-foto img');if(!im)return;const b=document.createElement('div');b.className='mp-lbx';const i=document.createElement('img');i.src=im.src;b.append(i);b.onclick=()=>b.remove();document.body.append(b)});
 window.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const b=document.querySelector('.mp-lbx');if(b){b.remove();e.stopImmediatePropagation()}},true);
@@ -982,11 +1047,11 @@ except Exception as _e:
 '''
 
 
-BASE_FIX = [("c.append(el('div','src','Fuente: '+f.fuente+(f.guardado?' · archivo guardado el '+fd(f.guardado):'')));", ''), ("+' · Fuente: Excel de control de cada frente'", ''), ("'Sin restricción anotada: registrarla en la hoja RESTRICCIONES del Excel del frente.'", "'Sin restricción anotada.'")]
+BASE_FIX = [("c.append(el('div','src','Fuente: '+f.fuente+(f.guardado?' · archivo guardado el '+fd(f.guardado):'')));", ''), ("+' · Fuente: Excel de control de cada frente'", ''), ("'Sin restricción anotada: registrarla en la hoja RESTRICCIONES del Excel del frente.'", "'Sin restricción anotada.'"), ("box.append(c);{const rc=typeof recCard==='function'&&recCard(f);if(rc)box.append(rc)}if(f.prod){", 'box.append(c);if(f.prod){')]
 
-BASE_ADD = [("l.append(el('div','eyebrow',f.grupo),el('h2',null,f.nombre));", "l.append(el('div','eyebrow',f.grupo),el('h2',null,f.nombre));{const RC=(EST.recursos||{})[f.id];if(RC&&RC.encargado){const cz=el('div','capz');cz.append(el('span',null,(RC.cargo||'Capataz')+':'),el('b',null,RC.encargado));l.append(cz)}}"), ('box.append(c);if(f.prod){', "box.append(c);{const rc=typeof recCard==='function'&&recCard(f);if(rc)box.append(rc)}if(f.prod){")]
+BASE_ADD = [("l.append(el('div','eyebrow',f.grupo),el('h2',null,f.nombre));", "l.append(el('div','eyebrow',f.grupo),el('h2',null,f.nombre));{const RC=(EST.recursos||{})[f.id];if(RC&&RC.encargado){const cz=el('div','capz');cz.append(el('span',null,(RC.cargo||'Capataz')+':'),el('b',null,RC.encargado));l.append(cz)}}"), ('if(f.materiales)box.append(materialesCard(f));v.append(box);', "if(f.materiales)box.append(materialesCard(f));{const rc=typeof recCard==='function'&&recCard(f);if(rc)box.append(rc)}v.append(box);"), ("n.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-current',b.dataset.v===VIEW?'true':'false');b.onclick=()=>go(b.dataset.v)});", "n.append(el('div','nav-sep'));[['maq','Maquinaria','Equipos por frente y total'],['mat','Materiales críticos','Stock, consumo y pedido']].forEach(([id,nm,gr])=>{const b=el('button','gen');b.dataset.v=id;b.append(el('span','nm',nm),el('span','gr',gr));b.style.setProperty('--sev','var(--d4)');n.append(b)});\n  n.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-current',b.dataset.v===VIEW?'true':'false');b.onclick=()=>go(b.dataset.v)});"), ("else if(VIEW==='dia'){RF='todos';renderDia()}", "else if(VIEW==='dia'){RF='todos';renderDia()}else if(VIEW==='maq'&&typeof renderMaq==='function'){RF='todos';renderMaq()}else if(VIEW==='mat'&&typeof renderMat==='function'){RF='todos';renderMat()}"), ("if(VIEW==='mapa')$('#kpis').style.display='none';", "if(VIEW==='mapa'||VIEW==='maq'||VIEW==='mat')$('#kpis').style.display='none';")]
 
-PY_REC = r'''# ---------- frentes: capataz, equipos y personal — parche 29/11 equipos y personal
+PY_REC_V1 = r'''# ---------- frentes: capataz, equipos y personal — parche 29/11 equipos y personal
 try:
     import glob as _glr, openpyxl as _oxr, os as _osr, unicodedata as _udr
 
@@ -1035,6 +1100,210 @@ try:
         _q['fid'] = _fidr(_q.get('frente'))
 except Exception as _e:
     print('equipos y personal', _e)
+'''
+
+PY_REC = r'''# ---------- frentes: capataz, equipos y personal — parche 29/11 equipos y personal
+try:
+    import glob as _glr, openpyxl as _oxr, os as _osr, unicodedata as _udr
+
+    def _fidr(s):
+        s = _udr.normalize('NFD', str(s or '')).encode('ascii', 'ignore').decode().lower()
+        for k, v in (('corte', 'corte'), ('ensanche', 'corte'), ('imprim', 'imprimacion'), ('micro', 'micro'), ('cuneta', 'cunetas'),
+                     ('alcantar', 'alcantarillas'), ('pase', 'alcantarillas'), ('muro', 'muros'), ('bolsacreto', 'muros'),
+                     ('planta', 'planta'), ('cantera', 'canteras'), ('base', 'base'), ('suelo', 'base'), ('estabiliz', 'base')):
+            if k in s:
+                return v
+        return None
+    _pr = sorted(p for p in _glr.glob(_osr.path.join(ROOT, '**', 'EQUIPOS_Y_PERSONAL_POR_FRENTE*.xlsx'), recursive=True) if '~$' not in p and 'respaldo' not in p.lower())
+    _RC = {}
+    if _pr:
+        _wbr = _oxr.load_workbook(_pr[0], data_only=True)
+        for _ws in _wbr.worksheets:
+            _hd = None
+            for _r in _ws.iter_rows(values_only=True):
+                _r = list(_r) + [None] * 8
+                if _hd is None:
+                    _t = [str(v or '').strip().lower() for v in _r]
+                    if _t[0] == 'n°' and 'frente' in _t:
+                        _hd = _t
+                    continue
+                _f = _fidr(_r[_hd.index('frente')])
+                if not _f:
+                    continue
+                _d = _RC.setdefault(_f, dict(cargo=None, encargado=None, equipos=[], personal=[]))
+                if 'nombre' in _hd:
+                    _nm = str(_r[_hd.index('nombre')] or '').strip()
+                    if _nm:
+                        _d['encargado'] = _nm
+                        _d['cargo'] = str(_r[_hd.index('cargo')] or '').strip() or 'Capataz' if 'cargo' in _hd else 'Capataz'
+                elif 'descripción' in _hd or 'descripcion' in _hd:
+                    _i = _hd.index('descripción') if 'descripción' in _hd else _hd.index('descripcion')
+                    _ds = str(_r[_i] or '').strip()
+                    if not _ds:
+                        continue
+                    _tp = str(_r[_hd.index('tipo')] or '').strip().lower() if 'tipo' in _hd else 'equipo'
+                    _ic = next((_hd.index(k) for k in ('tenemos', 'cantidad') if k in _hd), None)
+                    _in = next((_hd.index(k) for k in ('necesitamos', 'necesario') if k in _hd), None)
+                    _n = _r[_ic] if _ic is not None else None
+                    _ne = _r[_in] if _in is not None else None
+                    _c = str(_r[_hd.index('código / placa')] or '').strip() if 'código / placa' in _hd else ''
+                    _o = str(_r[_hd.index('observación')] or '').strip() if 'observación' in _hd else ''
+                    _d['personal' if _tp.startswith('pers') else 'equipos'].append(dict(d=_ds, n=int(_n) if isinstance(_n, (int, float)) else None,
+                        nec=int(_ne) if isinstance(_ne, (int, float)) else None, c=_c or None, obs=_o or None))
+    EST['recursos'] = _RC
+    for _q in EST.get('equipos', []) or []:
+        _q['fid'] = _fidr(_q.get('frente'))
+except Exception as _e:
+    print('equipos y personal', _e)
+'''
+
+PY_MAT = r'''# ---------- materiales críticos — parche 29/11 materiales criticos
+try:
+    import glob as _glm, openpyxl as _oxm, os as _osm, re as _rem, datetime as _dtm, math as _mtm
+    _FM = {f.get('id'): f for f in EST.get('frentes', [])}
+    _hoy = _dtm.date.fromisoformat(str(EST.get('fecha_corte') or _dtm.date.today().isoformat())[:10])
+    _DO = EST.get('dia_obs', {}) or {}
+
+    def _num(t):
+        try:
+            return float(str(t).replace(' ', '').replace(',', ''))
+        except Exception:
+            return None
+
+    def _serie(fid, pat, dias=14):
+        _v = []
+        for k, o in sorted((_DO.get(fid) or {}).items()):
+            try:
+                d = _dtm.date.fromisoformat(k)
+            except Exception:
+                continue
+            if (_hoy - d).days > dias or d > _hoy:
+                continue
+            tot = 0
+            for t in (o.get('partes') or []):
+                for m in _rem.findall(pat, t):
+                    x = _num(m)
+                    if x:
+                        tot += x
+            if tot:
+                _v.append(tot)
+        return sum(_v) / len(_v) if _v else None
+
+    def _kpi(fid, lab):
+        for k in ((_FM.get(fid) or {}).get('prod') or {}).get('kpis') or []:
+            if lab.lower() in str(k.get('l', '')).lower():
+                return k
+        return None
+
+    def _matf(fid, lab):
+        for m in (_FM.get(fid) or {}).get('materiales') or []:
+            if lab.lower() in str(m.get('nombre', '')).lower():
+                return m
+        return None
+    # --- registro (parámetros, stock, pedidos)
+    _PAR, _STK, _PED = {}, {}, []
+    _pm = sorted(p for p in _glm.glob(_osm.path.join(ROOT, '**', 'PEDIDO_MATERIALES_CRITICOS*.xlsx'), recursive=True) if '~$' not in p and 'respaldo' not in p.lower())
+    if _pm:
+        _wbm = _oxm.load_workbook(_pm[0], data_only=True)
+        for _ws in _wbm.worksheets:
+            _hd = None
+            for _r in _ws.iter_rows(values_only=True):
+                _r = list(_r) + [None] * 10
+                if _hd is None:
+                    _t = [str(v or '').strip().lower() for v in _r]
+                    if _t[0] == 'n°' and 'material' in _t:
+                        _hd = _t
+                    continue
+                _g = lambda k: _r[_hd.index(k)] if k in _hd else None
+                _mt = str(_g('material') or '').strip()
+                if not _mt:
+                    continue
+                _ti = _ws.title.upper()
+                if _ti.startswith('PAR'):
+                    _PAR[_mt] = dict(und=_g('unidad'), frente=_g('frente'), destino=_g('destino (descarga)'), envio=_g('se envía en'), cap=_g('capacidad por envío'),
+                                     lead=_g('días de anticipación'), minimo=_g('stock mínimo'))
+                elif _ti.startswith('STOCK'):
+                    _f = _g('fecha')
+                    if isinstance(_f, (_dtm.datetime, _dtm.date)) and isinstance(_g('stock'), (int, float)):
+                        _f = _f.date() if isinstance(_f, _dtm.datetime) else _f
+                        if _mt not in _STK or _f >= _STK[_mt][0]:
+                            _STK[_mt] = (_f, float(_g('stock')))
+                elif _ti.startswith('PED'):
+                    _f = _g('fecha de llegada')
+                    if isinstance(_f, (_dtm.datetime, _dtm.date)):
+                        _f = _f.date() if isinstance(_f, _dtm.datetime) else _f
+                        _PED.append(dict(mat=_mt, fecha=_f.isoformat(), env=_g('envíos'), cant=_g('cantidad'), destino=_g('destino'), estado=str(_g('estado') or 'Pedido')))
+    _IT = []
+
+    def _add(nombre, und, stock=None, stock_f=None, consumo=None, falta=None, nota=None):
+        p = _PAR.get(nombre, {})
+        if nombre in _STK and (stock is None or stock_f is None or _STK[nombre][0] >= stock_f):
+            stock_f, stock = _STK[nombre]
+        cap = p.get('cap') if isinstance(p.get('cap'), (int, float)) and p.get('cap') > 0 else None
+        lead = p.get('lead') if isinstance(p.get('lead'), (int, float)) else 3
+        mn = p.get('minimo') if isinstance(p.get('minimo'), (int, float)) else 0
+        dias = (stock / consumo) if (stock is not None and consumo) else None
+        prog = [x for x in _PED if x['mat'] == nombre and x['fecha'] >= _hoy.isoformat() and not x['estado'].lower().startswith('lleg')]
+        prog_c = sum((x['cant'] if isinstance(x['cant'], (int, float)) else ((x['env'] or 0) * (cap or 0))) for x in prog)
+        nec7 = min(consumo * 7, falta) if (consumo and falta is not None) else (consumo * 7 if consumo else None)
+        pedir = None
+        if nec7 is not None:
+            q = max(0.0, nec7 + mn - (stock or 0) - prog_c)
+            if falta is not None:
+                q = min(q, max(0.0, falta - (stock or 0) - prog_c))
+            pedir = dict(cant=round(q), env=(_mtm.ceil(q / cap) if cap and q > 0 else (0 if q <= 0 else None)))
+            if dias is not None:
+                pedir['antes'] = (_hoy + _dtm.timedelta(days=max(0, int(dias - lead)))).isoformat()
+        _IT.append(dict(nombre=nombre, und=und or p.get('und'), frente=p.get('frente'), destino=p.get('destino'), envio=p.get('envio'), cap=cap, lead=lead, minimo=mn or None,
+                        stock=round(stock) if stock is not None else None, stock_f=stock_f.isoformat() if stock_f else None,
+                        consumo=round(consumo) if consumo else None, dias=round(dias, 1) if dias is not None else None,
+                        falta=round(falta) if falta is not None else None, falta_env=(_mtm.ceil(falta / cap) if (falta and cap) else None),
+                        prog=sorted(prog, key=lambda x: x['fecha']), prog_c=round(prog_c) if prog_c else 0, pedir=pedir, nota=nota))
+    # CQS-1hp: lo que falta de agregado × dosis real (gal por m³ de agregado de los partes)
+    _ag = EST.get('agregado_mp') or {}
+    _ge = _serie('micro', r'Emulsi[oó]n\s+([\d][\d\s.,]*)\s*gal', 21)
+    _ga = _serie('micro', r'(?:Agregado|Arena[^0-9]{0,8})\s+([\d][\d\s.,]*)\s*m3', 21)
+    _dos = (_ge / _ga) if (_ge and _ga) else 50.0
+    _add('Emulsión CQS-1hp', 'gal', consumo=_serie('micro', r'Emulsi[oó]n\s+([\d][\d\s.,]*)\s*gal'),
+         falta=(_ag.get('nec_total') or 0) * _dos if _ag.get('nec_total') else None, nota='%.0f gal por m³ de agregado' % _dos)
+    # Líquido de imprimación: ml que faltan × ancho × tasa
+    _anch = 3.0
+    _fi = 0.0
+    for _c in (_FM.get('imprimacion') or {}).get('pend_res') or []:
+        _ml = (_c.get('li') or 0) + (_c.get('ld') or 0)
+        _ts = 1.0 if 'imprim' in str(_c.get('capa', '')).lower() else 0.5
+        _fi += _ml * _anch * _ts / 3.785
+    _add('Líquido de imprimación', 'gal', consumo=_serie('imprimacion', r'Emulsi[oó]n\s+([\d][\d\s.,]*)\s*gal'), falta=_fi or None,
+         nota='imprimación 1.0 l/m² en el XIV · riego de liga 0.5 l/m² en el XV')
+    # CSS-1h: planta de suelos
+    _k = _kpi('planta', 'Emulsión en el tanque')
+    _m = _matf('planta', 'Emulsión CSS')
+    _st = _k.get('v') if _k else None
+    _al = _num((_rem.search(r'alcanza\s+([\d.,]+)\s*d', str(_k.get('s', ''))) or [None, None])[1]) if _k else None
+    _sf = _rem.search(r'al\s+(\d{1,2})/(\d{1,2})', str((_k or {}).get('g', '')))
+    _sfd = _dtm.date(_hoy.year, int(_sf.group(2)), int(_sf.group(1))) if _sf else _hoy
+    _add('Emulsión CSS-1h', 'gal', stock=_st, stock_f=_sfd, consumo=(_st / _al) if (_st and _al) else None,
+         falta=max(0.0, (_m.get('meta') or 0) - (_m.get('hecho') or 0)) if _m else None)
+    # Cemento planta de suelos: 116 big bags para 14,401 m³ de mezcla del XV
+    _kc = _kpi('planta', 'Cemento')
+    _mb = _matf('planta', 'Base emulsión preparada')
+    _rit = _num((_rem.search(r'([\d.,]+)\s*m', str((_FM.get('planta') or {}).get('ritmo', ''))) or [None, None])[1])
+    _dbb = 116 / 14400.57
+    _scf = _rem.search(r'al\s+(\d{1,2})/(\d{1,2})', str((_kc or {}).get('s', '')))
+    _add('Cemento (planta de suelos)', 'big bags', stock=_kc.get('v') if _kc else None,
+         stock_f=_dtm.date(_hoy.year, int(_scf.group(2)), int(_scf.group(1))) if _scf else None,
+         consumo=(_rit * _dbb) if _rit else None, falta=max(0.0, ((_mb.get('meta') or 0) - (_mb.get('hecho') or 0)) * _dbb) if _mb else None)
+    # Cemento cunetas: lo que falta según la planta de concreto
+    _fc = None
+    for _p in EST.get('puntos', []) or []:
+        if 'concreto' in str(_p.get('nombre', '')).lower():
+            for _x in ((_p.get('stock') or {}).get('items') or []):
+                if 'cemento' in str(_x.get('l', '')).lower():
+                    _fc = _x.get('v')
+    _add('Cemento (cunetas)', 'big bags', consumo=_serie('cunetas', r'[Cc]emento\s+([\d.,]+)\s*big'), falta=_fc)
+    EST['matcrit'] = dict(fecha=_hoy.isoformat(), items=_IT)
+except Exception as _e:
+    print('materiales criticos', _e)
 '''
 
 
@@ -1260,6 +1529,11 @@ def patch_py(s):
     if 'parche 29/11 equipos y personal' not in s:
         assert s.count(PY_A) == 1, 'ancla json.dump final'
         s = s.replace(PY_A, PY_REC + PY_A, 1) if 'parche 29/11 limpiar fuentes' not in s else s.replace(PY_CLN, PY_REC + PY_CLN, 1)
+    if PY_REC_V1 in s:
+        s = s.replace(PY_REC_V1, PY_REC, 1)
+    if 'parche 29/11 materiales criticos' not in s:
+        assert s.count(PY_A) == 1, 'ancla json.dump final'
+        s = s.replace(PY_A, PY_MAT + PY_A, 1) if 'parche 29/11 limpiar fuentes' not in s else s.replace(PY_CLN, PY_MAT + PY_CLN, 1)
     if 'parche 29/11 limpiar fuentes' not in s:
         assert s.count(PY_A) == 1, 'ancla json.dump final'
         s = s.replace(PY_A, PY_CLN + PY_A, 1)
@@ -1272,8 +1546,8 @@ def patch_html(h):
     for _a, _b in BASE_ADD:
         if _b not in h:
             h = h.replace(_a, _b)
-    if '/*mapa-v23*/' not in h:
-        for old in ('/*mapa-v22*/', '/*mapa-v21*/', '/*mapa-v20*/', '/*mapa-v19*/', '/*mapa-v18*/', '/*mapa-v17*/', '/*mapa-v16*/', '/*mapa-v15*/', '/*mapa-v14*/', '/*mapa-v13*/', '/*mapa-v12*/', '/*mapa-v11*/', '/*mapa-v10*/', '/*mapa-v9*/', '/*mapa-v8*/', '/*mapa-v7*/', '/*mapa-v6*/', '/*mapa-v5*/', '/*mapa-v4*/', '/*mapa-v3*/', '/*mapa-v2*/', '/*mapa-v1*/'):     # versiones anteriores: se reemplazan enteras
+    if '/*mapa-v24*/' not in h:
+        for old in ('/*mapa-v23*/', '/*mapa-v22*/', '/*mapa-v21*/', '/*mapa-v20*/', '/*mapa-v19*/', '/*mapa-v18*/', '/*mapa-v17*/', '/*mapa-v16*/', '/*mapa-v15*/', '/*mapa-v14*/', '/*mapa-v13*/', '/*mapa-v12*/', '/*mapa-v11*/', '/*mapa-v10*/', '/*mapa-v9*/', '/*mapa-v8*/', '/*mapa-v7*/', '/*mapa-v6*/', '/*mapa-v5*/', '/*mapa-v4*/', '/*mapa-v3*/', '/*mapa-v2*/', '/*mapa-v1*/'):     # versiones anteriores: se reemplazan enteras
             if old in h:
                 i = h.index(old)
                 j = h.index('function alertsCard(){', i)
