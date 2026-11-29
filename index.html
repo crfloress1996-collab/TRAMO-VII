@@ -606,7 +606,7 @@ function cunetasCard(f){
   const secs=[...new Set(L.map(t=>t.sec))];
   const c=card(f.nombre,'Tramos de cuneta por km','en metros (m) y paños de 3 m');
   const b=el('div','card-b');const t=el('table','ft cul');const th=el('thead');const tr=el('tr');
-  [['Km'],['Tramo · lado'],['Metrado','r'],['Hecho','r'],['Falta','r'],['Avance']].forEach(([h,cc])=>tr.append(el('th',cc||null,h)));th.append(tr);t.append(th);
+  [['Km'],['Tramo · lado'],['Metrado','r'],['Ejecutado','r'],['Falta','r'],['Avance']].forEach(([h,cc])=>tr.append(el('th',cc||null,h)));th.append(tr);t.append(th);
   const tb=el('tbody');const T={largo:0,hecho:0,falta:0,panos:0,ph:0,pf:0,n:0};
   const m1=v=>{const r=Math.round((v||0)*10)/10;return fmt(r,r%1?1:0)};
   const two=(a,s,cls)=>{const td=el('td',cls||null);const d=el('div','two');d.append(el('b',null,a));if(s)d.append(el('small',null,s));td.append(d);return td};
@@ -620,7 +620,7 @@ function cunetasCard(f){
     if(!(sec in CU_OPEN))CU_OPEN[sec]=sp<0.999;
     const nt=R.filter(x=>!x.nota).length;
     const sr=el('tr','cus');const sd=el('td');sd.colSpan=6;const tg=el('span','tg',CU_OPEN[sec]?'▾':'▸');
-    sd.append(tg,el('b',null,'Sector '+sec+(SN[sec]?' · '+SN[sec]:'')),document.createTextNode('  ·  '+(nt?nt+(nt>1?' tramos':' tramo')+' · ':'')+'hecho '+fmt(S.hecho)+' de '+fmt(S.largo)+' m ('+Math.round(sp*100)+' %) · '+(S.falta>0.5?'faltan '+fmt(S.falta)+' m'+(S.pf?' = '+fmt(S.pf)+' paños':''):'terminado')));
+    sd.append(tg,el('b',null,'Sector '+sec+(SN[sec]?' · '+SN[sec]:'')),document.createTextNode('  ·  '+(nt?nt+(nt>1?' tramos':' tramo')+' · ':'')+'ejecutado '+fmt(S.hecho)+' m'+(S.panos?' ('+fmt(S.ph)+' paños)':'')+' de '+fmt(S.largo)+' m'+(S.panos?' ('+fmt(S.panos)+' paños)':'')+' · '+Math.round(sp*100)+' % · '+(S.falta>0.5?'falta '+fmt(S.falta)+' m'+(S.pf?' ('+fmt(S.pf)+' paños)':''):'terminado')));
     sr.append(sd);tb.append(sr);
     const rows=[];let kk=null;
     R.forEach(m=>{
