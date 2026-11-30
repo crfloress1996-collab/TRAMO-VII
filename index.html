@@ -431,7 +431,7 @@ function renderNav(){
     b.append(nm,el('span','pc',f.avance==null?'—':Math.round(f.avance*100)+'%'),el('span','gr',f.grupo),mb);n.append(b)});
   {const fb=n.querySelector('button');const sb=el('button','gen');sb.dataset.v='sem';sb.append(el('span','nm','Mi semana'),el('span','gr','Decisiones, ruta crítica y 4 semanas'));sb.style.setProperty('--sev','var(--bad)');fb?n.insertBefore(sb,fb):n.append(sb)}n.append(el('div','nav-sep'));[['maq','Maquinaria','Equipos por frente y total'],['mat','Materiales críticos','Stock, consumo y pedido']].forEach(([id,nm,gr])=>{const b=el('button','gen');b.dataset.v=id;b.append(el('span','nm',nm),el('span','gr',gr));b.style.setProperty('--sev','var(--d4)');n.append(b)});
   n.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-current',b.dataset.v===VIEW?'true':'false');b.onclick=()=>go(b.dataset.v)});
-  $('#nfr').textContent=EST?EST.frentes.length:'';
+  {if(!n.querySelector('[data-v="rx"]')){const rb=el('button','gen');rb.dataset.v='rx';rb.append(el('span','nm','Restricciones'),el('span','gr','Todas en un solo lugar, por frente'));rb.style.setProperty('--sev','var(--warn)');rb.setAttribute('aria-current',VIEW==='rx'?'true':'false');rb.onclick=()=>go('rx');const sb=n.querySelector('[data-v="sem"]');sb?sb.after(rb):n.prepend(rb)}}$('#nfr').textContent=EST?EST.frentes.length:'';
 }
 function renderKpis(){
   const k=$('#kpis');k.textContent='';if(!EST)return;
@@ -1631,7 +1631,7 @@ function renderDia(){
       const bad=rows.some(z=>z.f.id===f.id&&['bad','warn'].includes(st(z.x)));
       if(bad&&!(ob&&((ob.rx&&ob.rx.length)||ob.causas.length||ob.notas.length)))w.append(el('div','muted',ob&&ob.partes&&ob.partes.length?'Sin restricción anotada.':'Sin restricción anotada.'));}
     if(j===0){
-      const ro=openRx(f.id).length;if(ro){const a=el('div');a.style.marginTop='5px';const b=el('button','chip neu',ro+(ro>1?' restricciones abiertas':' restricción abierta'));b.style.cursor='pointer';b.onclick=()=>{RF=f.id;renderRx();$('#kb').scrollIntoView({behavior:'smooth'})};a.append(b);w.append(a)}}
+      const ro=openRx(f.id).length;if(ro){const a=el('div');a.style.marginTop='5px';const b=el('button','chip neu',ro+(ro>1?' restricciones abiertas':' restricción abierta'));b.style.cursor='pointer';b.onclick=()=>{window.RXF=f.id;go('rx')};a.append(b);w.append(a)}}
     r.append(w);L.append(r)});
   c.append(L);
   c.append(el('div','src','Meta = meta diaria del plan de la semana. Hecho = lo que dice el parte del día en el Excel de cada frente. Domingo y días sin parte no cuentan como incumplimiento.'));
@@ -1672,16 +1672,17 @@ function render(){
   semApply();renderMast();renderNav();renderKpis();
   if(!EST){$('#view').textContent='';const c=el('div','card');c.append(el('div','empty','Todavía no hay datos cargados. El tablero se llena con los reportes diarios de cada frente.'));$('#view').append(c);renderRx();return}
   const f=EST.frentes.find(z=>z.id===VIEW);
-  if(f){RF=f.id;renderFrente(f)}else if(VIEW==='mapa'){RF='todos';renderMapa()}else if(VIEW==='dia'){RF='todos';renderDia()}else if(VIEW==='maq'&&typeof renderMaq==='function'){RF='todos';renderMaq()}else if(VIEW==='mat'&&typeof renderMat==='function'){RF='todos';renderMat()}else if(VIEW==='sem'&&typeof renderSem==='function'){RF='todos';renderSem()}else if(VIEW==='maq'&&typeof renderMaq==='function'){RF='todos';renderMaq()}else if(VIEW==='mat'&&typeof renderMat==='function'){RF='todos';renderMat()}else{VIEW='general';renderGeneral()}
+  if(f){RF=f.id;renderFrente(f);{const n=openRx(f.id).length;const c=el('div','card');c.style.cssText='padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap';c.append(el('div',null,n?(n+(n>1?' restricciones abiertas':' restricción abierta')+' en este frente'):'Sin restricciones abiertas en este frente'));const b=el('button','chip neu','Ver restricciones →');b.style.cursor='pointer';b.onclick=()=>{window.RXF=f.id;go('rx')};c.append(b);$('#view').append(c)}}else if(VIEW==='mapa'){RF='todos';renderMapa()}else if(VIEW==='dia'){RF='todos';renderDia()}else if(VIEW==='maq'&&typeof renderMaq==='function'){RF='todos';renderMaq()}else if(VIEW==='mat'&&typeof renderMat==='function'){RF='todos';renderMat()}else if(VIEW==='sem'&&typeof renderSem==='function'){RF='todos';renderSem()}else if(VIEW==='maq'&&typeof renderMaq==='function'){RF='todos';renderMaq()}else if(VIEW==='mat'&&typeof renderMat==='function'){RF='todos';renderMat()}else if(VIEW==='rx'){RF=window.RXF||'todos';window.RXF=null;$('#view').textContent=''}else{VIEW='general';renderGeneral()}
   $('#kpis').style.display=(f||VIEW==='dia')?'none':'';if(VIEW==='mapa')$('#kpis').style.display='none';if(VIEW==='mapa'||VIEW==='maq'||VIEW==='mat')$('#kpis').style.display='none';if(VIEW==='mapa'||VIEW==='maq'||VIEW==='mat'||VIEW==='sem')$('#kpis').style.display='none';
   renderRx();
 }
 function renderRx(){
+  {const rs=$('#rsec');if(rs)rs.style.display=VIEW==='rx'?'':'none';if(VIEW==='rx')$('#kpis').style.display='none'}
   const ch=$('#rchips');ch.textContent='';
   [['todos','Todos']].concat(EST?frentes().map(f=>[f.id,f.nombre]):[]).forEach(([id,t])=>{const b=el('button');b.append(document.createTextNode(t),el('b',null,String(openRx(id==='todos'?null:id).length)));b.setAttribute('aria-pressed',RF===id?'true':'false');b.onclick=()=>{RF=id;renderRx()};ch.append(b)});
   $('#rttl').textContent=RF==='todos'?'Restricciones del tramo':'Restricciones · '+frName(RF);
   const sel=$('#af-frente');if(EST&&!sel.options.length)frentes().forEach(f=>{const o=el('option',null,f.nombre);o.value=f.id;sel.append(o)});if(RF!=='todos')sel.value=RF;
-  const rsum=$('#rsum');rsum.textContent='';if(EST&&VIEW==='general'){rsum.append(rxSummaryCard())}
+  const rsum=$('#rsum');rsum.textContent='';if(EST&&VIEW==='rx'){rsum.append(rxSummaryCard())}
   const kb=$('#kb');kb.textContent='';
   [['Pendiente','var(--bad)'],['En gestión','var(--warn)'],['Levantada','var(--ok)']].forEach(([est,cc])=>{
     const list=RX.filter(r=>r.estado===est&&(RF==='todos'||r.frente===RF)).sort((a,b)=>(isVenc(b)-isVenc(a))||((a.fecha||'9')<(b.fecha||'9')?-1:1));
