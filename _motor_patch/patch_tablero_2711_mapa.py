@@ -1169,6 +1169,16 @@ BASE_ADD += [
     ("if(f){RF=f.id;renderFrente(f)}", "if(f){RF=f.id;renderFrente(f);{const n=openRx(f.id).length;const c=el('div','card');c.style.cssText='padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap';c.append(el('div',null,n?(n+(n>1?' restricciones abiertas':' restricción abierta')+' en este frente'):'Sin restricciones abiertas en este frente'));const b=el('button','chip neu','Ver restricciones →');b.style.cursor='pointer';b.onclick=()=>{window.RXF=f.id;go('rx')};c.append(b);$('#view').append(c)}}"),
 ]
 
+# 30/11 · mapa: obras complementarias (disipador, emboquillado) en rombo color vino, distintas de alcantarillas y pases
+BASE_ADD += [
+    ("""'<span style="width:'+w+'px;height:11px;transform:translate(-50%,-50%) rotate('+ang+'deg);'+mkBar(MACT.alc[1],p)+'"></span>'""",
+     """(/complementaria/i.test((o.tipo||'')+' '+(o.clase||''))?'<span style="width:15px;height:15px;transform:translate(-50%,-50%) rotate(45deg);'+mkBar('#831843',p)+'"></span>':'<span style="width:'+w+'px;height:11px;transform:translate(-50%,-50%) rotate('+ang+'deg);'+mkBar(MACT.alc[1],p)+'"></span>')"""),
+]
+BASE_FIX += [
+    ("if(MSEL.has('alc'))it('','· alcantarilla: barra que cruza la vía')}",
+     "if(MSEL.has('alc'))it('','· alcantarilla y pase de agua: barra rosada que cruza la vía');if(MSEL.has('alc'))it('<b class=\"mp-mk\" style=\"width:10px;height:10px;transform:rotate(45deg);background:#831843;border-color:#831843\"></b>','obra complementaria: rombo vino (disipador, emboquillado)')}"),
+]
+
 PY_REC_V1 = r'''# ---------- frentes: capataz, equipos y personal — parche 29/11 equipos y personal
 try:
     import glob as _glr, openpyxl as _oxr, os as _osr, unicodedata as _udr
