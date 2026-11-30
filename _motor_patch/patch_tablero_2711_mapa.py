@@ -2282,7 +2282,7 @@ for _hr in WB['mp']['TRAMOS'].iter_rows(min_row=1, max_row=13, values_only=True)
     for _ci, _hv in enumerate(_hr):
         if _MP_LC is None and isinstance(_hv, str) and _hv.strip().lower().startswith('long'):
             _MP_LC = _ci
-_MP_FIX = {('2026-11-27', 268200.0, 272560.0): 450.0, ('2026-11-28', 256000.0, 265450.0): 350.0}
+_MP_FIX = {('2026-11-27', 268200.0, 272560.0): 450.0, ('2026-11-28', 254050.0, 254200.0): 350.0, ('2026-11-28', 256000.0, 265450.0): 150.0}
 """
 LG_A1 = "    _dias[r[0].date()] = _dias.get(r[0].date(), 0) + (b - a) * (2 if r[4] == 'AMBOS' else 1)\n"
 LG_N1 = """    _lgm = r[_MP_LC] if _MP_LC is not None and _MP_LC < len(r) else None
