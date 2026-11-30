@@ -2275,6 +2275,22 @@ DD_NEW = """            _lg = r[_c('long')] if _c('long') is not None else None 
                 _dd(_fid, d, f"{capa}{_ld(r[cL])} km {_kf(r[cI])} → {_kf(r[cFi])} ({abs(r[cFi] - r[cI]):,.0f} m)" + (f" · {tipo}" if tipo else ''))
 """
 
+LG_A0 = "_cov, _dias, MP_ULT = {}, {}, None\n"
+LG_N0 = """_cov, _dias, MP_ULT = {}, {}, None
+_MP_LC = None   # parche 30/11 longitud real en producción de micro (curvas / sobreancho)
+for _hr in WB['mp']['TRAMOS'].iter_rows(min_row=1, max_row=13, values_only=True):
+    for _ci, _hv in enumerate(_hr):
+        if _MP_LC is None and isinstance(_hv, str) and _hv.strip().lower().startswith('long'):
+            _MP_LC = _ci
+_MP_FIX = {('2026-11-27', 268200.0, 272560.0): 450.0, ('2026-11-28', 256000.0, 265450.0): 350.0}
+"""
+LG_A1 = "    _dias[r[0].date()] = _dias.get(r[0].date(), 0) + (b - a) * (2 if r[4] == 'AMBOS' else 1)\n"
+LG_N1 = """    _lgm = r[_MP_LC] if _MP_LC is not None and _MP_LC < len(r) else None
+    if not (isinstance(_lgm, (int, float)) and _lgm > 0):
+        _lgm = _MP_FIX.get((r[0].date().isoformat(), a, b))
+    _dias[r[0].date()] = _dias.get(r[0].date(), 0) + (_lgm if _lgm else (b - a) * (2 if r[4] == 'AMBOS' else 1))
+"""
+
 
 def patch_py(s):
     if 'parche 27/11 mapa · v4' not in s:
@@ -2322,6 +2338,8 @@ def patch_py(s):
         s = s.replace(PY_A, PY_CLN + PY_A, 1)
     if DD_OLD in s and 'parche 29/11 longitud escrita a mano' not in s:
         s = s.replace(DD_OLD, DD_NEW, 1)
+    if 'parche 30/11 longitud real' not in s and LG_A0 in s and LG_A1 in s:
+        s = s.replace(LG_A0, LG_N0, 1).replace(LG_A1, LG_N1, 1)
     return s
 
 
