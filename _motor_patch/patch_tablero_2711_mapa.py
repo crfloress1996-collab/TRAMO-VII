@@ -2396,6 +2396,40 @@ LG_N1 = """    _lgm = r[_MP_LC] if _MP_LC is not None and _MP_LC < len(r) else N
     _dias[r[0].date()] = _dias.get(r[0].date(), 0) + (_lgm if _lgm else (b - a) * (2 if r[4] == 'AMBOS' else 1))
 """
 
+PY_ACO = """# ---------- mapa: acopio de base Ccochapata — parche 01/12 acopio base
+try:
+    import openpyxl as _oxa, datetime as _dta
+    _fa = os.path.join(ROOT, '09 Control por frentes', 'BASE ESTABILIZADA TRAMO VII', 'ACOPIO_BASE_EMULSION_CCOCHAPATA.xlsx')
+    if os.path.exists(_fa):
+        _wa = _oxa.load_workbook(_fa, data_only=True)['REGISTRO']
+        _h = next(r for r in range(1, 40) if _wa.cell(r, 1).value == 'Fecha')
+        _cap = _wa.cell(_h - 2, 3).value or 1600
+        _vj = _wa.cell(_h - 2, 8).value or 15
+        _ing = _sal = 0
+        _ult = None
+        _vi_u = 0
+        for _r in range(_h + 1, _h + 201):
+            _d = _wa.cell(_r, 1).value
+            if not isinstance(_d, _dta.datetime):
+                continue
+            _m3 = _wa.cell(_r, 4).value or _vj
+            _ing += (_wa.cell(_r, 3).value or 0) * _m3
+            _sal += (_wa.cell(_r, 6).value or 0) * _m3
+            _ult = _d
+            _vi_u = _wa.cell(_r, 3).value or 0
+        _stk = _ing - _sal
+        for _p in EST.get('puntos', []) or []:
+            if 'propuesto 2' in str(_p.get('nombre', '')).lower() or 'ccochapata' in str(_p.get('nombre', '')).lower() and _p.get('tipo') == 'Acopio':
+                _p['nombre'] = 'Acopio de base emulsión Ccochapata'
+                _p['stock'] = dict(t='Acopio de base emulsión' + (' · al ' + _ult.strftime('%d/%m') if _ult else ''), items=[
+                    dict(l='Base emulsión en acopio', v=round(_stk), u='m³', s='%d %% de la capacidad (%s m³)' % (round(_stk / _cap * 100), format(int(_cap), ',')), bad=_stk > _cap),
+                    dict(l='Ingresado desde la planta', v=round(_ing), u='m³', s='%d viajes · último día %d viajes' % (round(_ing / _vj), _vi_u)),
+                    dict(l='Salida a vía', v=round(_sal), u='m³', s='%d viajes' % round(_sal / _vj))], nota=None)
+except Exception as _e:
+    print('acopio ccochapata', _e)
+"""
+ACO_A = "json.dump(dict(estado=EST, restricciones=RX), open(OUT, 'w')"
+
 
 def patch_py(s):
     if 'parche 27/11 mapa · v4' not in s:
@@ -2445,6 +2479,8 @@ def patch_py(s):
         s = s.replace(DD_OLD, DD_NEW, 1)
     if 'parche 30/11 longitud real' not in s and LG_A0 in s and LG_A1 in s:
         s = s.replace(LG_A0, LG_N0, 1).replace(LG_A1, LG_N1, 1)
+    if 'parche 01/12 acopio base' not in s and s.count(ACO_A) == 1:
+        s = s.replace(ACO_A, PY_ACO + ACO_A, 1)
     return s
 
 
