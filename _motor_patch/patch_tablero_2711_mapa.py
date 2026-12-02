@@ -1262,6 +1262,12 @@ BASE_ADD += [
     ("else if(VIEW==='rx'){", "else if(VIEW==='plan'&&typeof renderPlan==='function'){RF='todos';renderPlan()}else if(VIEW==='rx'){"),
 ]
 
+# 01/12 · sin el diagrama lineal «Esta semana en campo» en base, imprimación y micro (se ve en el mapa)
+BASE_FIX += [
+    ("if(f.prod.nochart&&f.mapa_sem)box.append(weekMapCard(f));", ""),
+    ("if(f.mapa_sem&&!(f.prod&&f.prod.nochart))box.append(weekMapCard(f));", ""),
+]
+
 PY_REC_V1 = r'''# ---------- frentes: capataz, equipos y personal — parche 29/11 equipos y personal
 try:
     import glob as _glr, openpyxl as _oxr, os as _osr, unicodedata as _udr
