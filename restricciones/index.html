@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F3864">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Restricciones Tramo VII</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --ink:#26292C;--soft:#5E646B;--faint:#8A9097;--rule:#E3E5E8;--rule2:#F1F2F4;--bg:#FFFFFF;--tint:#F6F7F8;
+  --navy:#1F3864;--navy2:#2C4A7E;
+  --red:#A23B2A;--red-bg:#F8EDEA;--och:#9A6400;--och-bg:#F7F0E2;--grn:#3B6E3A;--grn-bg:#EAF2E9;--blu:#2C5A9E;--blu-bg:#EBF1F9;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:12px 16px 12px;display:flex;align-items:flex-end;gap:12px}
+header h1{margin:0;font-size:20px;font-weight:500;letter-spacing:.005em;line-height:1.15}
+header p{margin:2px 0 0;font-size:12.5px;color:#C9D3E6}
+header .who{margin-left:auto;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;padding:5px 10px;font-size:13px;cursor:pointer;max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+main{max-width:760px;margin:0 auto;padding:0 0 92px}
+.pad{padding:0 16px}
+
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--rule);display:flex;padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;color:var(--faint);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0 3px;cursor:pointer;position:relative}
+nav svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=true]{color:var(--navy);font-weight:500}
+nav .rep svg{background:var(--navy);color:#fff;border-radius:8px;padding:5px;width:34px;height:34px;stroke:#fff}
+nav .rep{color:var(--navy)}
+nav .badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--red);color:#fff;font-size:10px;border-radius:8px;padding:0 5px;line-height:16px;min-width:16px}
+
+.summary{display:flex;border-bottom:1px solid var(--rule)}
+.summary button{flex:1;border:0;border-right:1px solid var(--rule);background:#fff;padding:12px 8px 10px;text-align:left;cursor:pointer}
+.summary button:last-child{border-right:0}
+.summary b{display:block;font-size:22px;font-weight:500;line-height:1.1}
+.summary span{font-size:12.5px;color:var(--soft)}
+.summary .r b{color:var(--red)}
+
+.seg{display:flex;gap:0;margin:12px 16px 0;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+.seg button{flex:1;border:0;border-right:1px solid var(--rule);background:#fff;padding:8px 4px;font-size:13.5px;color:var(--soft);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--tint);color:var(--ink);font-weight:500;box-shadow:inset 0 -2px 0 var(--navy)}
+.filters{display:flex;gap:8px;margin:10px 16px 4px}
+.filters select,.filters input{flex:1;min-width:0;border:1px solid var(--rule);border-radius:7px;padding:8px 10px;background:#fff;font-size:14px}
+
+.group{margin-top:14px}
+.group h2{margin:0;padding:8px 16px 6px;font-size:13.5px;font-weight:500;color:var(--soft);background:var(--tint);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;justify-content:space-between}
+.group h2 small{font-weight:400;color:var(--faint)}
+.row{display:flex;gap:12px;padding:11px 16px;border-bottom:1px solid var(--rule2);cursor:pointer;align-items:flex-start}
+.row:active{background:var(--tint)}
+.row .main{flex:1;min-width:0}
+.row .t{font-size:15px;line-height:1.35}
+.row .m{font-size:13px;color:var(--soft);margin-top:2px}
+.row .f{font-size:13px;color:var(--soft);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row .side{flex:none;text-align:right;font-size:13px;color:var(--soft);max-width:38%}
+.row .side b{display:block;font-weight:500}
+.row .thumb{flex:none;width:46px;height:46px;border-radius:5px;background:var(--rule2) center/cover no-repeat}
+.st{font-size:12.5px;font-weight:500}
+.st.red{color:var(--red)}.st.och{color:var(--och)}.st.grn{color:var(--grn)}.st.blu{color:var(--blu)}.st.gry{color:var(--faint)}
+.late{color:var(--red)}
+.empty{padding:28px 16px;color:var(--soft);font-size:14px}
+.note{margin:12px 16px;padding:10px 12px;border-radius:7px;background:var(--och-bg);color:#6D4700;font-size:14px}
+.linkbtn{display:block;margin:16px;border:1px solid var(--navy);color:var(--navy);background:#fff;border-radius:7px;padding:11px;text-align:center;font-weight:500;cursor:pointer;width:calc(100% - 32px)}
+
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(20,24,30,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:#fff;width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:12px 12px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.sheet{align-items:center}.sheet>div{border-radius:12px}}
+.sheet h3{margin:0;font-size:18px;font-weight:500;line-height:1.3}
+.sheet .sub{color:var(--soft);font-size:13.5px;margin:3px 0 12px}
+.sheet img.big{width:100%;border-radius:6px;margin:4px 0 8px;max-height:300px;object-fit:cover;background:var(--rule2)}
+dl{margin:0;border-top:1px solid var(--rule2)}
+dl div{display:grid;grid-template-columns:104px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--rule2);font-size:14px}
+dt{color:var(--soft)}dd{margin:0}
+label{display:block;font-size:13px;color:var(--soft);margin:12px 0 4px}
+input,select,textarea{width:100%;font-size:16px;padding:10px 11px;border:1px solid #CDD1D6;border-radius:7px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+.btn{display:block;width:100%;border:1px solid transparent;border-radius:7px;padding:12px;font-size:15.5px;font-weight:500;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none}
+.btn.p{background:var(--navy);color:#fff}
+.btn.o{background:#fff;border-color:#CDD1D6;color:var(--ink)}
+.btn.ok{background:var(--grn);color:#fff}
+.btn.no{background:#fff;border-color:var(--red);color:var(--red)}
+.btn:disabled{opacity:.6}
+.two{display:flex;gap:8px}.two .btn{flex:1}
+.foto{display:flex;align-items:center;gap:10px}.foto img{width:64px;height:64px;object-fit:cover;border-radius:6px}
+.hint{font-size:13px;color:var(--soft);margin-top:8px}
+
+.val{padding:12px 16px;border-bottom:1px solid var(--rule)}
+.val .t{font-size:15px}.val .m{font-size:13px;color:var(--soft);margin-top:2px}
+.val .two .btn{padding:9px;font-size:14.5px;margin-top:8px}
+.login{padding:20px 16px}
+.login p{margin:0 0 12px;color:var(--soft)}
+
+#map{height:calc(100vh - 190px);min-height:360px}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:7px;z-index:80;font-size:14px;max-width:90vw}
+.foot{color:var(--faint);font-size:11.5px;padding:24px 16px 8px}
+@media (prefers-reduced-motion:no-preference){.sheet>div{animation:up .18s ease-out}@keyframes up{from{transform:translateY(16px);opacity:.6}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<header><div><h1 id="ttl">Restricciones</h1><p>Tramo VII, PE-32, km 217+340 a 295+348</p></div><button class="who" id="who"></button></header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const API_DEF='https://script.google.com/macros/s/AKfycbwswcOXQWphuYkxU-aOsPgg-S_5D3iP41V0yYRdCn03qdAuuc6xCyU9LMD6AbrUQ5OF/exec';
+const API=new URLSearchParams(location.search).get('api')||localStorage.getItem('t7_api')||API_DEF;
+if(new URLSearchParams(location.search).get('api'))localStorage.setItem('t7_api',API);
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+// Estados → clase de color
+const ST={'Operativo':'grn','Operativo con falla':'och','Inoperativo':'red','En reparación':'och','Sin operador':'gry','Stand by':'gry'};
+const RS={'Pendiente':'red','En gestión':'och','Levantada por validar':'blu','Levantada':'grn','No procede':'gry'};
+const RS_TXT={'Levantada por validar':'Por validar'};
+const FRENTES=['Corte y ensanche XV','Base estabilizada','Imprimación','Micropavimento','Cunetas','Alcantarillas y pases','Muros bolsacreto','Planta de suelos Santa Cruz','Canteras','Transporte','Combustible'];
+const TIPOS=['Equipo','Material','Personal','Social','Diseño / replanteo','Permisos','Clima','Seguridad','Calidad'];
+const areaTxt=a=>a==='Residencia Tramo VII'?'Validación':(a||'');
+
+let D={equipos:[],restricciones:[],areas:[]},VIEW='rx',F={rx:'abiertas',fr:'',ar:'',eq:'problema',q:''},MAP=null;
+const yo=()=>JSON.parse(localStorage.getItem('t7_yo')||'null');
+const clave=()=>localStorage.getItem('t7_clave')||sessionStorage.getItem('t7_clave');
+const esVal=()=>!!clave();
+function toast(t){const d=el('div','toast',t);document.body.append(d);setTimeout(()=>d.remove(),2600)}
+
+const malo=e=>e['Estado']&&e['Estado']!=='Operativo';
+const porValEq=e=>e['¿Arreglado? (marcar SÍ)']==='SÍ'&&e['Validado por residente']!=='SÍ';
+const porValRx=r=>r['Estado']==='Levantada por validar';
+const abierta=r=>!['Levantada','No procede'].includes(r['Estado']);
+const vencida=r=>r['Vencida']==='VENCIDA';
+const num=v=>v!==''&&v!=null&&!isNaN(+v)?+v:null;
+const diasTxt=v=>{const n=num(v);if(n==null)return'';const d=Math.floor(n);return d<1?'hoy':d===1?'1 día':d+' días'};
+const frenteDe=n=>(n||'').replace(' Santa Cruz','');
+
+async function cargar(){
+  try{const r=await fetch(API+(API.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();if(j.ok){D=j;localStorage.setItem('t7_cache',JSON.stringify(j))}}
+  catch(e){const c=localStorage.getItem('t7_cache');if(c){D=JSON.parse(c);toast('Sin señal: se muestra lo último descargado')}}
+  render();
+}
+async function enviar(o){
+  const me=yo();o.quien=o.quien||(me?me.nombre+(me.area?' ('+me.area+')':''):'');if(o.validar)o.clave=clave();
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});const j=await r.json();
+    if(!j.ok){toast(o.validar&&/clave/i.test(j.error||'')?'La clave de validación no es correcta':'No se guardó: '+(j.error||'error en la hoja'));return false}
+    toast('Guardado');await cargar();return true}
+  catch(e){toast('Sin señal: no se guardó. Inténtalo de nuevo.');return false}
+}
+function fotoInput(cb){const w=el('div','foto');const i=el('input');i.type='file';i.accept='image/*';i.setAttribute('capture','environment');const pv=el('img');pv.hidden=true;
+  i.onchange=()=>{const f=i.files[0];if(!f)return;const img=new Image();img.onload=()=>{const s=Math.min(1,1100/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.72);pv.src=u;pv.hidden=false;cb(u)};img.src=URL.createObjectURL(f)};
+  w.append(i,pv);return w}
+function gps(cb){if(!navigator.geolocation){cb(null);return}navigator.geolocation.getCurrentPosition(p=>cb([p.coords.latitude,p.coords.longitude]),()=>cb(null),{enableHighAccuracy:true,timeout:15000})}
+function sheet(build){const s=el('div','sheet');const b=el('div');s.append(b);s.onclick=e=>{if(e.target===s)s.remove()};build(b,()=>s.remove());document.body.append(s);return s}
+function field(b,lab,inp){b.append(el('label',null,lab),inp);return inp}
+function sel(opts,val,labels){const s=el('select');opts.forEach((o,i)=>{const op=el('option',null,labels?labels[i]:o);op.value=o;if(o===val)op.selected=true;s.append(op)});return s}
+function dl(b,pairs){const d=el('dl');pairs.forEach(([k,v])=>{if(v){const x=el('div');x.append(el('dt',null,k),el('dd',null,v));d.append(x)}});b.append(d)}
+function btn(cls,txt,fn){const b=el('button','btn '+cls,txt);b.onclick=fn;return b}
+
+// ---------- cabecera y navegación ----------
+const ICON={
+  rx:'<path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/>',
+  eq:'<path d="M3 16V10l3-4h6l2 4h5a2 2 0 0 1 2 2v4"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/>',
+  rep:'<path d="M12 5v14M5 12h14"/>',
+  mapa:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+  val:'<path d="M5 12.5l4.5 4.5L19 7"/>'
+};
+const TITULOS={rx:'Restricciones',eq:'Equipos',mapa:'Mapa de equipos',val:'Validación'};
+function header(){const me=yo();const w=$('#who');w.textContent=me?me.nombre:'Tu nombre';w.onclick=registro;$('#ttl').textContent=TITULOS[VIEW]}
+function registro(){sheet((b,close)=>{const me=yo()||{};b.append(el('h3',null,'Tu nombre'),el('div','sub','Queda anotado en cada reporte que hagas.'));
+  const n=field(b,'Nombre',el('input'));n.value=me.nombre||'';n.autocomplete='name';
+  const ops=['',...D.areas.map(x=>x.area).filter(a=>a!=='Residencia Tramo VII'),'Capataz / maestro de obra','Operador','Otro'];
+  const a=field(b,'Área o cargo',sel(ops,me.area,ops.map(o=>o||'Elegir')));
+  b.append(btn('p','Guardar',()=>{if(!n.value.trim())return toast('Escribe tu nombre');localStorage.setItem('t7_yo',JSON.stringify({nombre:n.value.trim(),area:a.value}));close();render()}))})}
+function pendientesVal(){return D.equipos.filter(porValEq).length+D.restricciones.filter(porValRx).length}
+function navBar(){const n=$('#nav');n.innerHTML='';const pv=pendientesVal();
+  [['rx','Restricciones'],['eq','Equipos'],['rep','Reportar'],['mapa','Mapa'],['val','Validación']].forEach(([v,t])=>{
+    const b=el('button',v==='rep'?'rep':null);b.innerHTML='<svg viewBox="0 0 24 24">'+ICON[v]+'</svg><span>'+t+'</span>';
+    if(v==='val'&&pv){const g=el('span','badge',pv);b.append(g)}
+    b.setAttribute('aria-current',VIEW===v);b.onclick=()=>{if(v==='rep')return nuevo();VIEW=v;render();scrollTo(0,0)};n.append(b)})}
+
+function render(){header();navBar();const m=$('#main');m.innerHTML='';if(MAP){MAP.remove();MAP=null}
+  if(!yo()&&!localStorage.getItem('t7_yo_skip')){localStorage.setItem('t7_yo_skip','1');setTimeout(registro,400)}
+  ({rx:vRx,eq:vEquipos,mapa:vMapa,val:vVal})[VIEW](m);
+  m.append(el('div','foot','Consorcio Vial Puquio. Servicio de Conservación Vial PE-32, Contrato N.° 107-2023-MTC/20.'))}
+
+// ---------- restricciones ----------
+function vRx(m){const R=D.restricciones;
+  const ab=R.filter(abierta),ven=ab.filter(vencida),sin=ab.filter(r=>!r['Fecha compromiso']);
+  const s=el('div','summary');[[ab.length,'abiertas','abiertas',''],[ven.length,'vencidas','vencidas',ven.length?'r':''],[sin.length,'sin fecha compromiso','sinfecha','']].forEach(([n,t,f,c])=>{const b=el('button',c);b.append(el('b',null,n),el('span',null,t));b.onclick=()=>{F.rx=f;render()};s.append(b)});m.append(s);
+  const sg=el('div','seg');[['abiertas','Abiertas'],['vencidas','Vencidas'],['sinfecha','Sin fecha'],['levantadas','Levantadas']].forEach(([v,t])=>{const b=el('button',null,t);b.setAttribute('aria-pressed',F.rx===v);b.onclick=()=>{F.rx=v;render()};sg.append(b)});m.append(sg);
+  const fl=el('div','filters');const fr=sel(['',...FRENTES],F.fr,['Todos los frentes',...FRENTES.map(frenteDe)]);fr.onchange=()=>{F.fr=fr.value;render()};
+  const areas=[...new Set(R.map(r=>r['Área responsable']).filter(Boolean))].sort();const ar=sel(['',...areas],F.ar,['Todas las áreas',...areas.map(areaTxt)]);ar.onchange=()=>{F.ar=ar.value;render()};fl.append(fr,ar);m.append(fl);
+  const L=R.filter(r=>F.rx==='abiertas'?abierta(r):F.rx==='vencidas'?abierta(r)&&vencida(r):F.rx==='sinfecha'?abierta(r)&&!r['Fecha compromiso']:!abierta(r))
+    .filter(r=>(!F.fr||r['Frente']===F.fr)&&(!F.ar||r['Área responsable']===F.ar));
+  if(!L.length)m.append(el('div','empty',F.rx==='levantadas'?'Todavía no hay restricciones levantadas con este filtro.':'No hay restricciones con este filtro.'));
+  const G={};L.forEach(r=>{(G[r['Frente']||'Sin frente']=G[r['Frente']||'Sin frente']||[]).push(r)});
+  Object.keys(G).sort((a,b)=>G[b].length-G[a].length).forEach(k=>{const g=el('div','group');const h=el('h2');h.append(el('span',null,frenteDe(k)),el('small',null,G[k].length===1?'1 restricción':G[k].length+' restricciones'));g.append(h);
+    G[k].sort((a,b)=>(vencida(b)-vencida(a))||((num(b['Días abierta'])||0)-(num(a['Días abierta'])||0))).forEach(r=>g.append(rowRx(r)));m.append(g)});
+  const n=el('button','linkbtn','Nueva restricción');n.onclick=()=>nuevaRx();m.append(n)}
+function rowRx(r){const d=el('div','row');const mn=el('div','main');
+  mn.append(el('div','t',r['Restricción']));
+  mn.append(el('div','m',[areaTxt(r['Área responsable']),r['Responsable']].filter(Boolean).join(', ')||'Sin área asignada'));
+  const sd=el('div','side');
+  if(r['Fecha compromiso']){const b=el('b',vencida(r)&&abierta(r)?'late':null,(vencida(r)&&abierta(r)?'Venció ':'Para el ')+r['Fecha compromiso'].slice(0,5));sd.append(b)}
+  else if(abierta(r))sd.append(el('b',null,'Sin fecha'));
+  const st=r['Estado'];if(st&&st!=='Pendiente')sd.append(el('div','st '+(RS[st]||'gry'),RS_TXT[st]||st));
+  else if(diasTxt(r['Días abierta']))sd.append(el('div',null,'Abierta '+diasTxt(r['Días abierta'])));
+  d.append(mn,sd);d.onclick=()=>detRx(r);return d}
+function detRx(r){sheet((b,close)=>{b.append(el('h3',null,r['Restricción']),el('div','sub',frenteDe(r['Frente'])+(r['Tipo']?', '+r['Tipo'].toLowerCase():'')));
+  dl(b,[['Estado',(RS_TXT[r['Estado']]||r['Estado'])+(vencida(r)&&abierta(r)?', vencida':'')],['Área',areaTxt(r['Área responsable'])],['Responsable',r['Responsable']],['Compromiso',r['Fecha compromiso']||'Sin fecha'],['Reportada',r['Fecha de reporte']+(diasTxt(r['Días abierta'])?' (hace '+diasTxt(r['Días abierta'])+')':'')],['Equipo',r['Equipo vinculado (código)']],['Acción',r['Acción tomada']],['Levantó',[r['Levantada por'],r['Fecha levantada']].filter(Boolean).join(', ')]]);
+  if(porValRx(r)&&esVal()){const t=el('div','two');t.append(btn('ok','Aprobar',async()=>{if(await enviar({accion:'validar_restriccion',fila:r._fila,ok:true,validar:1}))close()}),btn('no','Sigue pendiente',async()=>{if(await enviar({accion:'validar_restriccion',fila:r._fila,ok:false,validar:1}))close()}));b.append(t)}
+  else if(abierta(r)&&!porValRx(r)){b.append(btn('p','Poner fecha compromiso',()=>{close();gestionar(r)}),btn('o','Marcar como levantada',()=>{close();levantar(r)}))}
+  b.append(btn('o','Cerrar',close))})}
+function gestionar(r){sheet((b,close)=>{b.append(el('h3',null,'Fecha compromiso'),el('div','sub',r['Restricción']));const f=field(b,'¿Para qué fecha queda resuelta?',el('input'));f.type='date';const n=field(b,'¿Qué se va a hacer?',el('textarea'));n.value=r['Acción tomada']||'';
+  b.append(btn('p','Guardar fecha',async()=>{if(!yo())return registro();if(!f.value)return toast('Elige la fecha compromiso');if(await enviar({accion:'gestionar_restriccion',fila:r._fila,compromiso:f.value,nota:n.value}))close()}))})}
+function levantar(r){sheet((b,close)=>{b.append(el('h3',null,'Restricción levantada'),el('div','sub',r['Restricción']));const n=field(b,'¿Cómo se resolvió?',el('textarea'));
+  b.append(btn('ok','Marcar como levantada',async()=>{if(!yo())return registro();if(await enviar({accion:'levantar_restriccion',fila:r._fila,nota:n.value}))close()}),el('div','hint','Queda como «por validar» hasta que se apruebe en Validación.'))})}
+function nuevaRx(){sheet((b,close)=>{b.append(el('h3',null,'Nueva restricción'),el('div','sub','Lo que impide avanzar en un frente.'));
+  const fr=field(b,'Frente',sel(FRENTES,F.fr||FRENTES[0],FRENTES.map(frenteDe)));const tx=field(b,'Restricción',el('textarea'));tx.placeholder='Ej.: falta 1 volquete para el corte';const tp=field(b,'Tipo',sel(TIPOS));
+  const ars=D.areas.map(a=>a.area).filter(a=>a!=='Residencia Tramo VII');const ar=field(b,'Área responsable',sel(ars));
+  tp.onchange=()=>{const m={'Equipo':'Equipo mecánico','Material':'Logística','Personal':'Logística','Social':'Social','Permisos':'Social','Diseño / replanteo':'Oficina técnica','Seguridad':'SSOMA','Calidad':'Suelos'}[tp.value];if(m)ar.value=m};tp.onchange();
+  const fc=field(b,'Fecha compromiso (si ya se sabe)',el('input'));fc.type='date';
+  const eq=field(b,'Equipo relacionado (opcional)',sel(['',...D.equipos.map(e=>e['Código']+' · '+e['Equipo']+(e['Marca / placa']?' '+e['Marca / placa']:''))],'',['Ninguno',...D.equipos.map(e=>e['Equipo']+(e['Marca / placa']?' '+e['Marca / placa']:' ('+e['Código']+')'))]));
+  b.append(btn('p','Registrar restricción',async()=>{if(!yo())return registro();if(!tx.value.trim())return toast('Escribe la restricción');if(await enviar({accion:'nueva_restriccion',frente:fr.value,texto:tx.value.trim(),tipo:tp.value,area:ar.value,compromiso:fc.value,equipo:eq.value.split(' · ')[0]}))close()}),btn('o','Cancelar',close))})}
+
+// ---------- equipos ----------
+const ORDEN_EST=['Inoperativo','En reparación','Operativo con falla','Sin operador','Stand by','Operativo'];
+const GRUPO_EST={'Inoperativo':'Inoperativos','En reparación':'En reparación','Operativo con falla':'Trabajan con falla','Sin operador':'Sin operador','Stand by':'Stand by','Operativo':'Operativos'};
+function vEquipos(m){const E=D.equipos;
+  const mal=E.filter(malo);const s=el('div','summary');[[E.filter(e=>e['Estado']==='Inoperativo').length,'inoperativos','r'],[E.filter(e=>['Operativo con falla','En reparación'].includes(e['Estado'])).length,'con falla',''],[E.length-mal.length,'operativos','']].forEach(([n,t,c])=>{const b=el('button',c);b.append(el('b',null,n),el('span',null,t));b.onclick=()=>{F.eq=t==='operativos'?'todos':'problema';render()};s.append(b)});m.append(s);
+  const sg=el('div','seg');[['problema','Con problema'],['todos','Todos']].forEach(([v,t])=>{const b=el('button',null,t);b.setAttribute('aria-pressed',F.eq===v);b.onclick=()=>{F.eq=v;render()};sg.append(b)});m.append(sg);
+  const fl=el('div','filters');const q=el('input');q.type='search';q.placeholder='Buscar equipo, placa o frente';q.value=F.q;const fr=sel(['',...FRENTES],F.fr,['Todos los frentes',...FRENTES.map(frenteDe)]);fr.onchange=()=>{F.fr=fr.value;lst()};fl.append(q,fr);m.append(fl);
+  const box=el('div');m.append(box);q.oninput=()=>{F.q=q.value;lst()};
+  function lst(){box.innerHTML='';const t=F.q.toLowerCase();
+    const L=E.filter(e=>(F.eq==='todos'||malo(e))&&(!F.fr||e['Frente']===F.fr)&&(!t||(e['Equipo']+' '+e['Marca / placa']+' '+e['Frente']+' '+e['Código']).toLowerCase().includes(t)));
+    if(!L.length){box.append(el('div','empty',F.eq==='problema'&&!t?'Todos los equipos están operativos.':'No hay equipos con este filtro.'));return}
+    ORDEN_EST.forEach(es=>{const g=L.filter(e=>(e['Estado']||'Operativo')===es);if(!g.length)return;const w=el('div','group');const h=el('h2');h.append(el('span',null,GRUPO_EST[es]),el('small',null,g.length));w.append(h);
+      g.sort((a,b)=>(num(b['Días'])||0)-(num(a['Días'])||0)).forEach(e=>w.append(rowEq(e)));box.append(w)})}
+  lst()}
+function rowEq(e){const d=el('div','row');if(e['Foto (link)']){const t=el('div','thumb');t.style.backgroundImage='url("'+e['Foto (link)']+'")';d.append(t)}
+  const mn=el('div','main');mn.append(el('div','t',e['Equipo']+(e['Marca / placa']?' '+e['Marca / placa']:'')));
+  mn.append(el('div','m',[frenteDe(e['Frente']),e['Ubicación (km o lugar)']].filter(Boolean).join(', ')));
+  if(e['Falla / problema'])mn.append(el('div','f',e['Falla / problema']));
+  const sd=el('div','side');if(malo(e)&&diasTxt(e['Días']))sd.append(el('b',null,diasTxt(e['Días'])));
+  if(porValEq(e))sd.append(el('div','st blu','Arreglado, por validar'));else if(malo(e))sd.append(el('div','st '+(ST[e['Estado']]||'gry'),e['Estado']));
+  d.append(mn,sd);d.onclick=()=>detEq(e);return d}
+function detEq(e){sheet((b,close)=>{b.append(el('h3',null,e['Equipo']+(e['Marca / placa']?' '+e['Marca / placa']:'')),el('div','sub',e['Código']+', '+frenteDe(e['Frente'])));
+  if(e['Foto (link)']){const i=el('img','big');i.src=e['Foto (link)'];i.alt='Foto del equipo';i.onclick=()=>window.open(e['Foto (link)'],'_blank');b.append(i)}
+  dl(b,[['Estado',e['Estado']+(porValEq(e)?', arreglado por validar':'')],['Falla',e['Falla / problema']],['Desde',e['Desde (fecha)']?e['Desde (fecha)']+(diasTxt(e['Días'])&&diasTxt(e['Días'])!=='hoy'?' ('+diasTxt(e['Días'])+')':''):''],['Ubicación',e['Ubicación (km o lugar)']],['Atiende',[e['Área responsable'],e['Responsable']].filter(Boolean).join(', ')],['Acción',e['Acción / fecha compromiso']],['Reportó',e['Reportado por']],['Arregló',[e['Arreglado por'],e['Fecha arreglo']].filter(Boolean).join(', ')],['Obs.',e['Observación']]]);
+  if(e['Latitud']&&e['Longitud']){const a=el('a','btn o','Abrir ubicación en Google Maps');a.href='https://maps.google.com/?q='+e['Latitud']+','+e['Longitud'];a.target='_blank';b.append(a)}
+  if(porValEq(e)&&esVal()){const t=el('div','two');t.append(btn('ok','Aprobar: queda operativo',async()=>{if(await enviar({accion:'validar_equipo',fila:e._fila,ok:true,validar:1}))close()}),btn('no','No está arreglado',async()=>{if(await enviar({accion:'validar_equipo',fila:e._fila,ok:false,validar:1}))close()}));b.append(t)}
+  else if(malo(e)&&!porValEq(e)){b.append(btn('p','Marcar como arreglado',()=>{close();arreglado(e)}),btn('o','Actualizar estado o fecha',()=>{close();atender(e)}))}
+  else if(!malo(e))b.append(btn('p','Reportar una falla',()=>{close();reportar(e)}));
+  b.append(btn('o','Cerrar',close))})}
+function arreglado(e){let foto=null;sheet((b,close)=>{b.append(el('h3',null,'Equipo arreglado'),el('div','sub',e['Equipo']+' '+(e['Marca / placa']||e['Código'])));
+  const n=field(b,'¿Qué se hizo?',el('textarea'));n.placeholder='Ej.: cambio de radiador y refrigerante';b.append(el('label',null,'Foto del equipo arreglado (opcional)'),fotoInput(u=>foto=u));
+  const g=btn('ok','Marcar como arreglado',async()=>{if(!yo())return registro();g.disabled=true;g.textContent='Guardando…';if(await enviar({accion:'arreglado',fila:e._fila,nota:n.value,foto}))close();else{g.disabled=false;g.textContent='Marcar como arreglado'}});
+  b.append(g,el('div','hint','Pasa a operativo cuando se aprueba en Validación.'))})}
+function atender(e){sheet((b,close)=>{b.append(el('h3',null,'Actualizar equipo'),el('div','sub',e['Equipo']+' '+(e['Marca / placa']||e['Código'])));
+  const es=field(b,'Estado',sel(['Inoperativo','En reparación','Operativo con falla','Sin operador'],e['Estado']));const n=field(b,'Acción y fecha compromiso',el('textarea'));n.value=e['Acción / fecha compromiso']||'';n.placeholder='Ej.: el repuesto llega el 04/12 y queda operativo el 05/12';
+  b.append(btn('p','Guardar',async()=>{if(!yo())return registro();if(await enviar({accion:'atender_equipo',fila:e._fila,estado:es.value,nota:n.value}))close()}))})}
+function reportar(e){let foto=null,ll=null;sheet((b,close)=>{b.append(el('h3',null,'Reportar falla'),el('div','sub',e?e['Equipo']+' '+(e['Marca / placa']||e['Código']):'Equipo que no está en la lista'));
+  let eq,pl,fr;if(!e){eq=field(b,'Equipo',el('input'));pl=field(b,'Marca o placa',el('input'));fr=field(b,'Frente',sel(FRENTES,FRENTES[0],FRENTES.map(frenteDe)))}
+  const es=field(b,'Estado',sel(['Inoperativo','Operativo con falla','En reparación','Sin operador'],'Inoperativo'));
+  const fa=field(b,'¿Qué falla tiene?',el('textarea'));fa.placeholder='Ej.: recalienta, no arranca, fuga de aceite';
+  const ub=field(b,'Ubicación (km o lugar)',el('input'));ub.value=e?e['Ubicación (km o lugar)']||'':'';ub.placeholder='Ej.: km 286+080 o cantera Santa Cruz';
+  b.append(el('label',null,'Foto de la falla'),fotoInput(u=>foto=u));const gp=el('div','hint','Tomando la ubicación del celular…');b.append(gp);gps(p=>{ll=p;gp.textContent=p?'Ubicación del celular tomada.':'Sin ubicación: activa el GPS del celular si quieres que salga en el mapa.'});
+  const g=btn('p','Enviar reporte',async()=>{if(!yo())return registro();if(!fa.value.trim())return toast('Describe la falla');g.disabled=true;g.textContent='Enviando…';
+    const o={accion:'reportar_equipo',fila:e?e._fila:null,codigo:e&&e['Código'],estado:es.value,falla:fa.value,ubicacion:ub.value,foto,lat:ll&&ll[0],lon:ll&&ll[1]};if(!e){o.equipo=eq.value;o.placa=pl.value;o.frente=fr.value}
+    if(await enviar(o))close();else{g.disabled=false;g.textContent='Enviar reporte'}});b.append(g,btn('o','Cancelar',close))})}
+function nuevo(){sheet((b,close)=>{b.append(el('h3',null,'¿Qué vas a reportar?'),el('div','sub','Se guarda en la hoja del tramo al momento.'));
+  b.append(btn('p','Una restricción',()=>{close();nuevaRx()}),btn('p','La falla de un equipo',()=>{close();elegirEq()}),btn('o','Cancelar',close))})}
+function elegirEq(){sheet((b,close)=>{b.append(el('h3',null,'¿Qué equipo?'));const q=el('input');q.type='search';q.placeholder='Buscar por equipo, placa o frente';b.append(q);const box=el('div');box.style.margin='8px -16px 0';b.append(box);
+  const lst=()=>{box.innerHTML='';const s=q.value.toLowerCase();D.equipos.filter(e=>!s||(e['Equipo']+' '+e['Marca / placa']+' '+e['Frente']).toLowerCase().includes(s)).forEach(e=>{const it=rowEq(e);it.onclick=()=>{close();reportar(e)};box.append(it)})};q.oninput=lst;lst();
+  b.append(btn('o','No está en la lista',()=>{close();reportar(null)}))})}
+
+// ---------- mapa ----------
+function vMapa(m){const d=el('div');d.id='map';m.append(d);
+  MAP=L.map(d).setView([-14.75,-73.95],10);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri'}).addTo(MAP);
+  const COL={red:'#A23B2A',och:'#C98A12',gry:'#8A9097',grn:'#3B6E3A'};const B=[];
+  D.equipos.filter(e=>malo(e)&&e['Latitud']&&e['Longitud']).forEach(e=>{const ll=[+String(e['Latitud']).replace(',','.'),+String(e['Longitud']).replace(',','.')];if(isNaN(ll[0]))return;
+    const mk=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="dot" style="background:'+COL[ST[e['Estado']]||'gry']+'"></div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(MAP);mk.on('click',()=>detEq(e));B.push(ll)});
+  if(B.length)MAP.fitBounds(B,{padding:[40,40],maxZoom:14});
+  const sin=D.equipos.filter(e=>malo(e)&&!(e['Latitud']&&e['Longitud']));if(sin.length){const g=el('div','group');const h=el('h2');h.append(el('span',null,'Sin ubicación en el mapa'),el('small',null,sin.length));g.append(h);sin.forEach(e=>g.append(rowEq(e)));m.append(g)}}
+
+// ---------- validación ----------
+function vVal(m){
+  if(!esVal()){const w=el('div','login');w.append(el('p',null,'Aquí se aprueban los equipos que reportaron como arreglados y las restricciones que marcaron como levantadas. Ingresa la clave para continuar.'));
+    const c=field(w,'Clave de validación',el('input'));c.type='password';c.autocomplete='current-password';
+    w.append(btn('p','Entrar',()=>{if(!c.value.trim())return toast('Escribe la clave');localStorage.setItem('t7_clave',c.value.trim());render()}));m.append(w);
+    const pv=pendientesVal();m.append(el('div','empty',pv?(pv===1?'Hay 1 pendiente de validar.':'Hay '+pv+' pendientes de validar.'):'No hay nada pendiente de validar.'));return}
+  const eqs=D.equipos.filter(porValEq),rxs=D.restricciones.filter(porValRx);
+  if(!eqs.length&&!rxs.length)m.append(el('div','empty','No hay nada pendiente de validar. Cuando alguien marque un equipo como arreglado o una restricción como levantada, aparecerá aquí.'));
+  const blk=(tit,arr,fn)=>{if(!arr.length)return;const g=el('div','group');const h=el('h2');h.append(el('span',null,tit),el('small',null,arr.length));g.append(h);arr.forEach(x=>g.append(fn(x)));m.append(g)};
+  blk('Equipos arreglados',eqs,e=>{const v=el('div','val');v.append(el('div','t',e['Equipo']+(e['Marca / placa']?' '+e['Marca / placa']:'')),el('div','m',[frenteDe(e['Frente']),e['Arreglado por'],e['Fecha arreglo']].filter(Boolean).join(', ')));
+    if(e['Observación'])v.append(el('div','m',e['Observación']));
+    const t=el('div','two');t.append(btn('ok','Aprobar',()=>enviar({accion:'validar_equipo',fila:e._fila,ok:true,validar:1})),btn('no','No está arreglado',()=>enviar({accion:'validar_equipo',fila:e._fila,ok:false,validar:1})));v.append(t);return v});
+  blk('Restricciones levantadas',rxs,r=>{const v=el('div','val');v.append(el('div','t',r['Restricción']),el('div','m',[frenteDe(r['Frente']),r['Levantada por'],r['Fecha levantada']].filter(Boolean).join(', ')));
+    if(r['Acción tomada'])v.append(el('div','m',r['Acción tomada']));
+    const t=el('div','two');t.append(btn('ok','Aprobar',()=>enviar({accion:'validar_restriccion',fila:r._fila,ok:true,validar:1})),btn('no','Sigue pendiente',()=>enviar({accion:'validar_restriccion',fila:r._fila,ok:false,validar:1})));v.append(t);return v});
+  const o=el('button','linkbtn','Salir de validación en este celular');o.onclick=()=>{localStorage.removeItem('t7_clave');sessionStorage.removeItem('t7_clave');render()};m.append(o)}
+
+const hv=location.hash.slice(1);if(TITULOS[hv])VIEW=hv;
+const c0=localStorage.getItem('t7_cache');if(c0){try{D=JSON.parse(c0)}catch(e){}}
+render();cargar();setInterval(()=>{if(!document.querySelector('.sheet'))cargar()},120000);
+</script>
+</body>
+</html>
