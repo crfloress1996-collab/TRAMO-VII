@@ -48,6 +48,11 @@ nav .badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--red);
 .seg button{flex:1;border:0;border-right:1px solid var(--rule);background:#fff;padding:8px 4px;font-size:13.5px;color:var(--soft);cursor:pointer}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed=true]{background:var(--tint);color:var(--ink);font-weight:500;box-shadow:inset 0 -2px 0 var(--navy)}
+.tabs{display:flex;overflow-x:auto;gap:0;border-bottom:1px solid var(--rule);padding:0 8px;scrollbar-width:none;margin-top:6px}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:none;padding:11px 10px 9px;font-size:14px;color:var(--soft);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
+.tabs button span{color:var(--faint);margin-left:5px;font-size:12.5px}
+.tabs button[aria-pressed=true]{color:var(--navy);font-weight:500;border-bottom-color:var(--navy)}
+.tabs button[aria-pressed=true] span{color:var(--navy)}
 .filters{display:flex;gap:8px;margin:10px 16px 4px}
 .filters select,.filters input{flex:1;min-width:0;border:1px solid var(--rule);border-radius:7px;padding:8px 10px;background:#fff;font-size:14px}
 
@@ -106,7 +111,7 @@ textarea{min-height:84px;resize:vertical}
 </style>
 </head>
 <body>
-<header><div><h1 id="ttl">Restricciones</h1><p>Tramo VII, PE-32, km 217+340 a 295+348</p></div><button class="who" id="who"></button></header>
+<header><div><h1 id="ttl">Restricciones</h1><p>Tramo VII, PE-32</p></div><button class="who" id="who"></button></header>
 <main id="main"></main>
 <nav id="nav"></nav>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -121,8 +126,9 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const ST={'Operativo':'grn','Operativo con falla':'och','Inoperativo':'red','En reparación':'och','Sin operador':'gry','Stand by':'gry'};
 const RS={'Pendiente':'red','En gestión':'och','Levantada por validar':'blu','Levantada':'grn','No procede':'gry'};
 const RS_TXT={'Levantada por validar':'Por validar'};
-const FRENTES=['Corte y ensanche XV','Base estabilizada','Imprimación','Micropavimento','Cunetas','Alcantarillas y pases','Muros bolsacreto','Planta de suelos Santa Cruz','Canteras','Transporte','Combustible'];
-const TIPOS=['Equipo','Material','Personal','Social','Diseño / replanteo','Permisos','Clima','Seguridad','Calidad'];
+const FRENTES=['Corte y ensanche XV','Base estabilizada','Imprimación','Micropavimento','Cunetas','Alcantarillas y pases','Muros bolsacreto','Planta de suelos Santa Cruz','Canteras','Transporte','Combustible','Campamento Ccochapata'];
+const TIPOS=['Equipo','Material','Personal','Campamento','Social','Diseño / replanteo','Permisos','Clima','Seguridad','Calidad'];
+const AREAS=()=>{const a=D.areas.map(x=>x.area).filter(x=>x!=='Residencia Tramo VII');if(!a.includes('RRHH'))a.splice(Math.max(0,a.indexOf('Logística')+1),0,'RRHH');return a};
 const areaTxt=a=>a==='Residencia Tramo VII'?'Validación':(a||'');
 
 let D={equipos:[],restricciones:[],areas:[]},VIEW='rx',F={rx:'abiertas',fr:'',ar:'',eq:'problema',q:''},MAP=null;
@@ -174,7 +180,7 @@ const TITULOS={rx:'Restricciones',eq:'Equipos',mapa:'Mapa de equipos',val:'Valid
 function header(){const me=yo();const w=$('#who');w.textContent=me?me.nombre:'Tu nombre';w.onclick=registro;$('#ttl').textContent=TITULOS[VIEW]}
 function registro(){sheet((b,close)=>{const me=yo()||{};b.append(el('h3',null,'Tu nombre'),el('div','sub','Queda anotado en cada reporte que hagas.'));
   const n=field(b,'Nombre',el('input'));n.value=me.nombre||'';n.autocomplete='name';
-  const ops=['',...D.areas.map(x=>x.area).filter(a=>a!=='Residencia Tramo VII'),'Capataz / maestro de obra','Operador','Otro'];
+  const ops=['',...AREAS(),'Capataz / maestro de obra','Operador','Otro'];
   const a=field(b,'Área o cargo',sel(ops,me.area,ops.map(o=>o||'Elegir')));
   b.append(btn('p','Guardar',()=>{if(!n.value.trim())return toast('Escribe tu nombre');localStorage.setItem('t7_yo',JSON.stringify({nombre:n.value.trim(),area:a.value}));close();render()}))})}
 function pendientesVal(){return D.equipos.filter(porValEq).length+D.restricciones.filter(porValRx).length}
@@ -194,10 +200,12 @@ function vRx(m){const R=D.restricciones;
   const ab=R.filter(abierta),ven=ab.filter(vencida),sin=ab.filter(r=>!r['Fecha compromiso']);
   const s=el('div','summary');[[ab.length,'abiertas','abiertas',''],[ven.length,'vencidas','vencidas',ven.length?'r':''],[sin.length,'sin fecha compromiso','sinfecha','']].forEach(([n,t,f,c])=>{const b=el('button',c);b.append(el('b',null,n),el('span',null,t));b.onclick=()=>{F.rx=f;render()};s.append(b)});m.append(s);
   const sg=el('div','seg');[['abiertas','Abiertas'],['vencidas','Vencidas'],['sinfecha','Sin fecha'],['levantadas','Levantadas']].forEach(([v,t])=>{const b=el('button',null,t);b.setAttribute('aria-pressed',F.rx===v);b.onclick=()=>{F.rx=v;render()};sg.append(b)});m.append(sg);
-  const fl=el('div','filters');const fr=sel(['',...FRENTES],F.fr,['Todos los frentes',...FRENTES.map(frenteDe)]);fr.onchange=()=>{F.fr=fr.value;render()};
-  const areas=[...new Set(R.map(r=>r['Área responsable']).filter(Boolean))].sort();const ar=sel(['',...areas],F.ar,['Todas las áreas',...areas.map(areaTxt)]);ar.onchange=()=>{F.ar=ar.value;render()};fl.append(fr,ar);m.append(fl);
-  const L=R.filter(r=>F.rx==='abiertas'?abierta(r):F.rx==='vencidas'?abierta(r)&&vencida(r):F.rx==='sinfecha'?abierta(r)&&!r['Fecha compromiso']:!abierta(r))
-    .filter(r=>(!F.fr||r['Frente']===F.fr)&&(!F.ar||r['Área responsable']===F.ar));
+  const base=R.filter(r=>F.rx==='abiertas'?abierta(r):F.rx==='vencidas'?abierta(r)&&vencida(r):F.rx==='sinfecha'?abierta(r)&&!r['Fecha compromiso']:!abierta(r)).filter(r=>!F.ar||r['Área responsable']===F.ar);
+  const frs=[...FRENTES,...new Set(R.map(r=>r['Frente']).filter(f=>f&&!FRENTES.includes(f)))];const cnt=f=>base.filter(r=>r['Frente']===f).length;
+  const tb=el('div','tabs');[['','Todos',base.length],...frs.map(f=>[f,frenteDe(f),cnt(f)]).filter(x=>x[2]||x[0]===F.fr)].forEach(([v,t,n])=>{const b=el('button');b.append(document.createTextNode(t),el('span',null,n));b.setAttribute('aria-pressed',F.fr===v);b.onclick=()=>{F.fr=v;render()};tb.append(b)});m.append(tb);
+  const areas=[...new Set(R.map(r=>r['Área responsable']).filter(Boolean))].sort();const fl=el('div','filters');const ar=sel(['',...areas],F.ar,['Todas las áreas',...areas.map(areaTxt)]);ar.onchange=()=>{F.ar=ar.value;render()};fl.append(ar);m.append(fl);
+  const L=base.filter(r=>!F.fr||r['Frente']===F.fr);
+  setTimeout(()=>{const a=tb.querySelector('[aria-pressed=true]');if(a)a.scrollIntoView({inline:'center',block:'nearest'})},0);
   if(!L.length)m.append(el('div','empty',F.rx==='levantadas'?'Todavía no hay restricciones levantadas con este filtro.':'No hay restricciones con este filtro.'));
   const G={};L.forEach(r=>{(G[r['Frente']||'Sin frente']=G[r['Frente']||'Sin frente']||[]).push(r)});
   Object.keys(G).sort((a,b)=>G[b].length-G[a].length).forEach(k=>{const g=el('div','group');const h=el('h2');h.append(el('span',null,frenteDe(k)),el('small',null,G[k].length===1?'1 restricción':G[k].length+' restricciones'));g.append(h);
@@ -223,8 +231,8 @@ function levantar(r){sheet((b,close)=>{b.append(el('h3',null,'Restricción levan
   b.append(btn('ok','Marcar como levantada',async()=>{if(!yo())return registro();if(await enviar({accion:'levantar_restriccion',fila:r._fila,nota:n.value}))close()}),el('div','hint','Queda como «por validar» hasta que se apruebe en Validación.'))})}
 function nuevaRx(){sheet((b,close)=>{b.append(el('h3',null,'Nueva restricción'),el('div','sub','Lo que impide avanzar en un frente.'));
   const fr=field(b,'Frente',sel(FRENTES,F.fr||FRENTES[0],FRENTES.map(frenteDe)));const tx=field(b,'Restricción',el('textarea'));tx.placeholder='Ej.: falta 1 volquete para el corte';const tp=field(b,'Tipo',sel(TIPOS));
-  const ars=D.areas.map(a=>a.area).filter(a=>a!=='Residencia Tramo VII');const ar=field(b,'Área responsable',sel(ars));
-  tp.onchange=()=>{const m={'Equipo':'Equipo mecánico','Material':'Logística','Personal':'Logística','Social':'Social','Permisos':'Social','Diseño / replanteo':'Oficina técnica','Seguridad':'SSOMA','Calidad':'Suelos'}[tp.value];if(m)ar.value=m};tp.onchange();
+  const ars=AREAS();const ar=field(b,'Área responsable',sel(ars));
+  tp.onchange=()=>{const m={'Equipo':'Equipo mecánico','Material':'Logística','Personal':'RRHH','Campamento':'RRHH','Social':'Social','Permisos':'Social','Diseño / replanteo':'Oficina técnica','Seguridad':'SSOMA','Calidad':'Suelos'}[tp.value];if(m)ar.value=m};tp.onchange();
   const fc=field(b,'Fecha compromiso (si ya se sabe)',el('input'));fc.type='date';
   const eq=field(b,'Equipo relacionado (opcional)',sel(['',...D.equipos.map(e=>e['Código']+' · '+e['Equipo']+(e['Marca / placa']?' '+e['Marca / placa']:''))],'',['Ninguno',...D.equipos.map(e=>e['Equipo']+(e['Marca / placa']?' '+e['Marca / placa']:' ('+e['Código']+')'))]));
   b.append(btn('p','Registrar restricción',async()=>{if(!yo())return registro();if(!tx.value.trim())return toast('Escribe la restricción');if(await enviar({accion:'nueva_restriccion',frente:fr.value,texto:tx.value.trim(),tipo:tp.value,area:ar.value,compromiso:fc.value,equipo:eq.value.split(' · ')[0]}))close()}),btn('o','Cancelar',close))})}
