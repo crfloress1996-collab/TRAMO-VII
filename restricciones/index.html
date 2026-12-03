@@ -205,7 +205,7 @@ function vRx(m){const R=D.restricciones;
   const tb=el('div','tabs');[['','Todos',base.length],...frs.map(f=>[f,frenteDe(f),cnt(f)]).filter(x=>x[2]||x[0]===F.fr)].forEach(([v,t,n])=>{const b=el('button');b.append(document.createTextNode(t),el('span',null,n));b.setAttribute('aria-pressed',F.fr===v);b.onclick=()=>{F.fr=v;render()};tb.append(b)});m.append(tb);
   const areas=[...new Set(R.map(r=>r['Área responsable']).filter(Boolean))].sort();const fl=el('div','filters');const ar=sel(['',...areas],F.ar,['Todas las áreas',...areas.map(areaTxt)]);ar.onchange=()=>{F.ar=ar.value;render()};fl.append(ar);m.append(fl);
   const L=base.filter(r=>!F.fr||r['Frente']===F.fr);
-  setTimeout(()=>{const a=tb.querySelector('[aria-pressed=true]');if(a)a.scrollIntoView({inline:'center',block:'nearest'})},0);
+  setTimeout(()=>{const a=tb.querySelector('[aria-pressed=true]');if(a)tb.scrollLeft=a.offsetLeft-(tb.clientWidth-a.offsetWidth)/2},0);
   if(!L.length)m.append(el('div','empty',F.rx==='levantadas'?'Todavía no hay restricciones levantadas con este filtro.':'No hay restricciones con este filtro.'));
   const G={};L.forEach(r=>{(G[r['Frente']||'Sin frente']=G[r['Frente']||'Sin frente']||[]).push(r)});
   Object.keys(G).sort((a,b)=>G[b].length-G[a].length).forEach(k=>{const g=el('div','group');const h=el('h2');h.append(el('span',null,frenteDe(k)),el('small',null,G[k].length===1?'1 restricción':G[k].length+' restricciones'));g.append(h);
