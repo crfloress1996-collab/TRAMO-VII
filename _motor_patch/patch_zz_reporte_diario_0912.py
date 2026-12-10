@@ -3,8 +3,8 @@
 Se aplica sobre tablero.html (se agrega al final, no toca el resto)."""
 from pathlib import Path
 
-MARCA = '/*rep-dia-v1*/'
-BLOQUE = r"""<style>/*rep-dia-v1*/
+MARCA = '/*rep-dia-v2*/'
+BLOQUE = r"""<style>/*rep-dia-v2*/
 #rd-btn{position:fixed;right:18px;bottom:18px;z-index:1200;border:0;border-radius:999px;padding:11px 18px;font:600 14px/1 inherit;font-family:inherit;background:#1F3864;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer}
 #rd-btn:hover{background:#16294a}
 #rd-ov{position:fixed;inset:0;z-index:1300;background:rgba(15,20,30,.45);display:none;align-items:center;justify-content:center;padding:16px}
@@ -20,7 +20,7 @@ BLOQUE = r"""<style>/*rep-dia-v1*/
 #rd-box .rd-tip{font-size:12px;color:#5b6670;padding:0 18px}
 @media print{#rd-btn,#rd-ov{display:none!important}}
 </style>
-<script>/*rep-dia-v1*/
+<script>/*rep-dia-v2*/
 (function(){
   const DN=['dom','lun','mar','mié','jue','vie','sáb'];
   const kmf=m=>{m=Math.round(m);return Math.floor(m/1000)+'+'+String(m%1000).padStart(3,'0')};
@@ -34,7 +34,7 @@ BLOQUE = r"""<style>/*rep-dia-v1*/
   function limpia(t){return String(t||'').replace(/\s*\((?:ver|seg[uú]n|fuente)[^)]*\)/gi,'').replace(/[^.]*\b(?:filas?|hoja|parte|reporte|cuaderno)\b[^.]*\.?/gi,'').replace(/\s{2,}/g,' ').trim().replace(/[\s·;,]+$/,'')}
   function ocur(f,d){const e=est();const o=(((e.dia_obs||{})[f]||{})[d]||{});const R=(o.rx||[]).map(x=>limpia(x.que)).filter(Boolean);return R.length?R.map(x=>'• '+x):['sin ocurrencias']}
   function texto(d){
-    const e=est();const dt=new Date(d+'T12:00:00');const ult=fechas()[0]===d;
+    const e=est();const dt=new Date(d+'T12:00:00');
     const L=[];L.push('Buenos días. Reporte diario · Tramo VII (Mejoramiento) · '+DN[dt.getDay()]+' '+d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4));
     // base
     const B=lineas('base',d);L.push('');L.push('*BASE ESTABILIZADA CON EMULSIÓN · Sector XV*');
@@ -44,7 +44,6 @@ BLOQUE = r"""<style>/*rep-dia-v1*/
       T.forEach(t=>L.push('• '+t.replace(/^Base terminada:\s*/i,'')));
       if(A.length)L.push('Aporte: '+A.map(t=>t.replace(/^Aporte:\s*/i,'')).join(' · '));
       O.forEach(t=>L.push('• '+t));
-      if(ult){const h=hechoKm('Base (SC / emulsión)',276810,295347.77);if(h!=null){const tot=295347.77-276810;L.push('Acumulado Sector XV: '+nf(h)+' ml de '+nf(tot)+' ('+Math.round(h/tot*100)+' %) · falta '+nf(tot-h)+' ml')}}
     }
     {const oc=ocur('base',d);if(oc.length===1&&!oc[0].startsWith('•'))L.push('Ocurrencias: '+oc[0]);else{L.push('Ocurrencias:');oc.forEach(x=>L.push(x))}}
     // micro
@@ -53,8 +52,6 @@ BLOQUE = r"""<style>/*rep-dia-v1*/
       const C=M.filter(t=>!/SOBREANCHO/i.test(t));
       L.push('Avance: '+nf(C.reduce((s,t)=>s+largo(t),0))+' ml (suma de lados)');
       M.forEach(t=>L.push('• '+t.replace(/\s*·\s*(apertura|empalme|nuevo|carpeta)\s*$/i,'')));
-      if(ult){const p1=hechoKm('Micropavimento 1ra capa',218000,295347.77),p2=hechoKm('Micropavimento 2da capa',218000,251820);
-        if(p1!=null&&p2!=null){const t1=295347.77-218000,t2=251820-218000;L.push('Acumulado (ambos lados): 1ra capa '+(p1/1000).toFixed(2)+' km ('+Math.round(p1/t1*100)+' %) · 2da capa '+(p2/1000).toFixed(2)+' km ('+Math.round(p2/t2*100)+' %)')}}
     }
     {const oc=ocur('micro',d);if(oc.length===1&&!oc[0].startsWith('•'))L.push('Ocurrencias: '+oc[0]);else{L.push('Ocurrencias:');oc.forEach(x=>L.push(x))}}
     return L.join('\n');
@@ -83,6 +80,10 @@ BLOQUE = r"""<style>/*rep-dia-v1*/
 def patch_html(h):
     if MARCA in h:
         return h
+    while '<style>/*rep-dia-v' in h:  # quita la versión anterior
+        i = h.index('<style>/*rep-dia-v')
+        j = h.index('</script>', h.index('<script>/*rep-dia-v', i)) + len('</script>')
+        h = h[:i] + h[j:]
     i = h.rfind('</body>')
     return h[:i] + BLOQUE + h[i:] if i >= 0 else h + BLOQUE
 
