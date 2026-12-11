@@ -6,11 +6,12 @@ from pathlib import Path
 MARCA = '# mp-ap-v1'
 REEMPLAZOS = [
     ("_cov, _dias, MP_ULT = {}, {}, None\n",
-     "_cov, _dias, MP_ULT = {}, {}, None\n_dtot = {}  " + MARCA + "  total del día (apertura + empalme)\n"),
+     "_cov, _dias, MP_ULT = {}, {}, None\n_dtot = {}  " + MARCA + "  total del día (apertura + empalme)\n"
+     "_MPAP_DESDE = __import__('datetime').date(2026, 12, 7)  # regla apertura/empalme desde la semana del 07/12\n"),
     ("    _dias[r[0].date()] = _dias.get(r[0].date(), 0) + (_lgm if _lgm else (b - a) * (2 if r[4] == 'AMBOS' else 1))\n",
      "    _lgv = (_lgm if _lgm else (b - a) * (2 if r[4] == 'AMBOS' else 1))\n"
      "    _dtot[r[0].date()] = _dtot.get(r[0].date(), 0) + _lgv\n"
-     "    if not str(r[5] or '').strip().lower().startswith('empalme'):   # el empalme no suma al avance\n"
+     "    if r[0].date() < _MPAP_DESDE or not str(r[5] or '').strip().lower().startswith('empalme'):   # el empalme no suma al avance\n"
      "        _dias[r[0].date()] = _dias.get(r[0].date(), 0) + _lgv\n"),
     ("serie('Micropavimento colocado (suma de lados)', 'ml', MP_D, METAS['micro'], rep=MP_REP, sub={k: f\"{v:g} jaladas\" for k, v in MP_J.items()},",
      "serie('Micropavimento colocado (suma de lados)', 'ml', MP_D, METAS['micro'], rep=MP_REP, "

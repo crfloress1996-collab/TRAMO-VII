@@ -1,10 +1,10 @@
-"""Parche 09/12 — Botón «Reporte del día»: arma el reporte diario de base y micropavimento para el grupo
+"""Parche 09/12 (v3 11/12: micro con apertura/empalme por tramo y total del día) — Botón «Reporte del día»: arma el reporte diario de base y micropavimento para el grupo
 (administración y gerencia) con los partes del tablero, listo para copiar en WhatsApp.
 Se aplica sobre tablero.html (se agrega al final, no toca el resto)."""
 from pathlib import Path
 
-MARCA = '/*rep-dia-v2*/'
-BLOQUE = r"""<style>/*rep-dia-v2*/
+MARCA = '/*rep-dia-v3*/'
+BLOQUE = r"""<style>/*rep-dia-v3*/
 #rd-btn{position:fixed;right:18px;bottom:18px;z-index:1200;border:0;border-radius:999px;padding:11px 18px;font:600 14px/1 inherit;font-family:inherit;background:#1F3864;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer}
 #rd-btn:hover{background:#16294a}
 #rd-ov{position:fixed;inset:0;z-index:1300;background:rgba(15,20,30,.45);display:none;align-items:center;justify-content:center;padding:16px}
@@ -20,7 +20,7 @@ BLOQUE = r"""<style>/*rep-dia-v2*/
 #rd-box .rd-tip{font-size:12px;color:#5b6670;padding:0 18px}
 @media print{#rd-btn,#rd-ov{display:none!important}}
 </style>
-<script>/*rep-dia-v2*/
+<script>/*rep-dia-v3*/
 (function(){
   const DN=['dom','lun','mar','mié','jue','vie','sáb'];
   const kmf=m=>{m=Math.round(m);return Math.floor(m/1000)+'+'+String(m%1000).padStart(3,'0')};
@@ -49,9 +49,16 @@ BLOQUE = r"""<style>/*rep-dia-v2*/
     // micro
     const M=lineas('micro',d);L.push('');L.push('*MICROPAVIMENTO*');
     if(!M.length){L.push('Sin avance.')}else{
-      const C=M.filter(t=>!/SOBREANCHO/i.test(t));
-      L.push('Avance: '+nf(C.reduce((s,t)=>s+largo(t),0))+' ml (suma de lados)');
-      M.forEach(t=>L.push('• '+t.replace(/\s*·\s*(apertura|empalme|nuevo|carpeta)\s*$/i,'')));
+      const P=[];M.forEach(t=>{const m=String(t).match(/^(.*?)\s*·\s*(L[DI]|AMBOS|L\.?\s?[DI])\s*km\s*(\d+)\+(\d+)\s*→\s*(\d+)\+(\d+)\s*\(([\d,\.]+)\s*m\)\s*(?:·\s*(\w+))?/i);
+        if(!m){P.push({raw:t,tipo:/empalme/i.test(t)?'empalme':'apertura',lg:largo(t)});return}
+        const x={capa:m[1],lado:m[2],a:+m[3]*1000+ +m[4],b:+m[5]*1000+ +m[6],lg:parseFloat(m[7].replace(/,/g,'')),tipo:/empalme/i.test(m[8]||'')?'empalme':(/sobreancho/i.test(t)?'sobreancho':'apertura')};
+        const u=P[P.length-1];
+        if(u&&!u.raw&&u.capa===x.capa&&u.lado===x.lado&&u.tipo===x.tipo&&u.b===x.a&&Math.min(u.lg,x.lg)<=50){u.b=x.b;u.lg+=x.lg}else P.push(x)});
+      const sm=k=>P.filter(x=>x.tipo===k).reduce((s,x)=>s+x.lg,0);
+      const ap=sm('apertura'),em=sm('empalme'),tot=P.reduce((s,x)=>s+x.lg,0);
+      L.push('Avance (apertura): '+nf(ap)+' ml');
+      P.forEach(x=>L.push('• '+(x.raw?String(x.raw).replace(/\s*·\s*(apertura|empalme|nuevo|carpeta)\s*$/i,''):x.capa+' · '+x.lado+' km '+kmf(x.a)+' → '+kmf(x.b)+' ('+nf(x.lg)+' m)')+' · '+x.tipo.toUpperCase()));
+      L.push('Total del día: '+nf(tot)+' ml'+(em>0.5?' (apertura '+nf(ap)+' + empalme '+nf(em)+'; el empalme no suma al avance)':''));
     }
     {const oc=ocur('micro',d);if(oc.length===1&&!oc[0].startsWith('•'))L.push('Ocurrencias: '+oc[0]);else{L.push('Ocurrencias:');oc.forEach(x=>L.push(x))}}
     return L.join('\n');
