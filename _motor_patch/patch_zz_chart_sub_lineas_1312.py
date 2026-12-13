@@ -3,7 +3,7 @@ líneas en cada « · » y el gráfico crece hacia abajo lo necesario, para que 
 Se aplica sobre tablero.html."""
 from pathlib import Path
 
-MARCA = '/*sb-lin-v1*/'
+MARCA = '/*sb-lin-v2*/'
 R = [
     ("function prodChart(ss,P){\n  const dd=ss[0].dias", "function prodChart(ss,P){" + MARCA + "\n  let dd=ss[0].dias"),
     ("hasSub=ss.some(x=>x.dias.some(d=>d.sub));",
@@ -11,11 +11,13 @@ R = [
     ("const sb=ss.map(x=>x.dias[i].sub).find(Boolean);if(sb)s.append(sv('text',{x:cx,y:H-B+29,'text-anchor':'middle',class:'sb'},sb))",
      "const sb=ss.map(x=>x.dias[i].sub).find(Boolean);if(sb)String(sb).split(' · ').forEach((t,j)=>s.append(sv('text',{x:cx,y:H-B+29+12*j,'text-anchor':'middle',class:'sb'+(j?' sb2':'')},t)))"),
     (".sb{font-family:var(--f-mono);font-size:10.5px;fill:var(--navy);font-weight:600}",
-     ".sb{font-family:var(--f-mono);font-size:10.5px;fill:var(--navy);font-weight:600}.sb2{font-size:9.5px;font-weight:500;fill:var(--ink2,#475569)}"),
+     ".sb{font-family:var(--f-mono);font-size:10.5px;fill:var(--navy);font-weight:600}.wk .sb{font-size:9.5px;letter-spacing:-.3px}.wk .sb.sb2{font-size:9px;font-weight:500;fill:#475569}"),
 ]
 
 
 def patch_html(h):
+    if '/*sb-lin-v1*/' in h:  # v1 -> v2: letra más chica
+        return h.replace('/*sb-lin-v1*/', MARCA, 1).replace('.sb2{font-size:9.5px;font-weight:500;fill:var(--ink2,#475569)}', '.wk .sb{font-size:9.5px;letter-spacing:-.3px}.wk .sb.sb2{font-size:9px;font-weight:500;fill:#475569}', 1)
     if MARCA in h or any(a not in h for a, _ in R):
         return h
     for a, b in R:
