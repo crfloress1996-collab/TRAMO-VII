@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F3864">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>Reporte diario · Tramo VII</title>
+<style>
+:root{--ink:#111;--soft:#4b5563;--faint:#8a94a0;--rule:#e3e6ea;--bg:#f4f5f7;--navy:#1F3864;--amb:#C55A11;--grn:#0a8f1f;--och:#b7791f;--red:#c0392b;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Calibri,sans-serif}
+header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:10px 14px calc(10px) 14px;display:flex;align-items:center;gap:10px}
+header.top h1{font-size:16px;margin:0;flex:1;line-height:1.2}
+header.top h1 small{display:block;font-weight:400;opacity:.8;font-size:12px}
+header.top button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:12px 12px 110px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 12px}
+.bar label{font-size:12px;color:var(--soft);display:block;margin-bottom:2px}
+.bar .f{flex:1;min-width:140px}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #cbd2da;border-radius:8px;padding:8px 9px;width:100%}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #9db4dc;border-color:#6d8fc9}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;margin:0 0 10px;overflow:hidden}
+.fr{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer}
+.fr .n{flex:1}
+.fr .n b{display:block;font-size:15.5px}
+.fr .n span{font-size:13px;color:var(--soft)}
+.chip{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.chip.ok{background:#e3f4e6;color:var(--grn)}.chip.pend{background:#fdf0dc;color:var(--och)}.chip.off{background:#eceef1;color:#59636e}.chip.rx{background:#fbe3e0;color:var(--red)}
+.btn{font:inherit;font-size:15px;font-weight:600;border-radius:10px;padding:11px 14px;border:1px solid #cbd2da;background:#fff;color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.sm{font-size:13.5px;padding:7px 11px;border-radius:8px;font-weight:600}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--navy)}
+.btn.del{border-color:transparent;background:transparent;color:var(--red);padding:6px 8px}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--rule);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
+.foot .btn{flex:1;max-width:280px}
+h2.sec{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);margin:16px 2px 6px;display:flex;align-items:center;gap:8px}
+h2.sec .hint{text-transform:none;letter-spacing:0;font-weight:400;color:var(--faint);font-size:12.5px}
+.box{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
+.row{display:grid;gap:6px;padding:8px 0;border-bottom:1px dashed var(--rule)}
+.row:last-child{border-bottom:0}
+.g-av{grid-template-columns:2fr 1fr 1fr .9fr 1fr .7fr auto}
+.g-eq{grid-template-columns:2.2fr .6fr 1.3fr 2fr auto}
+.g-pe{grid-template-columns:3fr .8fr auto}
+.g-ma{grid-template-columns:2.2fr 1fr 1fr .8fr auto}
+.g-rx{grid-template-columns:3fr 1.5fr 1.4fr 1fr auto}
+.row small{display:block;font-size:11px;color:var(--faint);margin:0 0 2px}
+@media (max-width:640px){.g-av{grid-template-columns:1fr 1fr 1fr}.g-av>.w2{grid-column:span 3}.g-eq,.g-ma,.g-rx{grid-template-columns:1fr 1fr}.g-eq>.w2,.g-ma>.w2,.g-rx>.w2{grid-column:span 2}}
+.add{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:flex;border:1px solid #cbd2da;border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;font:inherit;font-size:15px;padding:10px;cursor:pointer;color:var(--soft)}
+.seg button.on{background:var(--navy);color:#fff;font-weight:600}
+.fotos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ft{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fafbfc}
+.ft img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#e9ecef}
+.ft .in{padding:6px;display:grid;gap:5px}
+.ft .in input{font-size:13.5px;padding:6px 7px}
+.ftadd{border:2px dashed #c3cad3;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;color:var(--soft);padding:10px;text-align:center}
+.tip{font-size:12.5px;color:var(--faint);margin:6px 2px}
+.kv{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:2px 0 4px}
+.kv b{color:var(--ink)}
+.back{display:flex;align-items:center;gap:8px;margin:2px 0 6px}
+.back h2{margin:0;font-size:18px;flex:1}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#111;color:#fff;padding:9px 14px;border-radius:8px;z-index:90;font-size:14px;max-width:92vw;text-align:center}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(10,15,25,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:#fff;width:min(640px,100%);max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+.sheet h3{margin:0 0 10px;font-size:17px}
+.sheet label{font-size:12.5px;color:var(--soft);display:block;margin:10px 0 3px}
+.pick{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--rule)}
+.pick input{width:auto;margin-top:3px}
+.mini{font-size:12px;color:var(--faint)}
+.wa{white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#f6f7f9;border:1px solid var(--rule);border-radius:10px;padding:10px;max-height:46vh;overflow:auto}
+</style>
+</head>
+<body>
+<header class="top"><h1>Reporte diario de producción<small>Tramo VII · PE-32</small></h1><button id="cfg" type="button" aria-label="Ajustes">Ajustes</button></header>
+<main id="main"></main>
+<div class="foot" id="foot"></div>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf.plugin.autotable.min.js"></script>
+<script>
+'use strict';
+/* ====================== configuración ====================== */
+const TRAMO='PE-32 Tramo VII · km 217+340 – 295+347.77';
+const CORREDOR='SERVICIO DE GESTIÓN, MEJORAMIENTO Y CONSERVACIÓN VIAL POR NIVELES DE SERVICIO DEL CORREDOR VIAL: YAUCA (EMP. PE-1S) - SAN JUAN – CORACORA - (EMP. PE-32) / CHALA (EMP. PE-1S) – CORACORA – PUQUIO (EMP. PE-30A) / ULLACCASA (EMP. PE-32) – QUILCATA – PAUSA (EMP. PE-1SL)';
+const PIE='Servicio de Conservación Vial PE-32 — Contrato N°107-2023-MTC/20  |  Consorcio Vial Puquio';
+const API_RX_DEF='https://script.google.com/macros/s/AKfycbwswcOXQWphuYkxU-aOsPgg-S_5D3iP41V0yYRdCn03qdAuuc6xCyU9LMD6AbrUQ5OF/exec';
+const LADOS=['Der.','Izq.','Ambos','—'];
+const EST_EQ=['Operativo','Operativo con falla','Inoperativo','Stand by'];
+const IMPACTO=['Detiene el frente','Reduce el avance','Sin impacto en el avance'];
+// actividades: [nombre, unidad, ¿se mide por progresivas?]
+const FR=[
+ {id:'corte',n:'Corte de talud y ensanche',g:'Mejoramiento · Sector XV',meta:300,acts:[['Corte de talud (material a DME)','m³',0],['Viajes a DME','viajes',0],['Voladura','disparos',0],['Perforación','taladros',0],['Desatado y limpieza de talud','m',1]],mats:[['Explosivo','kg'],['Combustible','gal']],rxn:['Corte y ensanche XV']},
+ {id:'base',n:'Base estabilizada con emulsión',g:'Mejoramiento · Sector XV',meta:1000,acts:[['Base terminada','ml',1],['Aporte de base','ml',1],['Viajes de aporte','viajes',0],['Escarificado','ml',1],['Mezcla / batido','ml',1]],mats:[['Base emulsión recibida','m³'],['Agua','viajes']],rxn:['Base estabilizada']},
+ {id:'imprimacion',n:'Imprimación y riego de liga',g:'Sectores XIV y XV',meta:2000,acts:[['Imprimación','ml',1],['Riego de liga','ml',1]],mats:[['Líquido de imprimación','gal']],rxn:['Imprimación']},
+ {id:'micro',n:'Micropavimento',g:'Sectores XIII, XIV y XV',meta:2000,acts:[['1ra capa · apertura','ml',1],['1ra capa · empalme','ml',1],['2da capa','ml',1],['Bachadas','und',0]],mats:[['Emulsión CQS-1hp','gal'],['Agregado de micropavimento','m³']],rxn:['Micropavimento']},
+ {id:'cunetas',n:'Cunetas',g:'Sectores XIV y XV',meta:200,acts:[['Cuneta vaciada','m',1],['Paños vaciados','paños',0],['Excavación y perfilado','m',1]],mats:[['Cemento','big bags'],['Concreto','m³']],rxn:['Cunetas']},
+ {id:'alcantarillas',n:'Alcantarillas y pases de agua',g:'Cabezales, emboquillados y disipadores',meta:2,acts:[['Cabezal vaciado','und',0],['Emboquillado','und',0],['Disipador','und',0],['Relleno y compactado','und',0]],mats:[['Cemento','bolsas']],rxn:['Alcantarillas y pases']},
+ {id:'muros',n:'Muros bolsacreto',g:'Sectores XIV y XV',meta:100,acts:[['Bolsas colocadas','bolsas',0],['Perfilado de terreno','m',0]],mats:[['Cemento','bolsas'],['Agregado','m³']],rxn:['Muros bolsacreto']},
+ {id:'planta',n:'Planta de suelos Santa Cruz',g:'Mezcla de base emulsión · km 267',meta:550,acts:[['Base emulsión preparada','m³',0],['Despacho a campo','m³',0],['Ingreso de base chancada','m³',0]],mats:[['Emulsión CSS-1H','gal'],['Material base sin preparar','m³'],['Base emulsión preparada','m³']],rxn:['Planta de suelos Santa Cruz','Planta de suelos']},
+ {id:'canteras',n:'Canteras',g:'San Pedro',meta:185,acts:[['Agregado de micropavimento producido','m³',0],['Base chancada producida','m³',0]],mats:[['Agregado de micropavimento','m³']],rxn:['Canteras']}
+];
+const FRI=Object.fromEntries(FR.map(f=>[f.id,f]));
+
+/* ====================== utilidades ====================== */
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const hoy=()=>new Date().toLocaleDateString('en-CA');
+const DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const fFecha=d=>{const t=new Date(d+'T12:00:00');return DN[t.getDay()]+' '+d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4)};
+const fCorta=d=>d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
+const nf=(v,d=0)=>v==null||v===''||isNaN(v)?'':(+v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0});
+function pKm(s){if(s==null)return null;s=String(s).trim().replace(/\s/g,'').replace(',', '.');if(!s)return null;
+  let m=s.match(/^(\d{1,3})\+(\d{1,3}(?:\.\d+)?)$/);if(m)return +m[1]*1000+ +m[2];
+  if(!/^\d+(\.\d+)?$/.test(s))return null;const v=+s;return v<1000?Math.round(v*1000):v}
+const fKm=m=>{if(m==null||isNaN(m))return'';m=Math.round(m);return Math.floor(m/1000)+'+'+String(m%1000).padStart(3,'0')};
+function toast(t){const d=el('div','toast',t);document.body.append(d);setTimeout(()=>d.remove(),2600)}
+function sheet(build){const s=el('div','sheet');const b=el('div');s.append(b);s.onclick=e=>{if(e.target===s)s.remove()};build(b,()=>s.remove());document.body.append(s);return s}
+const cfg=()=>Object.assign({nombre:'',cargo:'Ingeniero de Producción',dest:'Ingeniera',api:API_RX_DEF},JSON.parse(localStorage.getItem('rd_cfg')||'{}'));
+const uid=()=>Math.random().toString(36).slice(2,10);
+
+/* ====================== almacenamiento (IndexedDB) ====================== */
+let DB=null;
+function idb(){return new Promise((ok,ko)=>{const r=indexedDB.open('reporte_t7',1);r.onupgradeneeded=()=>r.result.createObjectStore('dias',{keyPath:'fecha'});r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)})}
+function tx(mode,fn){return new Promise((ok,ko)=>{const t=DB.transaction('dias',mode);const st=t.objectStore('dias');const r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>ko(t.error)})}
+const getDia=f=>tx('readonly',s=>s.get(f));
+const putDia=d=>tx('readwrite',s=>s.put(d));
+const delDia=f=>tx('readwrite',s=>s.delete(f));
+const allKeys=()=>tx('readonly',s=>s.getAllKeys());
+let saveT=null;function save(){clearTimeout(saveT);saveT=setTimeout(()=>putDia(DIA).catch(e=>toast('No se pudo guardar: '+e)),350)}
+
+/* ====================== datos del tablero ====================== */
+let TAB=JSON.parse(localStorage.getItem('rd_tab')||'null');
+async function cargarTablero(force){
+  if(TAB&&!force&&TAB._dia===hoy())return;
+  try{
+    const r=await fetch('../index.html',{cache:'no-store'});if(!r.ok)throw 0;const h=await r.text();
+    const k='window.TABLERO_DATA=';let i=h.indexOf(k);if(i<0)throw 0;i+=k.length;const j=h.indexOf('<'+'/script>',i);
+    let s=h.slice(i,j).trim();if(s.endsWith(';'))s=s.slice(0,-1);const D=JSON.parse(s);const E=D.estado||{};
+    const T={_dia:hoy(),corte:E.fecha_corte,recursos:E.recursos||{},metas:{},ult:{},rx:[]};
+    (E.frentes||[]).forEach(f=>{const p=(f.prod&&f.prod.series||[]).find(x=>x.principal);if(p&&p.meta)T.metas[f.id]={meta:p.meta,und:p.und,nombre:p.nombre}});
+    Object.entries(E.dia_det||{}).forEach(([fr,o])=>{const ds=Object.keys(o).sort();const d=ds[ds.length-1];if(d)T.ult[fr]={fecha:d,txt:(Array.isArray(o[d])?o[d]:(o[d].partes||[]))}});
+    (D.restricciones||[]).forEach(x=>{if(x.estado==='Pendiente'||x.estado==='En gestión')T.rx.push({fr:x.frente,t:x.texto,resp:x.responsable||''})});
+    TAB=T;localStorage.setItem('rd_tab',JSON.stringify(T));
+  }catch(e){/* sin señal: se usa lo guardado */}
+}
+async function traerRxApp(){
+  const api=cfg().api||API_RX_DEF;
+  const r=await fetch(api+(api.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();if(!j.ok)throw new Error(j.error||'sin datos');
+  localStorage.setItem('rd_rxapp',JSON.stringify({t:Date.now(),rx:j.restricciones||[],eq:j.equipos||[]}));return j;
+}
+const rxApp=()=>JSON.parse(localStorage.getItem('rd_rxapp')||'null');
+
+/* ====================== día de trabajo ====================== */
+let DIA=null,VIEW='home',CUR=null;
+function frVacio(f,prev){
+  const R=(TAB&&TAB.recursos&&TAB.recursos[f.id])||{};
+  const p=prev&&prev.frentes&&prev.frentes[f.id];
+  return {activo:true,motivo:'',encargado:p?p.encargado:(R.encargado||''),
+    avance:[],
+    equipos:p&&p.equipos.length?p.equipos.map(x=>({d:x.d,n:x.n,estado:x.estado,nota:x.estado==='Operativo'?'':x.nota})):(R.equipos||[]).map(x=>({d:x.d+(x.c?' ('+x.c+')':''),n:x.n,estado:'Operativo',nota:''})),
+    personal:p&&p.personal.length?p.personal.map(x=>({d:x.d,n:x.n})):(R.personal||[]).map(x=>({d:x.d,n:x.n})),
+    mat:p&&p.mat.length?p.mat.map(x=>({m:x.m,cons:'',stock:x.stock,und:x.und})):f.mats.map(([m,u])=>({m,cons:'',stock:'',und:u})),
+    rx:p?p.rx.filter(x=>x.estado!=='Resuelta').map(x=>Object.assign({},x,{arr:true})):[],
+    plan:'',obs:'',fotos:[]};
+}
+async function abrirDia(fecha){
+  let d=await getDia(fecha);
+  if(!d){
+    const ks=(await allKeys()).filter(k=>k<fecha).sort();const prev=ks.length?await getDia(ks[ks.length-1]):null;
+    d={fecha,clima:'Soleado',creado:Date.now(),frentes:{},prevFin:{}};
+    FR.forEach(f=>d.frentes[f.id]=frVacio(f,prev));
+    // dónde terminó cada actividad el último día registrado
+    if(prev)FR.forEach(f=>{const pf=prev.frentes[f.id];if(!pf)return;pf.avance.forEach(a=>{if(a.kf!=null)d.prevFin[f.id+'|'+a.act]=a.kf})});
+    await putDia(d);
+  }
+  DIA=d;localStorage.setItem('rd_ult',fecha);
+}
+async function podar(){const ks=(await allKeys()).sort();const lim=new Date(Date.now()-35*864e5).toLocaleDateString('en-CA');for(const k of ks)if(k<lim)await delDia(k)}
+
+/* ====================== cálculos ====================== */
+function principal(f,F){const a0=f.acts[0];const s=F.avance.filter(a=>a.act===a0[0]).reduce((t,a)=>t+(+a.cant||0),0);return{nombre:a0[0],und:a0[1],v:s}}
+function metaDe(f){const m=TAB&&TAB.metas&&TAB.metas[f.id];return m&&m.meta?m.meta:f.meta}
+function cumpl(f,F){const p=principal(f,F);const m=metaDe(f);return m?p.v/m:null}
+const rxAb=F=>F.rx.filter(x=>x.estado!=='Resuelta'&&x.t);
+const eqMal=F=>F.equipos.filter(x=>x.estado&&x.estado!=='Operativo'&&x.estado!=='Stand by');
+function estadoFr(f,F){
+  if(!F.activo)return{c:'off',t:'Sin actividad'};
+  if(!F.avance.length)return{c:'pend',t:'Falta llenar'};
+  return{c:'ok',t:'Listo'};
+}
+
+/* ====================== vistas ====================== */
+function render(){const m=$('#main');m.innerHTML='';VIEW==='home'?home(m):frente(m,FRI[CUR]);pie();window.scrollTo(0,VIEW==='home'?(window._sy||0):0)}
+function pie(){const f=$('#foot');f.innerHTML='';
+  if(VIEW==='home'){const b1=el('button','btn','Texto WhatsApp');b1.onclick=textoWA;const b2=el('button','btn pri','Generar PDF');b2.onclick=generarPDF;f.append(b1,b2)}
+  else{const b=el('button','btn','← Frentes');b.onclick=()=>{VIEW='home';render()};const i=FR.findIndex(x=>x.id===CUR);const n=FR[i+1];const b2=el('button','btn pri',n?'Siguiente: '+n.n.split(' ')[0]:'Listo');b2.onclick=()=>{if(n){CUR=n.id;render()}else{VIEW='home';render()}};f.append(b,b2)}}
+
+function home(m){
+  const bar=el('div','bar');
+  const f1=el('div','f');f1.append(el('label',null,'Fecha del reporte'));const fi=el('input');fi.type='date';fi.value=DIA.fecha;fi.onchange=async()=>{if(!fi.value)return;await abrirDia(fi.value);render()};f1.append(fi);
+  const f2=el('div','f');f2.append(el('label',null,'Clima'));const cl=el('select');['Soleado','Nublado','Lluvia','Lluvia intensa','Helada / granizo'].forEach(o=>{const x=el('option',null,o);if(o===DIA.clima)x.selected=true;cl.append(x)});cl.onchange=()=>{DIA.clima=cl.value;save()};f2.append(cl);
+  bar.append(f1,f2);m.append(bar);
+  const kv=el('div','kv');kv.innerHTML='';kv.append(el('span',null,fFecha(DIA.fecha)));
+  if(TAB&&TAB.corte){kv.append(el('span',null,'· tablero al '+fCorta(TAB.corte)))}
+  m.append(kv);
+  FR.forEach(f=>{const F=DIA.frentes[f.id];const c=el('div','card');const r=el('div','fr');
+    const n=el('div','n');n.append(el('b',null,f.n));
+    const p=principal(f,F);let sub=F.activo?(p.v?p.nombre+': '+nf(p.v,1)+' '+p.und+' · meta '+nf(metaDe(f))+' '+p.und:f.g):'Sin actividad'+(F.motivo?' · '+F.motivo:'');
+    n.append(el('span',null,sub));r.append(n);
+    const ra=rxAb(F).length;if(ra)r.append(el('span','chip rx',ra+' restr.'));
+    const nf_=F.fotos.length;if(nf_)r.append(el('span','chip off',nf_+' foto'+(nf_>1?'s':'')));
+    const e=estadoFr(f,F);r.append(el('span','chip '+e.c,e.t));
+    r.onclick=()=>{window._sy=window.scrollY;CUR=f.id;VIEW='fr';render()};c.append(r);m.append(c)});
+  const tip=el('p','tip','Todo se guarda en esta tablet, aunque no haya señal. Al final de la jornada toca «Generar PDF» y compártelo por WhatsApp.');m.append(tip);
+}
+
+function inp(v,ph,on,type){const i=el('input');if(type)i.type=type;i.value=v==null?'':v;if(ph)i.placeholder=ph;i.oninput=()=>on(i.value);return i}
+function sel(opts,v,on){const s=el('select');opts.forEach(o=>{const x=el('option',null,o);x.value=o;if(o===v)x.selected=true;s.append(x)});s.onchange=()=>on(s.value);return s}
+function lab(t,node,cls){const d=el('div',cls||'');d.append(el('small',null,t),node);return d}
+function delBtn(fn){const b=el('button','btn del','✕');b.type='button';b.setAttribute('aria-label','Quitar');b.onclick=fn;return b}
+
+function frente(m,f){
+  const F=DIA.frentes[f.id];
+  const bk=el('div','back');bk.append(el('h2',null,f.n));m.append(bk);
+  m.append(el('div','kv',f.g+' · '+fFecha(DIA.fecha)));
+  // estado
+  const seg=el('div','seg');const b1=el('button',F.activo?'on':'','Trabajó hoy');const b2=el('button',!F.activo?'on':'','Sin actividad');
+  b1.onclick=()=>{F.activo=true;save();render()};b2.onclick=()=>{F.activo=false;save();render()};seg.append(b1,b2);m.append(seg);
+  const bx0=el('div','box');bx0.style.marginTop='8px';
+  bx0.append(lab('Encargado / capataz',inp(F.encargado,'Nombre',v=>{F.encargado=v;save()})));
+  if(!F.activo)bx0.append(lab('Motivo por el que no trabajó',inp(F.motivo,'Ej.: falta de material, equipo malogrado, lluvia…',v=>{F.motivo=v;save()})));
+  m.append(bx0);
+  if(F.activo)secAvance(m,f,F);
+  secEquipos(m,f,F);secPersonal(m,f,F);secMat(m,f,F);secRx(m,f,F);
+  h2(m,'Plan para mañana');const bp=el('div','box');const tp=el('textarea');tp.value=F.plan;tp.placeholder='Qué se hace mañana y dónde (progresivas)';tp.oninput=()=>{F.plan=tp.value;save()};bp.append(tp);m.append(bp);
+  h2(m,'Observaciones');const bo=el('div','box');const to=el('textarea');to.value=F.obs;to.placeholder='Otras ocurrencias del día';to.oninput=()=>{F.obs=to.value;save()};bo.append(to);m.append(bo);
+  secFotos(m,f,F);
+}
+function h2(m,t,hint){const h=el('h2','sec',t);if(hint)h.append(el('span','hint',hint));m.append(h);return h}
+
+function secAvance(m,f,F){
+  const p=principal(f,F),mt=metaDe(f);
+  h2(m,'Avance del día',F.avance.length?nf(p.v,1)+' '+p.und+' de '+nf(mt)+' (meta)':'');
+  const b=el('div','box');
+  const u=TAB&&TAB.ult&&TAB.ult[f.id];if(u&&u.txt&&u.txt.length){const t=el('div','mini','Último registro en el tablero ('+fCorta(u.fecha)+'): '+u.txt.slice(0,3).join(' · '));t.style.marginBottom='4px';b.append(t)}
+  F.avance.forEach((a,i)=>{
+    const act=f.acts.find(x=>x[0]===a.act)||f.acts[0];const porKm=act[2];
+    const r=el('div','row g-av');
+    const ki=inp(a.ki!=null?fKm(a.ki):'', 'km 000+000',v=>{a.ki=pKm(v);calc()});ki.inputMode='decimal';
+    const kf=inp(a.kf!=null?fKm(a.kf):'', 'km 000+000',v=>{a.kf=pKm(v);calc()});kf.inputMode='decimal';
+    const ca=inp(a.cant,'',v=>{a.cant=v===''?'':+v;a.manual=true;save()},'number');ca.step='any';
+    function calc(){if(porKm&&a.ki!=null&&a.kf!=null&&!a.manual){a.cant=Math.abs(a.kf-a.ki);ca.value=a.cant}save()}
+    const ac=sel(f.acts.map(x=>x[0]),a.act,v=>{a.act=v;const x=f.acts.find(y=>y[0]===v);a.und=x[1];a.manual=false;save();render()});
+    r.append(lab('Actividad',ac,'w2'),lab('Desde km',ki),lab('Hasta km',kf),lab('Lado',sel(LADOS,a.lado,v=>{a.lado=v;save()})),lab('Cantidad',ca),lab('Und',el('div','mini',a.und)),delBtn(()=>{F.avance.splice(i,1);save();render()}));
+    const nt=inp(a.nota,'Detalle (opcional): tramo, viajes, apertura/empalme…',v=>{a.nota=v;save()});const nd=el('div');nd.style.gridColumn='1/-1';nd.append(nt);r.append(nd);
+    if(porKm&&a.ki!=null&&a.kf!=null){ki.onblur=()=>{ki.value=fKm(a.ki)};kf.onblur=()=>{kf.value=fKm(a.kf)}}
+    else{ki.onblur=()=>{if(a.ki!=null)ki.value=fKm(a.ki)};kf.onblur=()=>{if(a.kf!=null)kf.value=fKm(a.kf)}}
+    b.append(r)});
+  const ad=el('div','add');
+  f.acts.forEach(([n,u,k])=>{const x=el('button','btn sm','+ '+n);x.type='button';x.onclick=()=>{const pf=DIA.prevFin&&DIA.prevFin[f.id+'|'+n];const last=[...F.avance].reverse().find(a=>a.act===n);
+    F.avance.push({act:n,und:u,ki:last&&last.kf!=null?last.kf:(pf!=null?pf:null),kf:null,lado:k?'Der.':'—',cant:'',nota:''});save();render()};ad.append(x)});
+  b.append(ad);
+  if(!F.avance.length)b.append(el('div','tip','Agrega cada tramo ejecutado. Si pones las progresivas, la cantidad en ml se calcula sola. La progresiva de inicio se toma de donde terminó el día anterior.'));
+  m.append(b);
+}
+function secEquipos(m,f,F){
+  const mal=eqMal(F).length;h2(m,'Equipos',F.equipos.length+' registrados'+(mal?' · '+mal+' con falla':''));
+  const b=el('div','box');
+  F.equipos.forEach((x,i)=>{const r=el('div','row g-eq');
+    const n=inp(x.n,'',v=>{x.n=v===''?'':+v;save()},'number');
+    r.append(lab('Equipo',inp(x.d,'Equipo / código',v=>{x.d=v;save()}),'w2'),lab('Cant.',n),lab('Estado',sel(EST_EQ,x.estado,v=>{x.estado=v;save();render()})),lab('Falla / observación',inp(x.nota,x.estado==='Operativo'?'—':'Qué falla y desde cuándo',v=>{x.nota=v;save()}),'w2'),delBtn(()=>{F.equipos.splice(i,1);save();render()}));b.append(r)});
+  const ad=el('div','add');const a1=el('button','btn sm','+ Equipo');a1.onclick=()=>{F.equipos.push({d:'',n:1,estado:'Operativo',nota:''});save();render()};
+  const a2=el('button','btn sm ghost','Traer fallas de la app de Restricciones');a2.onclick=()=>importarFallas(f,F);ad.append(a1,a2);b.append(ad);m.append(b);
+}
+function secPersonal(m,f,F){
+  const tot=F.personal.reduce((s,x)=>s+(+x.n||0),0);h2(m,'Personal',tot?tot+' personas':'');
+  const b=el('div','box');
+  F.personal.forEach((x,i)=>{const r=el('div','row g-pe');r.append(lab('Cargo',inp(x.d,'Cargo',v=>{x.d=v;save()})),lab('Cant.',inp(x.n,'',v=>{x.n=v===''?'':+v;save();},'number')),delBtn(()=>{F.personal.splice(i,1);save();render()}));b.append(r)});
+  const ad=el('div','add');const a1=el('button','btn sm','+ Cargo');a1.onclick=()=>{F.personal.push({d:'',n:1});save();render()};ad.append(a1);b.append(ad);m.append(b);
+}
+function secMat(m,f,F){
+  h2(m,'Materiales','consumo del día y stock');
+  const b=el('div','box');
+  F.mat.forEach((x,i)=>{const r=el('div','row g-ma');
+    const c=inp(x.cons,'',v=>{x.cons=v;save()});c.inputMode='decimal';const s=inp(x.stock,'',v=>{x.stock=v;save()});s.inputMode='decimal';
+    r.append(lab('Material',inp(x.m,'Material',v=>{x.m=v;save()}),'w2'),lab('Consumo',c),lab('Stock',s),lab('Und',inp(x.und,'',v=>{x.und=v;save()})),delBtn(()=>{F.mat.splice(i,1);save();render()}));b.append(r)});
+  const ad=el('div','add');const a1=el('button','btn sm','+ Material');a1.onclick=()=>{F.mat.push({m:'',cons:'',stock:'',und:''});save();render()};ad.append(a1);b.append(ad);m.append(b);
+}
+function secRx(m,f,F){
+  const ab=rxAb(F).length;h2(m,'Restricciones y ocurrencias',ab?ab+' abiertas':'');
+  const b=el('div','box');
+  F.rx.forEach((x,i)=>{const r=el('div','row g-rx');
+    r.append(lab(x.arr?'Restricción (viene de días anteriores)':'Restricción u ocurrencia',inp(x.t,'Qué pasa',v=>{x.t=v;save()}),'w2'),lab('Responsable / área',inp(x.resp,'Ej.: Equipo mecánico',v=>{x.resp=v;save()})),lab('Impacto',sel(IMPACTO,x.imp,v=>{x.imp=v;save()})),lab('Estado',sel(['Abierta','Resuelta'],x.estado,v=>{x.estado=v;save();render()})),delBtn(()=>{F.rx.splice(i,1);save();render()}));b.append(r)});
+  const ad=el('div','add');const a1=el('button','btn sm','+ Restricción');a1.onclick=()=>{F.rx.push({id:uid(),t:'',resp:'',imp:IMPACTO[1],estado:'Abierta',desde:DIA.fecha});save();render()};
+  const a2=el('button','btn sm ghost','Traer de la app de Restricciones');a2.onclick=()=>importarRx(f,F);ad.append(a1,a2);b.append(ad);m.append(b);
+}
+function secFotos(m,f,F){
+  h2(m,'Fotos',F.fotos.length+' de 4');
+  const g=el('div','fotos');
+  F.fotos.forEach((x,i)=>{const c=el('div','ft');const im=el('img');im.src=x.src;im.alt=x.cap||'Foto';c.append(im);const d=el('div','in');
+    d.append(inp(x.cap,'Descripción de la foto',v=>{x.cap=v;save()}),inp(x.km,'km (opcional)',v=>{x.km=v;save()}));
+    const q=el('button','btn sm del','Quitar foto');q.onclick=()=>{F.fotos.splice(i,1);save();render()};d.append(q);c.append(d);g.append(c)});
+  if(F.fotos.length<4){const a=el('div','ftadd');a.append(el('div',null,'Agregar foto'));
+    const row=el('div','add');const t=el('button','btn sm pri','Tomar foto');const gl=el('button','btn sm','Galería');
+    t.onclick=()=>pedirFoto(F,true);gl.onclick=()=>pedirFoto(F,false);row.append(t,gl);a.append(row);g.append(a)}
+  m.append(g);
+}
+function pedirFoto(F,cam){const i=el('input');i.type='file';i.accept='image/*';if(cam)i.setAttribute('capture','environment');else i.multiple=true;
+  i.onchange=async()=>{for(const file of [...i.files].slice(0,4-F.fotos.length)){const src=await reducir(file);F.fotos.push({id:uid(),src,cap:'',km:''})}save();render()};i.click()}
+function reducir(file){return new Promise(ok=>{const u=URL.createObjectURL(file);const img=new Image();img.onload=()=>{const s=Math.min(1,1280/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.72))};img.src=u})}
+
+/* ====================== importar de la app de Restricciones ====================== */
+async function datosRx(){try{toast('Consultando la app de Restricciones…');return await traerRxApp()}catch(e){const c=rxApp();if(c){toast('Sin señal: se usa lo último descargado');return{restricciones:c.rx,equipos:c.eq}}toast('No se pudo conectar con la app de Restricciones');return null}}
+async function importarRx(f,F){
+  const j=await datosRx();const L=[];
+  if(j)(j.restricciones||[]).forEach(r=>{if(['Levantada','No procede'].includes(r['Estado']))return;if(!f.rxn.includes(String(r['Frente']||'').trim()))return;L.push({t:r['Restricción'],resp:r['Área responsable']||r['Responsable']||'',desde:r['Fecha de reporte']||''})});
+  if(TAB)TAB.rx.filter(x=>x.fr===f.id).forEach(x=>L.push({t:x.t,resp:x.resp}));
+  elegir('Restricciones abiertas · '+f.n,L.filter(x=>x.t&&!F.rx.some(y=>y.t===x.t)),x=>x.t+(x.resp?' — '+x.resp:''),sel=>{sel.forEach(x=>F.rx.push({id:uid(),t:x.t,resp:x.resp,imp:IMPACTO[1],estado:'Abierta',desde:DIA.fecha,arr:true}));save();render()});
+}
+async function importarFallas(f,F){
+  const j=await datosRx();const L=[];
+  if(j)(j.equipos||[]).forEach(e=>{if(!e['Estado']||e['Estado']==='Operativo')return;if(!f.rxn.includes(String(e['Frente']||'').trim()))return;
+    L.push({d:[e['Equipo'],e['Marca / placa']||e['Código']].filter(Boolean).join(' '),estado:EST_EQ.includes(e['Estado'])?e['Estado']:'Inoperativo',nota:e['Falla / problema']||''})});
+  elegir('Equipos con falla · '+f.n,L,x=>x.d+' — '+x.estado+(x.nota?': '+x.nota:''),sel=>{sel.forEach(x=>{const k=F.equipos.find(y=>y.d&&x.d&&y.d.toLowerCase().includes(String(x.d).split(' ')[0].toLowerCase())&&y.estado==='Operativo');if(k){k.estado=x.estado;k.nota=x.nota}else F.equipos.push({d:x.d,n:1,estado:x.estado,nota:x.nota})});save();render()});
+}
+function elegir(tit,L,txt,fin){sheet((b,close)=>{b.append(el('h3',null,tit));if(!L.length){b.append(el('p','tip','No hay pendientes nuevos para este frente.'));const c=el('button','btn','Cerrar');c.onclick=close;b.append(c);return}
+  const ch=[];L.forEach(x=>{const p=el('label','pick');const c=el('input');c.type='checkbox';c.checked=true;ch.push(c);p.append(c,el('span',null,txt(x)));b.append(p)});
+  const r=el('div','add');const ok=el('button','btn pri','Agregar seleccionadas');ok.onclick=()=>{fin(L.filter((x,i)=>ch[i].checked));close()};const c=el('button','btn','Cancelar');c.onclick=close;r.append(ok,c);b.append(r)})}
+
+/* ====================== ajustes ====================== */
+$('#cfg').onclick=()=>sheet((b,close)=>{const c=cfg();b.append(el('h3',null,'Ajustes'));
+  b.append(el('label',null,'Elaborado por (aparece en el PDF)'));const n=el('input');n.value=c.nombre;n.placeholder='Ing. …';b.append(n);
+  b.append(el('label',null,'Cargo'));const g=el('input');g.value=c.cargo;b.append(g);
+  b.append(el('label',null,'Saludo del mensaje de WhatsApp (destinatario)'));const d=el('input');d.value=c.dest;b.append(d);
+  const r=el('div','add');r.style.marginTop='14px';const ok=el('button','btn pri','Guardar');ok.onclick=()=>{localStorage.setItem('rd_cfg',JSON.stringify(Object.assign(c,{nombre:n.value.trim(),cargo:g.value.trim(),dest:d.value.trim()})));toast('Guardado');close()};
+  const up=el('button','btn','Actualizar datos del tablero');up.onclick=async()=>{await cargarTablero(true);toast(TAB?'Tablero al '+fCorta(TAB.corte||hoy()):'Sin señal');};
+  const ex=el('button','btn','Exportar datos del día (.json)');ex.onclick=exportar;
+  const dl=el('button','btn del','Borrar este día');dl.onclick=async()=>{if(!confirmar())return;await delDia(DIA.fecha);await abrirDia(DIA.fecha);close();render()};
+  r.append(ok,up,ex,dl);b.append(r);b.append(el('p','tip','Los reportes se guardan en esta tablet durante 35 días.'))});
+function confirmar(){return window.confirm('¿Borrar todo lo registrado en este día?')}
+function exportar(){const d=JSON.parse(JSON.stringify(DIA));Object.values(d.frentes).forEach(F=>F.fotos=F.fotos.map(x=>({cap:x.cap,km:x.km})));
+  const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));a.download='reporte_t7_'+DIA.fecha+'.json';a.click()}
+
+/* ====================== texto WhatsApp ====================== */
+function resumenTxt(){
+  const c=cfg();const L=[];L.push('Buenas tardes '+(c.dest||'ingeniera')+', le envío el reporte diario de producción del Tramo VII del '+fFecha(DIA.fecha)+'.');L.push('');
+  FR.forEach(f=>{const F=DIA.frentes[f.id];if(!F.activo&&!F.motivo&&!F.avance.length)return;
+    if(!F.activo){L.push('• '+f.n+': sin actividad'+(F.motivo?' ('+F.motivo+')':''));return}
+    const p=principal(f,F);if(!F.avance.length)return;
+    const tr=F.avance.filter(a=>a.ki!=null&&a.kf!=null).map(a=>'km '+fKm(a.ki)+' → '+fKm(a.kf)).slice(0,2).join(', ');
+    L.push('• '+f.n+': '+nf(p.v,1)+' '+p.und+(tr?' ('+tr+')':''))});
+  const R=[];FR.forEach(f=>rxAb(DIA.frentes[f.id]).filter(x=>x.imp!==IMPACTO[2]).forEach(x=>R.push(f.n.split(' ')[0]+': '+x.t)));
+  if(R.length){L.push('');L.push('Restricciones que requieren atención:');R.forEach(x=>L.push('• '+x))}
+  L.push('');L.push('El detalle por frente y las fotos van en el PDF adjunto.');return L.join('\n');
+}
+function textoWA(){const t=resumenTxt();sheet((b,close)=>{b.append(el('h3',null,'Texto para WhatsApp'));const p=el('div','wa',t);b.append(p);const r=el('div','add');r.style.marginTop='10px';
+  const cp=el('button','btn pri','Copiar');cp.onclick=async()=>{try{await navigator.clipboard.writeText(t);toast('Copiado')}catch(e){toast('No se pudo copiar')}};const c=el('button','btn','Cerrar');c.onclick=close;r.append(cp,c);b.append(r)})}
+
+/* ====================== PDF ====================== */
+let LOGOS=null;
+async function logos(){if(LOGOS)return LOGOS;const ld=async u=>{const b=await (await fetch(u)).blob();return await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)})};LOGOS={cvp:await ld('logo_cvp.png'),casa:await ld('logo_casa.png')};return LOGOS}
+const A=s=>String(s==null?'':s).replace(/[→⟶]/g,'-').replace(/[–—]/g,'-').replace(/≈/g,'aprox.').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/✕|✓/g,'').replace(/³/g,'3').replace(/²/g,'2');
+const NAVY=[31,56,100],AMB=[197,90,17],INK=[17,17,17],GRY=[89,89,89],HEAD=[234,236,239],LINE=[183,189,195];
+async function generarPDF(){
+  try{
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const L=await logos();const c=cfg();
+  const W=210,M=15,CW=W-2*M,TOP=33,BOT=280;
+  function cab(){doc.addImage(L.cvp,'PNG',M,8,27.6,12);doc.addImage(L.casa,'PNG',W-M-25,8,25,12);
+    doc.setFont('helvetica','bold');doc.setFontSize(6.2);doc.setTextColor(...INK);const t=doc.splitTextToSize(A(CORREDOR),CW-27.6-25-8);doc.text(t,W/2+1.2,10.8,{align:'center',lineHeightFactor:1.15});
+    doc.setDrawColor(...NAVY);doc.setLineWidth(.5);doc.line(M,23.5,W-M,23.5)}
+  doc.setProperties({title:'Reporte diario de producción · Tramo VII · '+fCorta(DIA.fecha)});
+  let y=TOP;
+  const nueva=()=>{doc.addPage();cab();y=TOP};
+  const hay=h=>{if(y+h>BOT)nueva()};
+  function h1(t){hay(14);doc.setFillColor(...AMB);doc.rect(M,y-4.6,1.4,6.4,'F');doc.setFont('helvetica','bold');doc.setFontSize(12.5);doc.setTextColor(...INK);doc.text(A(t),M+3.4,y);
+    doc.setDrawColor(...NAVY);doc.setLineWidth(.6);doc.line(M,y+2.6,W-M,y+2.6);y+=8}
+  function h2(t){hay(12);y+=4;doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(...NAVY);doc.text(A(t),M,y);y+=1.5}
+  function parr(t,sz=8.8,col=INK,ind=0){if(!t)return;doc.setFont('helvetica','normal');doc.setFontSize(sz);doc.setTextColor(...col);const ls=doc.splitTextToSize(A(t),CW-ind);ls.forEach(l=>{hay(4.4);doc.text(l,M+ind,y+3.2);y+=4.1});y+=1}
+  const tbl=(head,body,opt={})=>{doc.autoTable(Object.assign({head:[head.map(A)],body:body.map(r=>r.map(A)),startY:y+1,margin:{left:M,right:M,top:TOP,bottom:297-BOT},theme:'grid',
+      styles:{font:'helvetica',fontSize:7.8,textColor:INK,lineColor:LINE,lineWidth:.15,cellPadding:1.3,valign:'middle'},
+      headStyles:{fillColor:HEAD,textColor:INK,fontStyle:'bold',halign:'center'},alternateRowStyles:{fillColor:[250,251,252]},
+      didDrawCell:d=>{if(d.section==='head'){doc.setDrawColor(...NAVY);doc.setLineWidth(.5);doc.line(d.cell.x,d.cell.y+d.cell.height,d.cell.x+d.cell.width,d.cell.y+d.cell.height)}},
+      didDrawPage:d=>{if(d.pageNumber>1)cab()}},opt));y=doc.lastAutoTable.finalY+4};
+  function kpis(items){hay(16);const n=items.length,w=(CW-(n-1)*2)/n;items.forEach((k,i)=>{const x=M+i*(w+2);doc.setFillColor(245,246,247);doc.rect(x,y,w,13,'F');doc.setFillColor(...AMB);doc.rect(x,y,1,13,'F');
+      doc.setFont('helvetica','bold');doc.setFontSize(6.3);doc.setTextColor(...NAVY);doc.text(A(k[0]).toUpperCase(),x+3,y+3.6);
+      doc.setFontSize(11.5);doc.setTextColor(...(k[3]||INK));doc.text(A(k[1]),x+3,y+8.8);doc.setFont('helvetica','normal');doc.setFontSize(6.6);doc.setTextColor(...GRY);if(k[2])doc.text(A(k[2]),x+3,y+11.8)});y+=16}
+  const colC=v=>v==null?INK:v>=.9?[10,130,30]:v>=.6?[183,121,31]:[192,57,43];
+
+  // ---------- hoja 1: resumen ----------
+  cab();
+  doc.setFillColor(...AMB);doc.rect(M,y-5,1.6,7.2,'F');doc.setFont('helvetica','bold');doc.setFontSize(13.5);doc.setTextColor(...INK);doc.text('REPORTE DIARIO DE PRODUCCIÓN',M+4,y);
+  doc.setDrawColor(...NAVY);doc.setLineWidth(.8);doc.line(M,y+3,W-M,y+3);doc.setDrawColor(...AMB);doc.setLineWidth(.3);doc.line(M,y+4.1,W-M,y+4.1);y+=8;
+  [['TRAMO',TRAMO],['FECHA',fCorta(DIA.fecha)+' ('+fFecha(DIA.fecha).split(' ')[0]+') · Clima: '+DIA.clima]].forEach(([k,v])=>{doc.setFillColor(245,246,247);doc.rect(M,y,22,6,'F');doc.setFillColor(...NAVY);doc.rect(M,y,.8,6,'F');
+    doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(...NAVY);doc.text(k,M+20.5,y+4.1,{align:'right'});doc.setDrawColor(217,220,224);doc.setLineWidth(.2);doc.rect(M+22,y,CW-22,6);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...INK);doc.text(A(v),M+24,y+4.1);y+=6});y+=5;
+  const act=FR.filter(f=>{const F=DIA.frentes[f.id];return F.activo?(F.avance.length||F.rx.length||F.fotos.length||F.plan):true});
+  const nAb=FR.reduce((s,f)=>s+rxAb(DIA.frentes[f.id]).length,0),nMal=FR.reduce((s,f)=>s+eqMal(DIA.frentes[f.id]).length,0),nTr=FR.filter(f=>DIA.frentes[f.id].activo&&DIA.frentes[f.id].avance.length).length;
+  kpis([['Frentes con avance',nTr+' de '+FR.length,''],['Equipos con falla',String(nMal),''],['Restricciones abiertas',String(nAb),''],['Fotos',String(FR.reduce((s,f)=>s+DIA.frentes[f.id].fotos.length,0)),'en el detalle por frente']]);
+  h2('1. Resumen del día por frente');
+  const filas=[];FR.forEach((f,i)=>{const F=DIA.frentes[f.id];const p=principal(f,F),mt=metaDe(f),cu=cumpl(f,F);
+    if(!F.activo){filas.push([f.n,'Sin actividad'+(F.motivo?': '+F.motivo:''),'','',String(eqMal(F).length||''),String(rxAb(F).length||'')]);return}
+    const tr=F.avance.filter(a=>a.act===p.nombre&&a.ki!=null&&a.kf!=null).map(a=>fKm(a.ki)+' - '+fKm(a.kf)).join(' · ');
+    filas.push([f.n,F.avance.length?(p.nombre+': '+nf(p.v,1)+' '+p.und+(tr?'\n'+tr:'')):'Sin registro',nf(mt)+' '+p.und,F.avance.length&&cu!=null?Math.round(cu*100)+' %':'',String(eqMal(F).length||''),String(rxAb(F).length||'')])});
+  tbl(['Frente','Avance del día','Meta','Cumpl.','Equipos\ncon falla','Restric.\nabiertas'],filas,{columnStyles:{0:{cellWidth:44,fontStyle:'bold'},1:{cellWidth:70},2:{halign:'center'},3:{halign:'center'},4:{halign:'center'},5:{halign:'center'}},
+    didParseCell:d=>{if(d.section==='body'&&d.column.index===3){const v=parseFloat(d.cell.raw);if(!isNaN(v)){d.cell.styles.textColor=colC(v/100);d.cell.styles.fontStyle='bold'}}}});
+  const RX=[];FR.forEach(f=>rxAb(DIA.frentes[f.id]).forEach(x=>RX.push([f.n,x.t,x.resp||'',x.imp||'',x.desde&&x.desde<DIA.fecha?fCorta(x.desde):'hoy'])));
+  h2('2. Restricciones abiertas que requieren atención');
+  if(RX.length)tbl(['Frente','Restricción / ocurrencia','Responsable','Impacto','Desde'],RX.sort((a,b)=>IMPACTO.indexOf(a[3])-IMPACTO.indexOf(b[3])),{columnStyles:{0:{cellWidth:34},1:{cellWidth:74},2:{cellWidth:30},4:{halign:'center'}},
+    didParseCell:d=>{if(d.section==='body'&&d.column.index===3&&d.cell.raw===IMPACTO[0]){d.cell.styles.textColor=[192,57,43];d.cell.styles.fontStyle='bold'}}});
+  else parr('Sin restricciones abiertas.',8.5,GRY);
+  const EQ=[];FR.forEach(f=>eqMal(DIA.frentes[f.id]).forEach(x=>EQ.push([f.n,x.d,x.estado,x.nota||''])));
+  if(EQ.length){h2('3. Equipos con falla');tbl(['Frente','Equipo','Estado','Falla / observación'],EQ,{columnStyles:{0:{cellWidth:38},1:{cellWidth:40},2:{cellWidth:30}}})}
+  const PL=FR.filter(f=>DIA.frentes[f.id].plan).map(f=>[f.n,DIA.frentes[f.id].plan]);
+  if(PL.length){h2((EQ.length?'4':'3')+'. Plan para mañana');tbl(['Frente','Actividad y ubicación'],PL,{columnStyles:{0:{cellWidth:44,fontStyle:'bold'}}})}
+  hay(18);y=Math.max(y+6,y);doc.setDrawColor(...INK);doc.setLineWidth(.2);doc.line(W/2-32,y+8,W/2+32,y+8);doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...INK);
+  doc.text(A(c.nombre||'ING. DE PRODUCCIÓN'),W/2,y+12,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(7.8);doc.text(A((c.cargo||'Ingeniero de Producción')+' · Tramo VII'),W/2,y+15.5,{align:'center'});
+
+  // ---------- una ficha por frente ----------
+  let num=0;
+  for(const f of act){const F=DIA.frentes[f.id];num++;nueva();
+    h1(num+'. '+f.n.toUpperCase());
+    parr(f.g+(F.encargado?'   ·   Encargado: '+F.encargado:''),8.3,GRY);
+    const p=principal(f,F),mt=metaDe(f),cu=cumpl(f,F);
+    if(F.activo)kpis([[p.nombre,nf(p.v,1)+' '+p.und,'avance del día'],['Meta del día',nf(mt)+' '+p.und,''],['Cumplimiento',cu!=null&&F.avance.length?Math.round(cu*100)+' %':'-','',colC(cu)],['Restricciones abiertas',String(rxAb(F).length),eqMal(F).length?eqMal(F).length+' equipo(s) con falla':'']]);
+    else{hay(14);doc.setFillColor(253,240,220);doc.rect(M,y,CW,10,'F');doc.setFillColor(...AMB);doc.rect(M,y,1,10,'F');doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...INK);doc.text('SIN ACTIVIDAD',M+4,y+4.3);
+      doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(A(F.motivo||'Motivo no indicado'),M+4,y+8.2);y+=14}
+    if(F.avance.length){h2('Avance del día');tbl(['Actividad','Desde km','Hasta km','Lado','Cantidad','Und','Detalle'],F.avance.map(a=>[a.act,a.ki!=null?fKm(a.ki):'',a.kf!=null?fKm(a.kf):'',a.lado&&a.lado!=='—'?a.lado:'',nf(a.cant,1),a.und,a.nota||'']),
+      {columnStyles:{0:{cellWidth:40},1:{halign:'center',cellWidth:18},2:{halign:'center',cellWidth:18},3:{halign:'center',cellWidth:13},4:{halign:'center',cellWidth:17},5:{halign:'center',cellWidth:13}}})}
+    // equipos y personal lado a lado
+    if(F.equipos.length||F.personal.length){
+      hay(30);y+=4;const pg0=doc.internal.getCurrentPageInfo().pageNumber,y0=y,half=(CW-4)/2;
+      const base={theme:'grid',styles:{font:'helvetica',fontSize:7.4,textColor:INK,lineColor:LINE,lineWidth:.15,cellPadding:1.1},headStyles:{fillColor:HEAD,textColor:INK,fontStyle:'bold',halign:'center'},
+        didDrawCell:d=>{if(d.section==='head'){doc.setDrawColor(...NAVY);doc.setLineWidth(.5);doc.line(d.cell.x,d.cell.y+d.cell.height,d.cell.x+d.cell.width,d.cell.y+d.cell.height)}},
+        didDrawPage:d=>{if(d.pageNumber>1)cab()}};
+      const both=F.equipos.length&&F.personal.length;let pE=pg0,yE=y0,pP=pg0,yP=y0;
+      doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(...NAVY);
+      if(F.equipos.length){doc.text('Equipos',M,y0);
+        doc.autoTable(Object.assign({},base,{head:[['Equipo','Cant.','Estado']],body:F.equipos.map(x=>[A(x.d)+(x.nota&&x.estado!=='Operativo'?'\n'+A(x.nota):''),nf(x.n),A(x.estado)]),startY:y0+2,
+          margin:{left:M,right:both?W-M-half:M,top:TOP,bottom:297-BOT},columnStyles:{1:{halign:'center',cellWidth:11},2:{cellWidth:27}},
+          didParseCell:d=>{if(d.section==='body'&&d.column.index===2&&d.cell.raw!=='Operativo'){d.cell.styles.textColor=[192,57,43];d.cell.styles.fontStyle='bold'}}}));
+        pE=doc.internal.getCurrentPageInfo().pageNumber;yE=doc.lastAutoTable.finalY}
+      if(F.personal.length){doc.setPage(pg0);const xl=both?M+half+4:M;doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(...NAVY);doc.text('Personal',xl,y0);
+        const tot=F.personal.reduce((s,x)=>s+(+x.n||0),0);
+        doc.autoTable(Object.assign({},base,{head:[['Cargo','Cant.']],body:F.personal.map(x=>[A(x.d),nf(x.n)]).concat([['Total',String(tot)]]),startY:y0+2,
+          margin:{left:xl,right:M,top:TOP,bottom:297-BOT},columnStyles:{1:{halign:'center',cellWidth:12}},
+          didParseCell:d=>{if(d.section==='body'&&d.row.index===F.personal.length){d.cell.styles.fontStyle='bold';d.cell.styles.fillColor=[228,231,235]}}}));
+        pP=doc.internal.getCurrentPageInfo().pageNumber;yP=doc.lastAutoTable.finalY}
+      if(pE>pP){doc.setPage(pE);y=yE}else if(pP>pE){doc.setPage(pP);y=yP}else{doc.setPage(pE);y=Math.max(yE,yP)}
+      y+=4;
+    }
+    const MT=F.mat.filter(x=>x.m&&(x.cons!==''||x.stock!==''));
+    if(MT.length){h2('Materiales');tbl(['Material','Consumo del día','Stock','Und'],MT.map(x=>[x.m,x.cons,x.stock,x.und]),{columnStyles:{1:{halign:'center'},2:{halign:'center'},3:{halign:'center',cellWidth:20}}})}
+    const R=F.rx.filter(x=>x.t);
+    if(R.length){h2('Restricciones y ocurrencias');tbl(['Descripción','Responsable','Impacto','Estado'],R.map(x=>[x.t,x.resp||'',x.imp||'',x.estado]),{columnStyles:{0:{cellWidth:82},3:{halign:'center',cellWidth:18}},
+      didParseCell:d=>{if(d.section==='body'&&d.column.index===3){d.cell.styles.fontStyle='bold';d.cell.styles.textColor=d.cell.raw==='Resuelta'?[10,130,30]:[192,57,43]}}})}
+    if(F.plan){h2('Plan para mañana');parr(F.plan,8.6)}
+    if(F.obs){h2('Observaciones');parr(F.obs,8.6)}
+    if(F.fotos.length){const fw=(CW-5)/2,fh=fw*0.75;hay(fh+18);h2('Panel fotográfico');y+=1;
+      for(let i=0;i<F.fotos.length;i++){const x=F.fotos[i];const col=i%2;if(col===0)hay(fh+9);const px=M+col*(fw+5);
+        const im=await dims(x.src);let w=fw,h=fw*im.h/im.w;if(h>fh){h=fh;w=fh*im.w/im.h}
+        doc.setFillColor(240,242,244);doc.rect(px,y,fw,fh,'F');doc.addImage(x.src,'JPEG',px+(fw-w)/2,y+(fh-h)/2,w,h);
+        doc.setFont('helvetica','italic');doc.setFontSize(7.4);doc.setTextColor(...GRY);const cap=doc.splitTextToSize(A('Foto '+(i+1)+'. '+(x.cap||'')+(x.km?' · km '+x.km:'')),fw);doc.text(cap.slice(0,2),px+fw/2,y+fh+3.4,{align:'center'});
+        if(col===1||i===F.fotos.length-1)y+=fh+9}}
+  }
+  // pie con numeración
+  const n=doc.internal.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setDrawColor(...NAVY);doc.setLineWidth(.4);doc.line(M,285,W-M,285);doc.setFillColor(...AMB);doc.rect(M,287.3,1.8,1.8,'F');
+    doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...GRY);doc.text(A(PIE),M+3.2,289);doc.text('Pág. '+i+' de '+n,W-M,289,{align:'right'})}
+  const nombre='Reporte_diario_Tramo_VII_'+DIA.fecha+'.pdf';const blob=doc.output('blob');
+  entregar(blob,nombre);
+  }catch(e){console.error(e);toast('No se pudo generar el PDF: '+(e.message||e))}
+}
+function dims(src){return new Promise(ok=>{const i=new Image();i.onload=()=>ok({w:i.naturalWidth,h:i.naturalHeight});i.src=src})}
+function entregar(blob,nombre){
+  const file=new File([blob],nombre,{type:'application/pdf'});const url=URL.createObjectURL(blob);
+  sheet((b,close)=>{b.append(el('h3',null,'Reporte listo'));b.append(el('p','tip',nombre+' · '+Math.round(blob.size/1024)+' KB'));
+    const r=el('div','add');
+    if(navigator.canShare&&navigator.canShare({files:[file]})){const s=el('button','btn pri','Compartir (WhatsApp)');s.onclick=async()=>{try{await navigator.share({files:[file],title:nombre,text:resumenTxt()})}catch(e){}};r.append(s)}
+    const v=el('a','btn','Abrir PDF');v.href=url;v.target='_blank';v.rel='noopener';
+    const d=el('a','btn','Descargar');d.href=url;d.download=nombre;
+    const t=el('button','btn','Copiar texto');t.onclick=async()=>{try{await navigator.clipboard.writeText(resumenTxt());toast('Texto copiado')}catch(e){toast('No se pudo copiar')}};
+    const c=el('button','btn ghost','Cerrar');c.onclick=close;r.append(v,d,t,c);b.append(r);
+    b.append(el('p','tip','Al compartir por WhatsApp, el texto del resumen va junto con el PDF. Si no aparece, usa «Copiar texto» y pégalo en el chat.'))});
+}
+
+/* ====================== arranque ====================== */
+(async function(){
+  DB=await idb();
+  await cargarTablero(false);
+  await podar().catch(()=>{});
+  await abrirDia(hoy());
+  render();
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>

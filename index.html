@@ -1950,4 +1950,20 @@ function mergeRx(dbl){if(!FILE_RX)return dbl;const m=new Map(FILE_RX.map(r=>[r.i
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+</script><style>/*ficha-dia-v1*/
+#fd-btn{position:fixed;right:18px;bottom:70px;z-index:1200;border:0;border-radius:999px;padding:11px 18px;font:600 14px/1 inherit;font-family:inherit;background:#C55A11;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer;text-decoration:none}
+#fd-btn:hover{background:#a84b0d}
+@media print{#fd-btn{display:none!important}}
+</style>
+<script>/*ficha-dia-v1*/
+(function(){
+  function init(){
+    if(document.getElementById('fd-btn'))return;
+    const a=document.createElement('a');a.id='fd-btn';a.textContent='Ficha diaria';a.target='_blank';a.rel='noopener';
+    a.href=/github\.io$/.test(location.hostname)?'reporte/':'https://crfloress1996-collab.github.io/TRAMO-VII/reporte/';
+    a.title='Reporte diario de producción por frente (PDF con fotos)';
+    document.body.append(a);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
 </script></body></html>
