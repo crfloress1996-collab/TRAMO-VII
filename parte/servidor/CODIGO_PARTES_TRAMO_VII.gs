@@ -1,7 +1,7 @@
 /**
  * PARTES DIARIOS – TRAMO VII
  * Servidor de la app «Parte diario» de los capataces (Google Apps Script).
- * Se pega UNA vez en la hoja «PARTES DIARIOS TRAMO VII»: Extensiones → Apps Script,
+ * Se pega UNA vez en Apps Script (desde la hoja «PARTES DIARIOS TRAMO VII»: Extensiones → Apps Script, o en un proyecto aparte),
  * y se implementa como «App web» (Ejecutar como: yo · Quién tiene acceso: cualquier persona).
  *
  * - POST {accion:'parte', ...}  guarda el parte (si el mismo ID ya existe, lo reemplaza: el capataz puede corregir y reenviar).
@@ -12,9 +12,11 @@ const HOJA = 'PARTES';
 const CAB = ['Recibido', 'ID', 'Versión', 'Fecha', 'Frente', 'Capataz', 'Avance del día', 'Total del día', 'Restricciones',
   'Fotos', 'Revisado (SÍ / NO)', 'Cargado al Excel', 'Observación del residente', 'Texto WhatsApp', 'Datos (JSON)'];
 const ZONA = 'America/Lima';
+const ID_HOJA = '1vlMXaHqo51Kw4w0sDlscQ_NgyVfQ3uoJrN3nkzULDgI';   // hoja PARTES DIARIOS TRAMO VII
+function _ss() { return SpreadsheetApp.getActive() || SpreadsheetApp.openById(ID_HOJA); }
 
 function _hoja() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = _ss();
   let sh = ss.getSheetByName(HOJA);
   if (!sh) {
     sh = ss.getSheets().find(s => String(s.getRange(1, 2).getValue()) === 'ID') || ss.getSheets()[0];
@@ -34,7 +36,7 @@ function _carpetaFotos() {
   const p = PropertiesService.getScriptProperties();
   let id = p.getProperty('CARPETA_FOTOS');
   if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
-  const ss = DriveApp.getFileById(SpreadsheetApp.getActive().getId());
+  const ss = DriveApp.getFileById(_ss().getId());
   const padre = ss.getParents().hasNext() ? ss.getParents().next() : DriveApp.getRootFolder();
   const f = padre.createFolder('FOTOS PARTES DIARIOS');
   p.setProperty('CARPETA_FOTOS', f.getId());
