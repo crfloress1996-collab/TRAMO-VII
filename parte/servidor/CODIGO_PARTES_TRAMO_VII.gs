@@ -86,10 +86,10 @@ function doPost(e) {
     const antes = fila <= sh.getLastRow() ? sh.getRange(fila, 1, 1, CAB.length).getValues()[0] : null;
 
     // fotos: las nuevas se suben; las ya subidas llegan como link
-    const fotos = [];
+    const fotos = []; let errFoto = '';
     (d.fotos || []).slice(0, 8).forEach((f, i) => {
       if (/^https:\/\/drive\.google\.com\//.test(f)) fotos.push(f);
-      else { const u = _foto(f, d.id + '_' + (i + 1)); if (u) fotos.push(u); }
+      else { try { const u = _foto(f, d.id + '_' + (i + 1)); if (u) fotos.push(u); } catch (ef) { errFoto = String(ef); } }
     });
     const datos = Object.assign({}, d); delete datos.fotos; delete datos.accion; delete datos.texto;
     const ahora = Utilities.formatDate(new Date(), ZONA, 'yyyy-MM-dd HH:mm');
@@ -100,7 +100,7 @@ function doPost(e) {
       String(d.texto || '').slice(0, 20000), JSON.stringify(datos).slice(0, 45000)];
     if (antes && antes[11]) fila_v[11] = 'ACTUALIZADO DESPUÉS DE CARGAR (' + ahora + ')';
     sh.getRange(fila, 1, 1, CAB.length).setValues([fila_v]);
-    return _json({ok: true, fila: fila, version: fila_v[2], fotos: fotos});
+    return _json({ok: true, fila: fila, version: fila_v[2], fotos: fotos, error_fotos: errFoto || undefined});
   } catch (err) {
     return _json({ok: false, error: String(err)});
   } finally { lock.releaseLock(); }

@@ -385,7 +385,7 @@ function mis(m){
 /* ============ estado, texto, envío ============ */
 function estado(){const p=CFG.frente&&CFG.fecha&&P[CFG.frente+'|'+CFG.fecha];const e=$('#est');if(!p)return;
   let c='',t='Guardado en el celular · sin enviar';
-  if(p.env&&p.env.at>=p.cambio){c='ok';t='Enviado al residente '+new Date(p.env.at).toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'})+(p.env.ver>1?' (versión '+p.env.ver+')':'')}
+  if(p.env&&p.env.at>=p.cambio){c=p.env.sinFotos?'pend':'ok';t='Enviado al residente '+new Date(p.env.at).toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'})+(p.env.ver>1?' (versión '+p.env.ver+')':'')+(p.env.sinFotos?' · fotos no subidas, mándalas por WhatsApp':'')}
   else if(p.env){c='pend';t='Hay cambios sin enviar'}else if(ENVIANDO){c='pend';t='Enviando…'}
   e.className='st '+c;e.lastChild.textContent=t}
 function verTexto(){const p=parte();sheet((b,cerrar)=>{b.append(el('h3',null,'Texto para el grupo'));const pre=el('pre','wa',texto(p));b.append(pre);
@@ -406,8 +406,11 @@ async function enviar(p,silencio){
     filas:p.filas,ins:p.ins,equipos:eqLista(p),personal:peLista(p),rx:p.rx.filter(r=>r.que),plan:p.plan,obs:p.obs,
     resumen:R.av,total:R.tot,avance_num:R.avn,rx_txt:p.rx.filter(r=>r.que).map(r=>r.que+(r.paro==='Sí'?' (paró)':'')).join(' | '),texto:texto(p),fotos:p.fotos,app:'parte-v1'};
   ENVIANDO=true;estado();
-  try{const r=await fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});const j=await r.json();
+  try{const post=async x=>{const r=await fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(x)});return r.json()};
+    let j=await post(o),sinFotos=false;
+    if(!j.ok&&o.fotos.length&&/DriveApp|foto|Drive/i.test(j.error||'')){j=await post(Object.assign({},o,{fotos:o.fotos.filter(f=>/^https:/.test(f))}));sinFotos=true}
     if(!j.ok)throw new Error(j.error||'error');
+    if(sinFotos){p.env={at:marca,ver:j.version||1,sinFotos:true};guardar();ENVIANDO=false;estado();if(!silencio)toast('Parte enviado, pero las fotos no se pudieron subir. Mándalas por WhatsApp.');return true}
     if(j.fotos&&j.fotos.length===p.fotos.length)p.fotos=j.fotos;
     p.env={at:Math.max(marca,p.cambio),ver:j.version||1};if(p.cambio>marca)p.env.at=marca;guardar();ENVIANDO=false;estado();if(!silencio)toast('Parte enviado al residente');if(VIEW==='parte')render();return true}
   catch(e){ENVIANDO=false;estado();if(!silencio)toast(/Failed|NetworkError|Load failed/i.test(String(e))?'Sin señal: el parte queda guardado. Se enviará cuando haya señal.':'No se envió: '+e.message);return false}}
