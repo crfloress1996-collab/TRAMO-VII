@@ -47,7 +47,7 @@ function _foto(b64, nombre) {
   if (!m) return '';
   const blob = Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], nombre + '.jpg');
   const f = _carpetaFotos().createFile(blob);
-  f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  try { f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}   // la carpeta ya se comparte con link
   return 'https://drive.google.com/thumbnail?id=' + f.getId() + '&sz=w1200';
 }
 
