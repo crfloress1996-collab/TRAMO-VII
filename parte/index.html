@@ -126,7 +126,8 @@ const FD={
  subrasante:{n:'Mejoramiento de subrasante · Ruta 2',t:'MEJORAMIENTO DE SUBRASANTE · RUTA 2 (PE-1SL)',fila:'tramo',campos:['tipo','lado','ki','kf','ancho','esp','viajes'],
    tipos:['Corte y eliminación','Reemplazo de material','Conformación y compactación','Perfilado'],lados:LADOS,
    ins:[['mat_viajes','Material de reemplazo recibido','viajes'],['agua','Agua (cisterna)','viajes'],['combustible','Combustible','gal']],
-   eq:['Excavadora','Retroexcavadora','Volquete','Cargador frontal','Motoniveladora','Rodillo liso','Cisterna de agua'],pe:['Capataz','Operadores','Choferes','Peones','Vigías']},
+   eq:['Volquete','Rodillo liso','Excavadora','Cisterna de agua','Retroexcavadora','Cargador frontal','Motoniveladora'],pe:['Capataz','Operadores','Vigías','Vigilante','Peones'],
+   def:{eq:{'Volquete':1,'Rodillo liso':1,'Excavadora':1,'Cisterna de agua':1},pe:{'Capataz':1,'Operadores':4,'Vigías':2,'Vigilante':1}}},
  cunetas:{n:'Cunetas',t:'CUNETAS',fila:'tramo',campos:['tipo','lado','ki','kf','panos'],tipos:['Cuneta vaciada','Excavación y perfilado','Encofrado'],lados:LADOS,
    ins:[['cemento','Cemento','big bags'],['concreto','Concreto','m³'],['agregado','Agregado','m³']],
    eq:['Mixer','Retroexcavadora','Cisterna de agua','Volquete','Vibrador'],pe:['Capataz','Operarios','Oficiales','Peones','Operadores','Vigías']},
@@ -179,6 +180,7 @@ function nuevoParte(fr,fecha){
     (ult.eqx||[]).forEach(x=>{if(x.n)p.eqx.push(Object.assign({},x))});Object.assign(p.pe,ult.pe||{});(ult.pex||[]).forEach(x=>p.pex.push(Object.assign({},x)));
     const ab=(ult.rx||[]).filter(r=>r.sigue!==false&&r.que);ab.forEach(r=>p.rx.push({causa:r.causa,que:r.que,paro:'No',horas:'',sigue:true}));
     p.prevFin=(ult.filas||[]).length?ult.filas[ult.filas.length-1].kf:null}
+  else if(f.def){Object.entries(f.def.eq||{}).forEach(([k,n])=>p.eq[k]={n,estado:'Operativo',nota:''});Object.assign(p.pe,f.def.pe||{})}   // primer parte del frente: equipos y personal típicos
   return p}
 function parte(){const k=CFG.frente+'|'+CFG.fecha;if(!P[k]){P[k]=nuevoParte(CFG.frente,CFG.fecha);guardar()}return P[k]}
 function tocar(p){p.cambio=Date.now();guardar();estado()}
